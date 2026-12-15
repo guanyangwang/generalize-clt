@@ -13,7 +13,7 @@
 \newcommand{\dt}{\,\mathrm dt}
 \begin{document}
 \begin{abstract}
-For a statistic of independent random elements and independent uniform permutations, form a matrix of changes under one and two exchanges, using random disjoint pairs within permutations. Its root mean square operator norm bounds the quadratic Wasserstein error in Gaussian approximation and the Kolmogorov error times the standard deviation. For $m$ outputs stack the matrices and multiply the transport bound by $\sqrt m$. This dimension dependence is optimal and the covariance may be singular. The proof gives a more general result for reversible chains. It uses fluctuations of the square root of the local covariance along the heat flow and a Lindeberg condition on jumps. The transport argument uses an optimal coupling only to choose a smooth test, then allocates different amounts of smoothing to different directions.
+For a statistic of independent random elements and independent uniform permutations, form a matrix of changes under one and two exchanges, using random disjoint pairs within permutations. Its root mean square operator norm bounds the quadratic Wasserstein error in Gaussian approximation and the Kolmogorov error times the standard deviation. For independent sums the criterion reduces to Lindeberg's condition. For a sum of terms bounded by one that jointly observe corresponding windows of length $k$ in a permutation and its inverse, both standardized errors are $O(k^2/\sigma)$, where $\sigma$ is the standard deviation. For $m$ outputs stack the matrices and multiply the transport bound by $\sqrt m$. This dimension dependence is optimal and the covariance may be singular. The proof gives a more general result for reversible chains. It uses fluctuations of the square root of the local covariance along the heat flow and a Lindeberg condition on jumps. The transport argument uses an optimal coupling only to choose a smooth test, then allocates different amounts of smoothing to different directions.
 \end{abstract}
 \maketitle
 
@@ -50,8 +50,34 @@ The signs of the mixed differences matter. For independent fair sign vectors $\x
 
 The scalar condition is sufficient. A statistic depending on just one input could itself be Gaussian, with $D$ comparable to $\sigma$. Small individual jumps alone are also insufficient. For $f=n^{-1/2}|\sum_i\xi_i|$ every jump is at most $2/\sqrt n$ but the limiting law is folded normal.
 
+\subsection{Independent sums and the Lindeberg condition}
+The sufficient condition in \cref{thm:main} reduces to the classical Lindeberg
+condition for sums. Consider one row of a triangular array of
+independent centered variables $X_i$, scaled so that $f=\sum_i X_i$ has
+variance one. The mixed differences vanish. With independent copies $X_i'$, put
+\[
+ D(f)^2=\E\max_i |X_i-X_i'|^2,\qquad M=\max_i|X_i|,\qquad
+ L(t)=\sum_i\E X_i^2\1_{\{|X_i|>t\}} .
+\]
+For every $t>0$,
+\[
+ \PP(M\le t)L(t)\le \E M^2\le D(f)^2\le 4\E M^2\le 4(t^2+L(t)).
+\]
+For the first inequality, keep only the disjoint events on which exactly one
+$|X_i|$ exceeds $t$ and use independence. The second follows by conditional
+Jensen given the original variables. The last two follow by the triangle
+inequality and truncation. Thus $D(f)\to0$ forces $\PP(M\le t)\to1$ and
+$L(t)\to0$ for each $t>0$. Conversely, if all these tail sums vanish, take
+the limit superior first and then let $t$ decrease to zero.
+
+For permutations the mixed differences need not vanish. In
+\cref{sec:localperm} we use their sparsity to treat a permutation and its
+inverse together, and then to study neighborhoods in random graphs.
+
 \subsection{Relation to other bounds}
-The two ingredients of \eqref{eq:mat} draw on Chatterjee's replacement calculus \cite{Cha} and operator norm bounds in second-order Poincar\'e inequalities \cite{Cha2}. First and mixed differences are central also in \cite{LRP,Duer,Dob}. A Kolmogorov estimate meaningful at second moments already appears in \cite{SZ}. For transport by exchangeable pairs see Bonis \cite{Bon} and Fang and Koike \cite{FK}. In particular \cite[Theorem 7.1]{FK} treats a general antisymmetric regression. A direct substitution can entail conditional products of higher moment order. For independent sums, covariance-insensitive dimension bounds have important precedents, including \cite{FS,Ru}. The assertion here concerns arbitrary nonlinear functions and charges the spectral norm of the signed differences on one common background. A companion paper, \emph{Normal approximation by disjoint exchanges}, gives more detailed comparisons, higher-order transport bounds, quantile and Laplace estimates, and applications. Here we concentrate on the second moment, its dependence on the output dimension and a general criterion using the heat flow.
+The two ingredients of \eqref{eq:mat} draw on Chatterjee's replacement calculus \cite{Cha} and operator norm bounds in second-order Poincar\'e inequalities \cite{Cha2}. First and mixed differences are central also in \cite{LRP,Duer,Dob}. A Kolmogorov estimate meaningful at second moments already appears in \cite{SZ}. For transport by exchangeable pairs see Bonis \cite{Bon} and Fang and Koike \cite{FK}. In particular \cite[Theorem 7.1]{FK} treats a general antisymmetric regression. A direct substitution can entail conditional products of higher moment order. For independent sums, covariance-insensitive dimension bounds have important precedents, including \cite{FS,Ru}. Our bounds apply to nonlinear functions and use the operator norm of the signed differences evaluated on a common input.
+
+To prove \cref{thm:main}, we first use the heat flow to obtain the transport bound \eqref{eq:hom} and the scalar Kolmogorov bound \eqref{eq:khom} for homogeneous chains. We then show in \eqref{eq:pair} how the matrix from one random pairing controls both large jumps and second differences over all transpositions.
 
 \section{Reversible chains}
 Take a finite irreducible continuous-time reversible Markov chain with stationary law $\pi$. Write its generator and semigroup as
@@ -271,7 +297,7 @@ under either definition of $\va$. These bounds also justify the telescoping sum.
 \]
 with the stated replacement in the homogeneous case. This proves \cref{thm:heat}.
 
-\subsection{A matrix bound for homogeneous chains}
+\subsection{A matrix bound for homogeneous chains}\label{sec:matrix}
 We now prove \cref{cor:homog}.
 For rectangular matrices $S,T$ of the same size let $R=(SS^\top)^{1/2}$, $V=(TT^\top)^{1/2}$ and let $\Pi_S,\Pi_T$ project onto their row spaces. Then
 \begin{equation}\label{eq:polar}
@@ -351,7 +377,11 @@ Write $D=D(F)$. We prove the two estimates
      \E\sum_e r_e |\de_e F|^2\1_{\{|\de_e F|>4D\}}\le C D^2,\qquad
      \E\|J(F)\|_{\op}^2\le C D^2 .
 \end{equation}
-The case $D=0$ is immediate, since all first differences vanish. These estimates and \eqref{eq:hom}, \eqref{eq:khom} prove \cref{thm:main}.
+If $D=0$, every transposition leaves $F$ unchanged, so $F$ is constant. Otherwise take $a=4D$ in \eqref{eq:hom}. The first estimate in \eqref{eq:pair} bounds the jump term by $CD$. The second gives
+\[
+   \E\sum_{j\le m}s_j(J(F))^2\le m\,\E\|J(F)\|_{\op}^2\le C m D^2.
+\]
+Together these yield \eqref{eq:main}. For $m=1$, the bound on $v(t)$ in \cref{sec:matrix} and the same jump estimate give \eqref{eq:kol} from \eqref{eq:khom} with $a=4D$.
 
 \paragraph{Rectangular blocks.}
 Use independent pairings $\pr,\pr'$. Between them form the matrix of vector-valued mixed differences $\de_h\de_e F$, $h\in\pr', e\in\pr$, with zero entries for overlaps. Use either $e$ or $h$ for the column index and stack the outputs in the row index. For either orientation the root mean square operator norm is at most $16D$. Indeed color all positions independently red or blue with equal probabilities. Keep pairs of $\pr'$ with two red endpoints and pairs of $\pr$ with two blue endpoints. They fit in a common pairing, completed uniformly on the remaining positions. Its law is uniform by symmetry under relabeling and independent of the input. Thus the retained block is a compression of \eqref{eq:mat}. The zero-padded block averages over colors to one sixteenth of the disjoint matrix. Apply Jensen.
@@ -385,11 +415,203 @@ Finally test $J(F)$ against unit vectors $u=(u_h)_h$, $u_h\in\R^m$, and $(v_e)_e
 Condition on finite partitions of these inputs while retaining the permutations. Given all original and replacement cells and all permutation information the new matrix is a conditional mean, so $D$ cannot increase. Approximate in $L^2$ by such conditional functions by density of finite sums of measurable rectangles. For finite inputs approximate each law by relative frequencies on a list of even length and read the first image of a separate uniform permutation. Its one possibly active exchange has the law of sampling two entries without replacement, which converges to two independent samples. For the finite model all required moments therefore converge. Pass to the limit in $W_2$ by convergence in law and of second moments, and in the distribution function bound at continuity points, using right continuity. This completes the proof. Countably many inputs are allowed by taking the supremum norm over finite principal compressions and conditioning on increasing initial segments of whole inputs.
 
 
+\section{Local statistics of permutations and random graphs}\label{sec:localperm}
+For a real statistic $F$ with standard deviation $\sigma>0$, write
+$\widehat F=(F-\E F)/\sigma$ and let $Z$ be standard normal. By \cref{thm:main},
+\begin{equation}\label{eq:localerror}
+ \mathcal E(F):=W_2(\widehat F,Z)+\dk(\widehat F,Z)
+                       \le C D(F)/\sigma .
+\end{equation}
+We first bound $D(F)$ by counting which summands can change under one exchange.
+
+\subsection{A permutation and its inverse}
+Let $\pi$ be uniform on the permutations of $[n]=\{1,\ldots,n\}$.
+For $1\le k\le n$, write $U_i=(\pi(i),\ldots,\pi(i+k-1))$ and
+$V_i=(\pi^{-1}(i),\ldots,\pi^{-1}(i+k-1))$.
+
+\begin{corollary}\label{cor:windows}
+Let $F=\sum_{i=1}^{n-k+1} h_i(U_i,V_i)$, where $|h_i|\le 1$.
+Then
+\begin{equation}\label{eq:twowin}
+                    \mathcal E(F)\le C k^2/\sigma .
+\end{equation}
+In particular, for fixed $k$, variance divergence suffices for a central
+limit theorem. The functions may use the actual entries of both windows jointly.
+\end{corollary}
+
+\begin{proof}
+More generally take
+\[
+ F=\sum_a g_a\big((\pi(i))_{i\in I_a},(\pi^{-1}(j))_{j\in J_a}\big),
+ \qquad k_a=|I_a|+|J_a|,\qquad b_a=\sup g_a-\inf g_a
+\]
+for deterministic sets $I_a,J_a\subseteq[n]$. We claim that
+\begin{equation}\label{eq:overlap}
+ D(F)\le 4\left(\max_i\sum_{a:\,i\in I_a} k_a b_a
+             +\max_j\sum_{a:\,j\in J_a} k_a b_a\right).
+\end{equation}
+Fix a pairing. A pair $e$ can affect summand $a$ only if $e$ meets $I_a$
+or its image pair $\pi(e)$ meets $J_a$. The set of such pairs is unchanged
+by any of the paired swaps, since each image pair is preserved as a set.
+It has size at most $k_a$. Thus the matrix of this summand is supported on
+the corresponding principal block, with each entry at most $2b_a$ in absolute
+value. In row $e$, sum $2k_a b_a$ over the summands meeting either of the
+two positions or either of their two images. This gives the right side of
+\eqref{eq:overlap}, which bounds the operator norm by symmetry. For windows,
+each position or image occurs at most $k$ times, $k_a=2k$ and $b_a\le2$.
+Apply \eqref{eq:localerror}.
+\end{proof}
+
+\paragraph{\textbf{Comparison with Chatterjee and Diaconis.}}
+For a sum of two separate statistics, one of $\pi$ and one of $\pi^{-1}$,
+each with local terms bounded by one and depending only on the relative
+order in a window, Chatterjee and Diaconis \cite[Theorem~1.2]{CD} give
+\[
+ W_1(\widehat F,Z)\le C k^3\left(\frac{\sqrt n}{\sigma^2}
+                                   +\frac{n}{\sigma^3}\right).
+\]
+They ask in their final section about the dependence on $k$. Apply
+\cref{cor:windows} to half the sum, which has the same standardized law.
+When $\sigma^2\asymp n$, the displayed bound is $O(k^3/\sqrt n)$ and
+\eqref{eq:twowin} gives $O(k^2/\sqrt n)$ for both $W_2$ and $\dk$.
+In particular the latter tends to zero for $k=o(n^{1/4})$.
+For fixed $k$, the right side of the displayed $W_1$ estimate tends to zero
+if and only if $\sigma/n^{1/3}\to\infty$. The bound in \eqref{eq:twowin}
+tends to zero as soon as $\sigma\to\infty$.
+
+\smallskip
+\paragraph{\textbf{Two-sided descents in a short prefix.}}
+Count descents at the first $m$ positions of both permutations, where
+$1\le m<n$. Put $A_i=\1_{\{\pi(i)>\pi(i+1)\}}$ and
+$B_i=\1_{\{\pi^{-1}(i)>\pi^{-1}(i+1)\}}$. Then
+\[
+ T_m=\sum_{i=1}^m(A_i+B_i),\qquad
+ \E T_m=m,\qquad
+ \Var T_m=\frac{m+2}{6}+\frac{m^2}{n(n-1)} .
+\]
+Indeed, within either sequence adjacent indicators have covariance
+$1/6-1/4=-1/12$, and nonadjacent indicators are independent.
+Swapping positions $i,i+1$ sends $A_i$ to $1-A_i$ and leaves $B_j$ unchanged
+unless the two images are $\{j,j+1\}$. On that event $A_i=B_j$.
+The centered product therefore averages to zero off this event and equals
+$1/4$ on it. Thus $\Cov(A_i,B_j)=1/(2n(n-1))$, giving the formula.
+At $m=n-1$ this recovers the variance in \cite[Theorem~1.1]{CD}.
+
+Apply \cref{cor:windows} to $T_m/2$ with $k=2$ and zero terms beyond $m$.
+It gives $\mathcal E(T_m)=O(m^{-1/2})$ uniformly in $n$. For example,
+at $m=\lfloor\sqrt n\rfloor$ the error is $O(n^{-1/4})$, even though the
+preceding $W_1$ upper bound grows with $n$.
+The joint window formulation also allows the count $\sum_{i=1}^m A_i B_i$
+of simultaneous descents. For this count \eqref{eq:twowin} uses its own
+standard deviation.
+
+\smallskip
+\paragraph{\textbf{One-sided relative orders.}}
+If each summand depends only on the relative order in $U_i$, then
+$\mathcal E(F)\le Ck/\sigma$. Indeed, generate $\pi$ by ranking independent
+uniform variables on $[0,1]$ and group consecutive variables into independent
+blocks of length $k$, allowing a shorter last block. The order in a window
+depends only on the variables in that window. Each window meets at most two
+adjacent blocks and each block meets at most $2k-1$ windows. The exchange
+matrix for the blocks is tridiagonal with entries $O(k)$, so
+\eqref{eq:localerror} gives the bound.
+
+The order $k/\sigma$ is sharp for this one-sided class. For $k\ge2$ split
+$2km$ positions into $m$ groups of length $2k$. Within each group, the
+windows starting at positions $1,\ldots,k-1$ all contain positions $k-1,k$.
+Let each of these windows report the same descent at this pair and set
+all other terms to zero. The total has law $(k-1)\operatorname{Bin}(m,1/2)$
+by independence of the relative orders on disjoint groups. Its largest atom
+is of order $m^{-1/2}$, which bounds the Kolmogorov distance from below up
+to a factor of two and is of order $k/\sigma$. This example does not settle
+the optimal dependence for joint windows.
+
+\clearpage
+\subsection{Following permutations along paths}\label{sec:paths}
+A fixed window reads a predetermined list of positions. In a graph exploration
+the next position can depend on the preceding values. To model this, take
+a fixed finite rooted tree with edges directed away from the root. Each edge
+carries a bijection of $[n]$, either deterministic or one of
+$\pi_1^{\pm1},\ldots,\pi_d^{\pm1}$ for independent uniform permutations.
+Repeated uses of a permutation are allowed. Starting the root at $i$, apply
+each edge's bijection to its parent's value. Let $H_i$ be a function of the
+resulting list with oscillation at most one. At specified nodes we may also
+read independent marks indexed by the node values, independent of the
+permutations and reused on repeated visits. Count one step for each random
+edge and each specified mark reading, and let $L$ be the total.
+
+\begin{corollary}\label{cor:paths}
+For $F=\sum_{i=1}^n H_i$, we have $D(F)\le C L^2$ and hence
+$\mathcal E(F)\le C L^2/\sigma$ when $\sigma>0$.
+\end{corollary}
+
+\begin{proof}
+Fix all pairings. A step reads exchange $e$ if its argument is one of the
+two positions of $e$ for a forward permutation, one of their two images for
+an inverse permutation, or the index of $e$ for a mark. This includes a mark
+whose replacement agrees with its original value. The triggering arguments
+for $e$ are unchanged by any other exchange $h$.
+
+Write $I_e(X)$ for the starts reading $e$ at least once. Each prefix of a
+path is a bijection, so $|I_e(X)|\le2L$. A start outside this set has the
+same list at $X$ and $X^e$. For a start inside it, a mixed difference with
+$h$ can be nonzero only if $h$ is read at $X$ or $X^e$. This gives at most
+$2L$ choices of $h$ per start, hence at most $4L^2$ pairs of starts and
+other exchanges in row $e$.
+
+For any remaining nonzero term, $i\notin I_e(X)$ but $i\in I_e(X^h)$.
+Fix a step reading $e$ after this change and its triggering argument.
+The inverse prefix at that argument gives start $i$ at $X^h$ and a different
+start at $X$. Thus the unmodified backward path at $X$ must read $h$.
+There are at most $L$ choices for $h$, each determining at most one start.
+Summing over steps and triggering arguments gives at most $2L^2$ more pairs.
+Each mixed difference of a summand is bounded by two, and the diagonal is
+bounded by $2L$. The absolute row sum bound proves the claim.
+\end{proof}
+
+\paragraph{\textbf{Permutation graphs.}}
+Draw the directed edges $i\mapsto\pi_j(i)$, $1\le j\le d$, and use
+undirected distance. The induced labeled radius-$r$ neighborhood of a vertex
+is determined by the endpoints of reduced words of lengths through $r+1$
+in the permutations and their inverses. The last step records edges between
+boundary vertices. These words form a tree of prefixes. For $d\ge2$ it uses
+$O_d((2d-1)^r)$ steps, even with a mark read at each node. A sum of rooted
+observables of oscillation at most one therefore satisfies
+$\mathcal E(F)\le C_d(2d-1)^{2r}/\sigma$.
+
+\smallskip
+\paragraph{\textbf{The configuration model.}}
+Pair half-edges uniformly with deterministic degrees at most $d\ge3$.
+The partner map has law $\pi\tau\pi^{-1}$ for a fixed pairing $\tau$ and
+a uniform permutation $\pi$ of the half-edges. Let $R$ rotate the half-edges
+at each vertex in a fixed cyclic order. From one chosen half-edge at each
+nonisolated vertex, use $I,R,\ldots,R^{d-1}$ before the first partner step
+and $R,\ldots,R^{d-1}$ before later partner steps. These choices cover all
+nonbacktracking walks, with possible repetitions at smaller degrees.
+Exploring through distance $r+1$ determines the induced radius-$r$
+neighborhood, including loops and multiplicities.
+
+Set $H_i=0$ at unused starting half-edges. Isolated vertices contribute
+constants. The tree uses at most $2d\sum_{a=0}^r(d-1)^a$ random steps.
+Thus for a sum of rooted observables of oscillation at most one,
+\[
+                        \mathcal E(F)\le C_d (d-1)^{2r}/\sigma .
+\]
+For $d=2$ the same count gives $C(r+1)^2/\sigma$. For bounded degrees
+and fixed radius, variance divergence suffices for the CLT.
+Barbour and R\"ollin \cite[Theorem~1.1]{BR} give a $W_1$ bound under
+a different locality assumption that limits the number of vertices explored
+in breadth-first order.
+
+\clearpage
 \begin{thebibliography}{99}
+\small
+\bibitem{BR} A. D. Barbour and A. R\"ollin. Central limit theorems in the configuration model. \arx{1710.02644}.
 \bibitem{BB} K. Bo{\l}botowski and G. Bouchitt\'e. Sharp inequalities between Zolotarev and Wasserstein distances in $\mathrm P_2(\R^d)$. \arx{2511.00232}.
 \bibitem{Bon} T. Bonis. Stein's method for normal approximation in Wasserstein distances with application to the multivariate central limit theorem. \arx{1905.13615}.
 \bibitem{Cha} S. Chatterjee. A new method of normal approximation. \arx{math/0611213}.
 \bibitem{Cha2} S. Chatterjee. Fluctuations of eigenvalues and second order Poincar\'e inequalities. \arx{0705.1224}.
+\bibitem{CD} S. Chatterjee and P. Diaconis. A central limit theorem for a new statistic on permutations. \arx{1608.01666}.
 \bibitem{Dob} C. D\"obler. New bounds for normal approximation on product spaces. \arx{2403.14334v2}.
 \bibitem{Duer} M. Duerinckx. On the size of chaos via Glauber calculus in the classical mean-field dynamics. \arx{1912.01366}.
 \bibitem{FK} X. Fang and Y. Koike. From $p$-Wasserstein bounds to moderate deviations. \arx{2205.13307}.

@@ -1,0 +1,909 @@
+\input{pre}
+\title[The cost of moving the mean]{The cost of moving the mean\\ and the central limit theorem}
+\hypersetup{pdftitle={The cost of moving the mean and the central limit theorem}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\kl}{D_{\mathrm{KL}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\er}[1]{\mathcal E(#1)}
+\newcommand{\mP}{\mathsf P}
+\newcommand{\mQ}{\mathsf Q}
+\newcommand{\be}{\beta}
+\newcommand{\gaf}{\mathsf G}
+\newcommand{\all}{\mathcal A}
+\newcommand{\xx}{\{-1,1\}^n}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\law}{\mathcal L}
+\newcommand{\off}{\mathrm{off}}
+\newcommand{\opn}[1]{\|#1\|_{\op}}
+\newcommand{\bR}{\overline R}
+\newcommand{\bin}{\mathrm{bin}}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\atanh}{arctanh}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Consider a dependent family of unbiased signs. Suppose that, for small changes of all the means, the minimum relative entropy is given up to a uniform additive error tending to zero by its quadratic approximation plus the higher-order parts of the individual sign entropies. Then a standardized linear statistic is asymptotically Gaussian if and only if its largest absolute correlation with an individual sign tends to zero. We determine all the other subsequential limits as well. A general version allows nonbinary observables and linear constraints. The key rigidity argument rules out the accumulation of fourth-order entropy from individually negligible directions, using the impossibility of a distribution whose log Laplace transform is locally the convex conjugate of a quadratic plus a positive quartic. We also give an all-field inverse covariance criterion, allowing arbitrarily biased signs and closing spectral gaps. We verify it for signed Ising models by explicit matrix inequalities. For continuous spins we verify the local cost condition by a Gaussian integral. Applications include regular graphs and pattern overlaps with a growing number of patterns and a closing spectral gap.
+\end{abstract}
+\maketitle
+
+\section{A single-law criterion}\label{sec:sign}
+
+Let $X=(X_1,\ldots,X_n)$ have any joint law $\mu$ of unbiased signs. Thus $X_i=\pm1$ with equal probabilities. For simplicity suppose first that $C=\Cov X$ is invertible. Write
+\begin{align}
+ \cI(m)&=\inf\{\kl(\nu\Vert\mu):\E_\nu X=m\},\notag\\
+ j(s)&=\tfrac12(1+s)\log(1+s)+\tfrac12(1-s)\log(1-s)-s^2/2 ,
+                    \qquad |s|\le1.                               \label{eq:cost}
+\end{align}
+An infeasible constraint costs infinity and $0\log0=0$. The function $j$ is the part beyond the quadratic Taylor polynomial in the cost for a single sign. It starts with $s^4/12$. The Hessian of $\cI$ at zero is $C^{-1}$.
+
+\begin{theorem}\label{thm:sign}
+Suppose that for some fixed $0<r<1$,
+\begin{equation}\label{eq:one}
+    \sup_{m^\top C^{-1}m\le r^2}
+     \left|\cI(m)-\tfrac12 m^\top C^{-1}m-\sum_i j(m_i)\right|
+                                                       \longrightarrow0.
+\end{equation}
+Then, for any linear statistic $Y=a^\top X$ of variance one,
+\begin{equation}\label{eq:onc}
+ Y\ \Longrightarrow\ \G(0,1)
+              \quad\Longleftrightarrow\quad
+                         \max_i|\E X_iY|\longrightarrow0 .
+\end{equation}
+More generally, order the absolute correlations $|\E X_iY|$ decreasingly and take any subsequence on which they converge termwise to $c_1,c_2,\ldots$. Then $\sum c_i^2\le1$ and along that subsequence
+\begin{equation}\label{eq:limits}
+       Y\ \Longrightarrow\
+          \sum_{i\ge1} c_i \epsilon_i+
+                \sqrt{1-\sum_{i\ge1}c_i^2}\,G ,
+\end{equation}
+where the $\epsilon_i$ are independent unbiased signs and $G$ is an independent standard normal. The convergence holds in every fixed Wasserstein distance $W_p$, $1\le p<\infty$.
+\end{theorem}
+
+The theorem allows exact linear constraints. In that case require $m$ to belong to the range of $C$ and use the inverse there. In particular the individual coefficients of a linear statistic may have no intrinsic meaning. Its correlations are unaffected by adding a constraint to the statistic. Every $m$ in the indicated ball has $|m_i|\le r$ by $C_{ii}=1$.
+
+Condition \eqref{eq:one} is a statement about the entropy cost of simultaneous mean constraints on a \emph{fixed} neighborhood. It allows the cost to be very far from a quadratic in individual directions. The sum of fourth powers $\sum_i m_i^4$ could formally be large even if all $m_i$ are small. The main point of the proof is that such an accumulation, if nonnegligible in the limit, violates a necessary property of log Laplace transforms. The theorem gives, among other things, the deterministic implication
+\begin{equation}\label{eq:front}
+     \lim_{b\downarrow0}\limsup_n\ \sup_{\Var Y=1}\ \sum_{i:|\E X_iY|\le b}|\E X_iY|^4=0 ,
+\end{equation}
+where the supremum is over linear statistics. This conclusion needs no norm bound on the covariance matrices.
+
+For independent signs \eqref{eq:one} is an identity. For dependent systems we give different ways of checking the hypothesis. A local comparison of inverse covariances is sufficient. Under an all-field comparison we prove the full Lindeberg criterion even for unequal marginal probabilities. For a zero-diagonal signed Ising interaction $W$ with $I-W\succ0$, define
+\begin{equation}\label{eq:parameter}
+        K=(I-W)^{-1},\qquad
+        \eta=\left\|K^{1/2}\diag_i\big(K_{ii}-1+|W e_i|^2\big)K^{1/2}
+                                                      \right\|_{\op}.
+\end{equation}
+We will prove that $\eta\to0$ suffices. Neither $K$ nor $K^{-1}$ needs to be bounded in operator norm. At zero field the test then reduces to
+$\|a\|_\infty=o(\sqrt{a^\top K a})$ for any nonzero $a$. For the homogeneous mean field ferromagnet of strength $1-g_n$, $g_n\downarrow0$, the condition is exactly $\sqrt n\,g_n\to\infty$. We give the general formulation and proof before the interaction applications.
+
+\section{A local comparison of Cram\'er transforms}\label{sec:local}
+
+For each member of an array let $Z$ be a centered random vector in $\R^d$ with log Laplace transform $\psi(h)=\log \E e^{h^\top Z}$ finite in a neighborhood of the origin. Both $d$ and the size of the neighborhood can vary. Use its Cram\'er transform
+\[
+                 I(y)=\sup_h\{h^\top y-\psi(h)\}.
+\]
+Then $\psi=I^*$ by lower semicontinuity and convexity. For a finite law, $I(y)$ equals the least relative entropy of a reweighting giving mean $y$. Indeed the minimum as a function of $y$ is convex and lower semicontinuous by compactness, and its conjugate is $\psi$ by exponential tilting. This gives the asserted identity by convex duality. The Hessian formula in the introduction follows by local inversion of the gradient map, restricting to the span of the support for a singular covariance.
+
+Consider a list of linear observations $X_i=p_i^\top Z$, $1\le i\le n$, with mean zero and variance one. They need not span $\R^d$. We first give readily checked hypotheses on these single observations. Suppose for fixed positive $\lambda,c,L$ that
+\begin{equation}\label{eq:single}
+       \sup_i \E e^{\lambda |X_i|}\le L,\qquad
+       \E X_i^3=0,\qquad \E X_i^4\le3-c .
+\end{equation}
+For their own transforms $I_i$ write
+\begin{equation}\label{eq:defect}
+       j_i(s)=I_i(s)-s^2/2,\qquad
+       j_i(s)=c_i' s^4+O(|s|^5),\qquad c_i'=(3-\E X_i^4)/24 .
+\end{equation}
+The expansion is uniform on a fixed neighborhood of zero. Indeed the first five derivatives of the log Laplace transforms are uniformly bounded there and the second derivatives are bounded below by $1/2$ on a smaller interval. Invert the first derivatives and integrate. Choose $r_0>0$ fixed and small enough that
+\begin{equation}\label{eq:bounds}
+           c_1 |s|^4\le j_i(s)\le c_2 |s|^4
+                       \qquad (|s|\le r_0)
+\end{equation}
+for fixed $0<c_1<c_2$. Write $P$ for the matrix with rows $p_i^\top$. Our model cost on $\max_i |p_i^\top y|\le r_0$ is
+\begin{equation}\label{eq:G}
+               G(y)=|y|^2/2+\sum_i j_i(p_i^\top y).
+\end{equation}
+
+\begin{theorem}\label{thm:general}
+Under \eqref{eq:single}, suppose that for some fixed $\rho>0$
+\begin{equation}\label{eq:entropylocal}
+    \sup_{\substack{\|P y\|_\infty\le r_0\\ G(y)\le\rho}}
+                              |I(y)-G(y)|\longrightarrow0.
+\end{equation}
+Then $\|\Cov Z-I_d\|_{\op}\to0$. For any unit vectors $u$,
+\begin{equation}\label{eq:genclt}
+    u^\top Z\Longrightarrow\G(0,1)
+        \quad\Longleftrightarrow\quad
+          \max_i|p_i^\top u|\longrightarrow0
+        \quad\Longleftrightarrow\quad
+          \max_i|\Cov(X_i,u^\top Z)|\longrightarrow0 .
+\end{equation}
+The limits are described more precisely as follows. Order by decreasing $|p_i^\top u|$ and pass to a subsequence on which $p_i^\top u\to a_i$ and $X_i\Rightarrow B_i$ for every fixed index, taking the $B_i$ independent. Then $\sum_i a_i^2\le1$ and
+\begin{equation}\label{eq:genlaw}
+         u^\top Z\Longrightarrow
+           \sum_{i\ge1}a_i B_i+\sqrt{1-\sum_i a_i^2}\,G_0
+                      \qquad\text{in every fixed }W_p,\quad p\ge1 ,
+\end{equation}
+with $G_0$ an independent standard normal.
+\end{theorem}
+
+The prescribed form \eqref{eq:G} can use an initial prediction for the covariance. In particular for signs one may work with $Z=K^{-1/2}X$ and $P=K^{1/2}$ for a proposed positive definite matrix $K$. Then $\Cov X=(1+o(1))K$ in positive semidefinite order follows from the cost hypothesis. No uniform lower bound on the eigenvalues of $K$ is needed. When taking $K=C$ in \cref{thm:sign}, choose any factorization $C=P P^\top$ with full column rank, and $Z$ the unique vector with $P Z=X$. This vector exists almost surely since $X$ lies in the range of $C$. Its covariance is identity. A sufficiently small value of $\rho$ in \eqref{eq:entropylocal} puts $y$ in the ball of \eqref{eq:one}, with $m=P y$. The two costs are identical under this identification. Taking $u=P^\top a$ in \cref{thm:general} proves \cref{thm:sign}.
+
+Theorem~\ref{thm:general} includes symmetric bounded observations with a strictly negative fourth cumulant. A uniform variable on $[-\sqrt3,\sqrt3]$, for instance, has fourth moment $9/5$. A single observation may be continuous and need not be an extremal sign. The condition on the third moment is substantial for this form of the criterion. A nonzero third moment creates a signed cubic term in the cost, which can cancel between sites.
+
+
+\section{Rigidity of the cost}\label{sec:rigid}
+
+Write $\epsilon$ for the supremum in \eqref{eq:entropylocal}. Constants in this section are uniform in $n$. The norm $|\cdot|$ is Euclidean, $\|\cdot\|_q$ denotes the coordinate $\ell^q$ norm, and $A^{\circ k}$ means entrywise $k$th power. Write
+\[
+                         \Lambda=\|P\|_{2\to4}.
+\]
+
+\subsection{Bounds on a fixed ball}
+First observe that for $y$ outside the set in \eqref{eq:entropylocal}, on the segment from zero to $y$ there is some $s y$, $0<s<1$, in this set with $G(s y)\ge c_3>0$. Indeed stop at the first equality in either constraint, using \eqref{eq:bounds} for the coordinate constraint. Convexity and $I(0)=0$ give $I(y)\ge(c_3-\epsilon)/s$. The model cost is used only inside the displayed set.
+
+\begin{lemma}\label{lem:lambda}
+The norms $\Lambda$ are bounded, and for some $a>0$,
+\begin{equation}\label{eq:localexp}
+              \sup_{|u|=1}\E e^{a |u^\top Z|}\le C_1 .
+\end{equation}
+Also $\|\Cov Z-I_d\|_{\op}\to0$.
+\end{lemma}
+\begin{proof}
+If $\Lambda\to\infty$ along a subsequence, take a maximizing unit vector $w$ and put $x=P w$. Differentiation on the sphere gives $P^\top x^{\circ3}=\Lambda^4 w$. Hence
+\begin{equation}\label{eq:holder}
+                   \Lambda |w^\top y|\le\|P y\|_4
+\end{equation}
+by H\"older. Put $Y=\Lambda w^\top Z$. For $y$ in the set in \eqref{eq:entropylocal}, $|\Lambda w^\top y|\le(\rho/c_1)^{1/4}$ and $I(y)\ge0$. Outside this set apply the same bound at $s y$ and use the preceding linear lower bound on $I(y)$. Thus for all sufficiently small $|t|$, the conjugate formula
+\[
+                \log\E e^{tY}=\sup_y \{t\Lambda w^\top y-I(y)\}
+\]
+gives a uniform upper bound. By centering and Taylor's formula $\log\E e^{tY}\le C t^2$ on a smaller fixed interval. On the other hand for $0<z$ sufficiently small the vector $y=z w/\Lambda$ belongs to the set in \eqref{eq:entropylocal}, since $\|P y\|_4=z$ and $G(y)\le z^2/(2\Lambda^2)+c_2 z^4$. Taking $n\to\infty$ implies $C t^2\ge t z-c_2 z^4$ for all fixed small $t,z>0$. Taking $z=(t/(4c_2))^{1/3}$ is impossible for small $t$. This proves boundedness of $\Lambda$.
+
+Consequently \eqref{eq:entropylocal} holds on a fixed Euclidean ball $|y|\le b$ about zero. There $|y|^2/2\le G(y)\le |y|^2/2+C|y|^4$. By convexity $I(y)\ge (b/3)|y|$ for $|y|\ge b$ eventually. For a unit $u$ and $|t|\le b/4$, the supremum in $\psi(tu)$ can be restricted to this ball. Taking $y=t u$ for a lower bound gives
+\begin{equation}\label{eq:rough}
+            t^2/2-Ct^4-\epsilon\le\psi(tu)\le t^2/2+\epsilon .
+\end{equation}
+This proves \eqref{eq:localexp}. Now use $\psi(tu)=t^2\Var(u^\top Z)/2+O(|t|^3)$ uniformly on a smaller interval. First take $n\to\infty$ and then $t\to0$ to get the claimed covariance estimate.
+\end{proof}
+
+\subsection{Saturating one observation}
+Since $\Var X_i=1$, \cref{lem:lambda} implies $|p_i|=1+o(1)$ uniformly. We next show that
+\begin{equation}\label{eq:off}
+             b_n:=\max_i\left(\sum_{j\ne i}|p_j^\top p_i|^4\right)^{1/4}
+                                                       \longrightarrow0 .
+\end{equation}
+Fix $s>0$ small. Tilt by $\exp(t X_i)$ with $t$ chosen to give $\E_t X_i=s$. This is possible with $t=O(s)$ uniformly by \eqref{eq:single}. The new mean $y=\E_t Z$ satisfies $I(y)=t s-\log\E e^{t X_i}=I_i(s)$ by the supporting hyperplane for $\psi$. Also $|y|\le C s$ by \eqref{eq:localexp}, using $\E Z=0$ and Cauchy--Schwarz in any unit direction. Choose $s$ so that these means lie in the ball in \cref{lem:lambda}. Since $p_i^\top y=s$,
+\[
+        |y|^2/2+\sum_{j\ne i} j_j(p_j^\top y)=s^2/2+O(\epsilon).
+\]
+The left side is at least $s^2/(2|p_i|^2)$. By orthogonal decomposition,
+\[
+               |y-s p_i/|p_i|^2|=o(1),\qquad
+               \sum_{j\ne i}|p_j^\top y|^4=o(1).
+\]
+The estimates are uniform in $i$. Applying $\|P\|_{2\to4}\le C$ to the first difference proves \eqref{eq:off}. For unbiased signs with the actual covariance used in \cref{thm:sign}, the reweighting at this step is simply by $1+s X_i$, giving the exact mean $s C e_i$ in the original coordinates.
+
+\subsection{Eliminating fourth-order mass in small coordinates}
+The next elementary analytic fact is the source of rigidity.
+\begin{lemma}\label{lem:impossible}
+For $b>0$ there is no real random variable $Y$ satisfying on any open interval about zero
+\begin{equation}\label{eq:quartic}
+     \log\E e^{tY}=\sup_{s\in\R}\{t s-s^2/2-b s^4\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $M(z)=\E e^{zY}$ is analytic in a strip $|\Re z|<a$ for some $a>0$. Its logarithmic derivative $r=M'/M$ is meromorphic there. On the real interval the unique optimizer in \eqref{eq:quartic} equals $r(t)$ and satisfies
+\[
+                       r+4b r^3=z .
+\]
+The identity holds meromorphically throughout the strip and precludes any poles of $r$. Since $r$ is odd and real on the real interval, analytic continuation gives $r(\ii t)=\ii v(t)$ with $v(t)$ real and continuous for every real $t$. Hence $v-4b v^3=t$. For small positive $t$, $v(t)>0$, and it cannot vanish for any $t>0$. But $v-4b v^3$ is bounded above on $v\ge0$. This is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+Under the hypotheses of \cref{thm:general},
+\begin{equation}\label{eq:tail}
+   \lim_{e\downarrow0}\limsup_n\
+       \sup_{|w|=1}
+        \sum_{i:\,|p_i^\top w|\le e}|p_i^\top w|^4=0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If this fails, choose a subsequence and $e=e_n\downarrow0$ sufficiently slowly that $b_n=o(e)$ in \eqref{eq:off}, while the sum for some unit vector stays bounded away from zero. This is possible by increasing the cutoffs if necessary. Define the continuously differentiable function
+\[
+   g_e(x)=
+   \begin{cases}
+          x^4,& |x|\le e,\\
+          2e^2 x^2-e^4,& |x|>e .
+   \end{cases}
+\]
+Choose a unit vector $w$ maximizing $\sum_i c_i' g_e(p_i^\top w)$, with $c_i'$ from \eqref{eq:defect}. Write
+\[
+      x=P w,\quad v_i=c_i' x_i\min(x_i^2,e^2),\qquad
+      T=\sum_i x_i v_i .
+\]
+Then $T$ is at least half the displayed maximum, hence bounded below by a positive constant. Also $T\le C\Lambda^4$ and $\|v\|_{4/3}\le C\Lambda^3$. Stationarity on the sphere gives $T w=P^\top v$. Taking the inner product with $p_j$ yields
+\[
+          T |x_j|\le C |p_j|^2 e^2 |x_j|+b_n\|v\|_{4/3}.
+\]
+Thus $\|x\|_\infty\le C b_n<e$ for all large $n$. In particular \emph{every} coordinate is in the quartic part of the maximizing objective, so
+\[
+      T w=P^\top(c_i' x_i^3)_i,\qquad T=\sum_i c_i' x_i^4 .
+\]
+Pass to a further subsequence on which $T\to b_*>0$. H\"older in the last identities gives for all $y$
+\begin{equation}\label{eq:lower4}
+               \sum_i c_i'(p_i^\top y)^4\ge T |w^\top y|^4 .
+\end{equation}
+
+For the conjugate formula at a fixed small $t$, we require a lower bound on $G(y)$ with the exact coefficient $T$. The Taylor remainders at an arbitrary $y$ in the ball need not vanish. We therefore use a supporting hyperplane at a point whose coordinates all tend to zero. The functions $j_i$ are convex on a sufficiently small fixed interval about zero, since $j_i''(s)=12c_i' s^2+O(|s|^3)$ uniformly by the same inverse differentiation as in \eqref{eq:defect}. Shrink the Euclidean ball to ensure this convexity. For fixed $s$ sufficiently small,
+\begin{align*}
+ G(s w)&=s^2/2+s^4 T+o(1),\\
+ \nabla G(s w)&=(s+4s^3 T)w+o(1)
+\end{align*}
+in Euclidean norm in the second line. Indeed the cost remainder is bounded by $C\|x\|_\infty\sum_i x_i^4$ and the gradient remainder by
+$C\|P^\top\|_{4/3\to2}\|(x_i^4)_i\|_{4/3}\le C\Lambda\|x\|_\infty\|x\|_4^3$.
+
+For small $t$ choose $s$ solving $s+4b_*s^3=t$. In $\psi(t w)$ we may again restrict to the smaller ball by convexity of $I$. Test $y=s w$ for the lower bound and use the supporting hyperplane of $G$ at this same point for the upper bound. Since $I-G=o(1)$ uniformly there,
+\[
+       \lim \psi(t w)=t s-s^2/2-b_* s^4
+               =\sup_{v\in\R}\{t v-v^2/2-b_* v^4\}.
+\]
+A subsequential limit of $w^\top Z$ has this log Laplace transform on a neighborhood of zero by \eqref{eq:localexp}. This contradicts \cref{lem:impossible}.
+\end{proof}
+
+
+\section{Identifying the limiting laws}\label{sec:limits}
+We prove \cref{thm:general}. Write $q=P u$ and use the ordering and subsequences in that theorem. If the list ends, absent coefficients may be taken as zero. For each fixed $k$, the matrix $H$ consisting of the first $k$ rows of $P$ satisfies
+\begin{equation}\label{eq:gram}
+                   A=H H^\top=I_k+o_{\op}(1)
+\end{equation}
+by \eqref{eq:off} and $|p_i|\to1$ uniformly. We consider available rows if there are fewer than $k$. Consequently $\sum_{i\le k}a_i^2\le1$ by projection. Further,
+\begin{equation}\label{eq:tailq}
+            \lim_{k\to\infty}\limsup_n\sum_{i>k}|q_i|^4=0 ,
+\end{equation}
+by \eqref{eq:tail}, using $|q_{k+1}|\le C(k+1)^{-1/4}$.
+
+Fix small $t$ and use a ball as in \cref{lem:lambda}, small enough for all the one-site estimates. For the upper bound on $\psi(tu)$, discard $j_i$ with $i>k$ in the comparison, since each is nonnegative on the ball. At fixed $h=H y$ optimize the unrestricted component of $y$ perpendicular to the rows of $H$. Write $q_*=H u$. This gives
+\begin{align}
+ \psi(tu)&\le
+       \tfrac12 t^2(1-q_*^\top A^{-1}q_*)+\epsilon\notag\\
+        &\quad+\sup_{\|h\|_\infty\le r_0}
+          \left\{t q_*^\top A^{-1} h-\tfrac12 h^\top A^{-1} h
+                       -\sum_{i\le k} j_i(h_i)\right\}.          \label{eq:upper}
+\end{align}
+Replacing $A$ by $I_k$ costs $o(1)$ for fixed $k$. The supremum then equals $\sum_{i\le k}\psi_i(t q_i)$, with $\psi_i(s)=\log \E e^{sX_i}$, since the maximizing coordinates $\psi_i'(t q_i)$ belong to this interval for small $t$.
+
+For the lower bound take
+\[
+         h_i=\psi_i'(t q_i),\qquad
+       y=t u+H^\top A^{-1}(h-t q_*).
+\]
+Since $|\psi_i'(s)|\le C |s|$ uniformly near zero and $|q_*|\le 2$ eventually by \eqref{eq:gram}, $|y|\le C |t|$ with a constant independent of $k$. Choose $t$ small enough to stay in the ball. This point achieves the bound in \eqref{eq:upper} up to $o(1)$ for fixed $k$ and the omitted cost. By \eqref{eq:off}, for fixed $k$,
+\[
+     \left(\sum_{i>k}|p_i^\top(y-t u)|^4\right)^{1/4}
+                      \le b_n\sqrt{k}\,|A^{-1}(h-t q_*)|=o(1).
+\]
+Thus the omitted cost is bounded by $C t^4\sum_{i>k}|q_i|^4+o(1)$. Now let $n\to\infty$ and then $k\to\infty$. By \eqref{eq:tailq} and the uniform exponential moments,
+\begin{equation}\label{eq:limmgf}
+    \lim\psi(t u)=
+        \tfrac12 t^2\left(1-\sum_i a_i^2\right)
+                  +\sum_i\log\E e^{t a_i B_i}
+\end{equation}
+on a fixed neighborhood of zero. The independent series in \eqref{eq:genlaw} converges in $L^2$, and its Laplace transform is given by the corresponding sum of logarithms for small $t$, by uniform exponential integrability of the partial sums. The bound $|\log\E e^{s B_i}|\le C s^2$ near zero suffices. Equation \eqref{eq:localexp} now gives convergence to the law in \eqref{eq:genlaw} in every stated metric by uniqueness and uniform integrability.
+
+The fourth cumulant of the limit is $\sum_i a_i^4(\E B_i^4-3)$, by independent summation and convergence in fourth moment. This is strictly negative if any $a_i\ne0$. Conversely if every $a_i=0$ the limit is a standard normal. Every subsequence admits the extractions used here, by \eqref{eq:single} and the bounds on the rows of $P$. Since $\Cov Z=I+o_{\op}(1)$, the two tests in \eqref{eq:genclt} are equivalent. This proves \cref{thm:general} and hence also \cref{thm:sign}.
+\qed
+
+\begin{corollary}[Joint limits]\label{cor:joint}
+For a fixed number $k$ of linear statistics $U^\top Z$ with $U^\top U\to\Sigma$ finite, put $a_i^{(n)}=U^\top p_i\in\R^k$ and order the observations by decreasing $|a_i^{(n)}|$. If $a_i^{(n)}\to a_i$ and $X_i\Rightarrow B_i$ termwise, the limit in every fixed $W_p$ is the independent sum
+\[
+             \sum_i a_i B_i+
+                    \G\left(0,\Sigma-\sum_i a_i a_i^\top\right).
+\]
+In particular jointly Gaussian convergence is equivalent to Gaussian convergence of the individual coordinates, allowing zero limiting variances.
+\end{corollary}
+\begin{proof}
+For every fixed number of leading rows use \eqref{eq:gram} to get $\sum a_i a_i^\top\preceq\Sigma$. Apply the preceding argument to each projection $U z$. In case $|U z|\to0$ use \cref{lem:lambda} directly. Otherwise normalize that direction. The common ordering suffices since the sum of fourth powers of $|a_i^{(n)}|$ is bounded and \eqref{eq:tail} still controls small projected entries in the tail. Use Cram\'er--Wold and the uniform moment bounds. Finally if any $a_i$ is nonzero some coordinate has a strictly negative limiting fourth cumulant along that subsequence.
+\end{proof}
+
+\subsection{Two cautions}
+The size of the fixed neighborhood matters. On a shrinking ball an additive error tending to zero need not say anything about the fluctuations. For example take three signs $X_1,X_2,X_3$ with $X_1,X_2$ independent unbiased and $X_3=X_1 X_2$. Append independent unbiased signs. The covariance is identity, the cost is smooth near zero on the first three coordinates, and the cost comparison holds with vanishing additive error on any shrinking ball. The unit statistic $(X_1+X_2+X_3)/\sqrt3$ has nonzero third moment, contrary to \eqref{eq:limits}.
+
+For a failure even of the CLT with small correlations, condition independent fair signs on $|\sum_i X_i|\le\sqrt n$ and standardize their sum by its own standard deviation. The standard deviation of the sum is asymptotic to a positive constant times $\sqrt n$ by the independent CLT and truncation. Its limit after standardization is a rescaled truncated normal and each correlation has order $n^{-1/2}$ by exchangeability. Along odd $n\ge3$ the covariance is invertible, since the off-diagonal covariances are constant, the sum has positive variance and the signs are not almost surely equal. The mean zero is an interior point of the convex hull of the support by symmetry and full span. By continuity one can again choose shrinking balls on which the additive cost comparison holds. The small-correlation test needs structural information on the joint law.
+
+
+\section{All external fields and a Lindeberg theorem}\label{sec:fields}
+
+Let $\mu$ be any probability of full support on $\xx$, with no symmetry assumption. For $h\in\R^n$ write
+\[
+    \mu_h(x)\propto e^{h^\top x}\mu(x),\qquad
+     m=\E_h X,\quad C=\Cov_h X,\quad d_i=1-m_i^2,\quad D=\diag(d_i).
+\]
+The map from $h$ to the vector of means is a bijection onto $(-1,1)^n$. Indeed for any prescribed interior mean $m_*$ the log partition function minus $h^\top m_*$ is strictly convex and coercive by full support, with a unique minimizer. In particular there is a unique \emph{balanced} tilt at which all means are zero.
+
+Here is a criterion on the inverse susceptibility, with no fixed spectral gap. Suppose that for a positive definite matrix $K$ independent of $h$ and $\delta\to0$,
+\begin{equation}\label{eq:response}
+       (1-\delta)R\preceq C\preceq(1+\delta)R
+         \quad\text{for every } h,\qquad
+                     R=(K^{-1}+D^{-1}-I)^{-1}.
+\end{equation}
+The inequalities are in positive semidefinite order. Equivalently one may use the balanced covariance for $K$ with an error of the same order. Indeed this follows by evaluating at the balanced tilt, inverting and using $D^{-1}-I\succeq0$. This criterion says that the change of inverse susceptibility with the field is accounted for by changing the inverse single-site variances, to small relative error. Put
+\[
+      W=I-K^{-1},\qquad S=(I-D^{1/2}W D^{1/2})^{-1/2}.
+\]
+Then $R=D^{1/2}S^2 D^{1/2}$.
+
+\begin{theorem}\label{thm:field}
+Assume \eqref{eq:response}. At any fields and for any nonzero coefficients $a$ let
+\[
+          \sigma^2=a^\top R a,\qquad u=S D^{1/2}a,\qquad
+          \xi_i=(X_i^*-m_i)/\sqrt{d_i},
+\]
+where the $X_i^*$ are independent signs with means $m_i$. Then
+\begin{align}
+         W_2\left(a^\top(X-m),u^\top\xi\right)&=o(\sigma),         \label{eq:fieldw}\\
+      \frac{a^\top(X-m)}{\sigma}\Longrightarrow\G(0,1)
+       \quad&\Longleftrightarrow\quad
+          \sum_{|a_i|>\eps\sigma}d_i a_i^2=o(\sigma^2)
+                              \quad\text{for all }\eps>0.         \label{eq:fieldlf}
+\end{align}
+The variance of the independent comparison is exactly $\sigma^2$.
+\end{theorem}
+
+The standard deviation can tend to zero. The ratio $\sum_i d_i a_i^2/\sigma^2$ can tend to infinity or to zero. The comparison needs no restriction on the probability of the less likely sign at any site. The proof below allows the top eigenvalue of $W$ to approach one. We use \cref{prop:four} both for linear tilts and when conditioning on a single site.
+
+\subsection{What the comparison forces at the balanced field}
+Let $h_*$ be the balanced field. For the cost $\cI$ relative to $\mu_{h_*}$, its Hessian at any interior mean is $C^{-1}$ at the tilt with these means. This follows from convex duality and inversion of the gradient map. Integrate \eqref{eq:response} in its inverse form from zero twice, along each segment, obtaining
+\begin{equation}\label{eq:balancedcost}
+  \cI(m)=(1+O(\delta))\left(\tfrac12 m^\top K^{-1}m+\sum_i j(m_i)\right)
+                   \qquad(m\in(-1,1)^n).
+\end{equation}
+Here $j''(s)=1/(1-s^2)-1$. Apply \cref{thm:general,prop:four} with $Z=K^{-1/2}X$ at the balanced field and $P=K^{1/2}$. In particular for arbitrary vectors $x$,
+\begin{align}
+   \|x\|_4&\le C_1 (x^\top K^{-1}x)^{1/2},\notag\\
+    x^\top K^{-1}x=O(1),\quad \|x\|_\infty=o(1)
+                &\quad\Longrightarrow\quad\sum_i x_i^4=o(1).      \label{eq:diffuse}
+\end{align}
+For the last implication write $x=P y$ with $|y|$ bounded, and pass to subsequences on which $|y|$ tends to zero or is bounded below. An a priori bound on $\|K\|_{\op}$ would give both of these facts directly.
+
+Condition \eqref{eq:response} persists under any pinning with the same error, using the principal submatrix of $W$ on the remaining sites, equivalently using the principal submatrix of $K^{-1}$ for the new inverse. Indeed take fields on the fixed sites to infinity with the chosen signs. The formula for $R$ in terms of $S$ is continuous down to zero variances since $I-D^{1/2}W D^{1/2}$ is positive definite for $0\preceq D\preceq I$. Equation \eqref{eq:diffuse} holds uniformly after restrictions by extending $x$ by zero.
+
+Throughout the proof $C_1,C_2,\ldots$ denote constants that may be increased. Put $\kappa=\sqrt{\delta}$, allowing a slightly enlarged positive $\delta$ if necessary. Uniformly, including after any pinnings,
+\begin{equation}\label{eq:rows}
+   |W_{ii}|\le C_1\delta,\qquad
+   0\le b_i=(W K W)_{ii}=K_{ii}-1-W_{ii}\le C_1\delta,\qquad
+                          |W_{ij}|\le C_1\kappa .
+\end{equation}
+To see this, pin all but one spin and balance it for the diagonal of $W$. Balance the current system for the diagonal of $K$. For the last bound use Cauchy--Schwarz with $K$ and $K^{-1}$. In a restricted system $K$ here denotes the inverse of the restricted precision. Since $R\preceq K$,
+\begin{equation}\label{eq:corr}
+          R=D+D(W+W R W)D,\qquad
+           |(W+W R W)_{ij}|\le C_1\kappa,\quad
+                    R_{ii}=d_i(1+O(\delta)).
+\end{equation}
+
+For a vector $a$ write $E=a^\top R a=|u|^2$, $x=R a$, $p=D^{-1}x$ and $\tilde a_i=u_i/\sqrt{d_i}$. Then
+\begin{equation}\label{eq:transform}
+     |p_i-a_i|\le\sqrt{b_i E},\qquad
+                 |\tilde a_i-a_i|\le\sqrt{b_i E}.
+\end{equation}
+Indeed $p=a+W R a$. For the second bound use
+\[
+  (I-S^{-1})^2\preceq S^2+S^{-2}-2I
+               =D^{1/2}W R W D^{1/2}
+\]
+by scalar functional calculus. Apply this to the $i$th coordinate in $(I-S^{-1})u$. This step controls the change of every raw coefficient even though the standardized spins may be unbounded.
+
+\subsection{Small coefficients when the gap can close}
+Suppose $E$ is bounded and $\|a\|_\infty\to0$. Tilt by $s a$ from the current field and use the symbols $m,D,R,E,x,p,C$ at this new field. We have
+\begin{equation}\label{eq:smallfield}
+     W_2\big(a^\top(X-m(0)),\G(0,E(0))\big)=o(1)
+\end{equation}
+under the original law, including if the initial energy tends to zero. To prove this note
+\begin{equation}\label{eq:der}
+   E'=-2\sum_i m_i p_i^2(Ca)_i,\qquad
+           |E'|\le C_1\sqrt E\left(\sum_i d_i p_i^4\right)^{1/2}.
+\end{equation}
+Indeed $m'=C a$, and $R^{-1}\succeq\diag(m_i^2/d_i)$ implies
+$(m_i p_i^2)_i^\top R(m_i p_i^2)_i\le\sum_i d_i p_i^4$ by the variational formula, including when some $m_i=0$. Apply \eqref{eq:response} and Cauchy--Schwarz.
+
+Uniformly as long as $E$ stays bounded, $\|x\|_\infty\le\|p\|_\infty=o(1)$ by \eqref{eq:transform}, and $x^\top K^{-1}x\le E$. By \eqref{eq:diffuse},
+\[
+  \sum_i d_i p_i^4\le\sum_i x_i^4+
+             3\|p\|_\infty^2\sum_i d_i m_i^2 p_i^2=o(1).
+\]
+Use $d_i-d_i^4\le3d_i m_i^2$ and the same bound on $R^{-1}$ to control the last sum by $E$. Stop at a first exit above $2E(0)+1$ on any fixed compact interval about zero in either direction. Equation \eqref{eq:der} rules out such an exit eventually and gives $E(s)=E(0)+o(1)$ locally uniformly. The second derivative of the log Laplace transform of the centered statistic is $a^\top C a=E(0)+o(1)$. Integrating twice gives \eqref{eq:smallfield} by subsequences and convergence of second moments. This argument works also in every restricted system.
+
+
+\subsection{Stability under a single pin}
+We need a bound on successive restrictions of the response. Fix a site $i$, reveal its value $s_i$, and put $\pi=\PP_h(X_i=-s_i)$. Write $o$ for the remaining sites, $D^o$ for the original diagonal there, $R^o=((D^o)^{-1}-W_{oo})^{-1}$ and $R^{\rm pin}$ for the response using the marginals under the pinning. All the following estimates hold also after arbitrary previous pinnings, using the current parameters.
+
+\begin{lemma}\label{lem:onepin}
+Uniformly in the revealed value, the log odds of every other spin change in absolute value by at most $C_1\kappa\pi$. Moreover
+\begin{align}
+        (1-C_1\kappa\pi)R^o\preceq R^{\rm pin}
+                          &\preceq (1+C_1\kappa\pi)R^o,\notag\\
+  a_i=0\quad\Longrightarrow\quad
+       (a^o)^\top R^o a^o\ \le\ a^\top R a
+                      &\le(1+C_1\delta d_i)(a^o)^\top R^o a^o .
+                                                              \label{eq:onepin}
+\end{align}
+\end{lemma}
+\begin{proof}
+Tilting two sites to make their means zero preserves their joint odds ratio. Under this tilt the correlation is $O(\kappa)$ by \eqref{eq:response} and \eqref{eq:corr}. A balanced two-by-two table with correlation $\rho$ has odds ratio $((1+\rho)/(1-\rho))^2$. Thus the two possible conditional log odds at a remaining site differ by $O(\kappa)$. Their positive and negative probabilities separately have ratio $1+O(\kappa)$. Interpolating in the probability with the mixing weights $1-\pi,\pi$ proves the log odds assertion by the derivative of log odds. In particular the new marginal variance at $j\ne i$ equals $d_j(1+O(\kappa\pi))$.
+
+A simple comparison of diagonal variances alone would lose the inverse spectral gap. Balance only spin $i$, writing $C_*,R_*$ for the resulting matrices, and put
+\[
+                           v=C_* e_i-e_i .
+\]
+Then $v_i=0$, and for $j\ne i$ the two marginal means conditional on $X_i=\pm1$ differ by $2v_j$, independently of the original field at $i$. By \eqref{eq:response} and \eqref{eq:rows},
+\begin{align*}
+      |R_*^{-1/2}(C_*-R_*)e_i|&\le\delta\sqrt{(R_*)_{ii}},\\
+      |R_*^{-1/2}(R_*e_i-e_i)|^2
+           &=(R_*)_{ii}-2+(R_*^{-1})_{ii}\le C_1\delta .
+\end{align*}
+Consequently $v^\top K^{-1}v\le C_2\delta$ and $\|v\|_4\le C_3\kappa$ by \eqref{eq:diffuse}.
+
+Write $H^o=(R^o)^{-1}$. The change in the mean at $j\ne i$ has magnitude $2\pi |v_j|$. At $|m_j|\ge1/2$, the change in $1/d_j$ is at most $C_1\kappa\pi m_j^2/d_j$ by the log odds assertion. At $|m_j|<1/2$ it is bounded by $C_1(\pi|m_j v_j|+\pi^2 v_j^2)$ by Taylor's formula. For every vector $x$ on $o$,
+\[
+   \sum_{j\ne i}x_j^2 v_j^2\le\|x\|_4^2\|v\|_4^2
+                   \le C_1\kappa^2 x^\top H^o x,\qquad
+   \sum_{j\ne i}x_j^2 m_j^2/d_j\le x^\top H^o x .
+\]
+For the first extend $x$ by zero at $i$. Cauchy--Schwarz bounds the remaining cross term. Hence the change of $H^o$ is between $\pm C_1\kappa\pi H^o$. Inversion gives the first assertion of \eqref{eq:onepin}.
+
+For $a_i=0$, block inversion gives
+\[
+    a^\top R a=(a^o)^\top R^o a^o+
+                        R_{ii}(W_{io}R^o a^o)^2.
+\]
+We have $W_{io}R^o W_{oi}\le b_i$ by restricting the variational formula for $(W K W)_{ii}$ to vectors vanishing at $i$ and using $D^o\preceq I$. Use \eqref{eq:corr} and Cauchy--Schwarz to conclude.
+\end{proof}
+
+\subsection{Separating large coefficients}
+Normalize $a^\top R a=1$. Choose $e\downarrow0$ with $\kappa/e^2\to0$. Write
+\[
+      A=\{i:|a_i|>e\},\qquad l_i=a_i\1_{\{i\in A\}},\qquad f=a-l .
+\]
+By \eqref{eq:transform} and $\sum_i d_i\tilde a_i^2=1$,
+\begin{equation}\label{eq:large}
+       \sum_{i\in A}d_i a_i^2\le4,\quad
+       \sum_{i\in A}d_i|a_i|\le 4/e,\quad
+       \sum_{i\in A}d_i\le 4/e^2 .
+\end{equation}
+By \eqref{eq:corr} and \eqref{eq:transform},
+\begin{equation}\label{eq:largeR}
+       l^\top R l=\sum_{i\in A}d_i a_i^2+o(1),\qquad
+       l^\top R a=\sum_{i\in A}d_i a_i^2+o(1).
+\end{equation}
+In the first equation the error is $O(\kappa/e^2)$ by the squared weighted $\ell^1$ bound. In the second use $p_i-a_i=O(\kappa)$ on $A$. Thus $f^\top R f$ is bounded and the two parts have asymptotically additive variances.
+
+Reveal the spins of $A$ in a fixed order, using fresh independent uniforms at successive steps to draw each sign. Use the same uniforms to construct independent signs $X_i^*$ of the original marginal laws. At step $i$ write $\hat d_i$ for the variance just before the reveal and $\pi_i$ for the conditional probability of the opposite value as in \cref{lem:onepin}. By total variance and the elementary binary calculation,
+\[
+              \E\hat d_i\le d_i,\qquad
+                   \E\pi_i=\tfrac12\E\hat d_i .
+\]
+Consequently $\sum_{i\in A}(\kappa\pi_i+\delta\hat d_i)\to0$ in probability. By \cref{lem:onepin} the log odds at all unrevealed spins stay within $o_{\PP}(1)$ of their originals simultaneously. Applying \eqref{eq:onepin} at successive steps to the vector $f$, which vanishes at every revealed site, shows that the final conditional response energy is $f^\top R f+o_{\PP}(1)$. Thus
+\begin{equation}\label{eq:varcond}
+             \Var(f^\top X\mid X_A)=f^\top R f+o_{\PP}(1)
+\end{equation}
+by \eqref{eq:response} for the pinned law. The expectation of the left side is at most $\Var(f^\top X)=f^\top R f+o(1)$. Nonnegativity and boundedness of the deterministic term give convergence of the difference in $L^1$. Total variance then shows that the shift of the conditional mean converges to zero in $L^2$.
+
+We also have
+\begin{equation}\label{eq:couple}
+                \E|l^\top(X-X^*)|^2=o(1).
+\end{equation}
+Here are details to handle coefficients of arbitrarily large size. Just before revealing $i$, the conditional covariance $c_i$ of $X_i^*,X_i$ lies between zero and $d_i$ and equals $(1+o_{\PP}(1))d_i$ simultaneously by the log odds control. Indeed with $+1$ probabilities $p,q$ it is $4\min(p,q)(1-\max(p,q))$. For $j$ revealed before $i$, $\Cov(X_i^*,X_j)=0$ by independence. For $j$ revealed later, the regression coefficient of $X_j$ on $X_i$ conditional on the past is half the difference of two means, of magnitude at most $C_1\kappa d_{j\mid\mathrm{past}}$ by the log odds estimate. The future draws use fresh randomness, so
+\[
+        |\Cov(X_i^*,X_j)|\le C_1\kappa\,\E(c_i d_{j\mid\mathrm{past}})
+                                  \le C_1\kappa d_i d_j.
+\]
+Sum with the coefficients of $l$. The off-diagonal terms cost $O(\kappa/e^2)$ by \eqref{eq:large}; the diagonal terms sum to $\sum_{i\in A}d_i a_i^2+o(1)$. Both variances equal this up to $o(1)$ by \eqref{eq:largeR} and \eqref{eq:response}. This proves \eqref{eq:couple}.
+
+Conditional on the uniforms used so far, generate the remaining centered statistic by the one-dimensional quantile coupling with a fresh standard normal $G_0$. Equation \eqref{eq:smallfield} applies after any pinnings with bounded remaining energy. By \eqref{eq:varcond} and deterministic selection of pinnings, the conditional squared transportation cost of the conditionally centered part against $\sqrt{f^\top R f}\,G_0$ tends to zero in probability. It is uniformly integrable by the $L^1$ conclusion for the conditional variances. Together with the mean shift bound and \eqref{eq:couple} this proves a comparison in $W_2$ up to $o(1)$ with
+\[
+            \sum_{i\in A}a_i(X_i^*-m_i)+\sqrt{f^\top R f}\,G_0.
+\]
+Changing the first coefficients to $\tilde a_i$ costs $O(\kappa/e)$ in $L^2$ by independence and \eqref{eq:transform}. Off $A$, the summands with coefficients $\tilde a_i$ have uniformly vanishing size and their total variance is $f^\top R f+o(1)$ by \eqref{eq:largeR}. The independent CLT and convergence of second moments, applied along subsequences, give \eqref{eq:fieldw}.
+
+Finally a centered sign takes values of magnitude at most two and its less likely value has magnitude at least one and carries at least half the variance. Thus Lindeberg's condition for the independent array is equivalent to the right side of \eqref{eq:fieldlf}, by \eqref{eq:transform} and bracketing fixed thresholds. If the independent comparison tends to the standard normal, its maximum individual variance must vanish. Otherwise select one summand of variance bounded below. If the less likely probability tends to zero, this summand tends to zero in probability while the remaining variance stays bounded away from one, contradicting lower semicontinuity of the second moment. Otherwise pass to a subsequence giving a nondegenerate binary summand independent of a tight remainder, contradicting Cram\'er's decomposition theorem. The independent Lindeberg--Feller theorem now gives both directions. This proves \cref{thm:field}.
+\qed
+
+
+\section{A matrix test for signed Ising models}\label{sec:ising}
+
+Consider
+\begin{equation}\label{eq:ising}
+  \PP_h(X=x)\propto\exp(h^\top x+x^\top W x/2),\qquad
+           x\in\xx,\qquad W=W^\top,\quad W_{ii}=0,\quad I-W\succ0 .
+\end{equation}
+There is no restriction on the signs of the off-diagonal entries. Recall $K,\eta$ from \eqref{eq:parameter} and put
+\begin{equation}\label{eq:r}
+             b_i=(W K W)_{ii}=K_{ii}-1,\qquad
+             r_i=b_i+\sum_j W_{ij}^2,\qquad D_r=\diag(r_i).
+\end{equation}
+An equivalent formulation of the parameter bound is $D_r\preceq\eta(I-W)$. In particular $r_i\le\eta$ since $W$ is hollow. One term in $r_i$ measures the variance of the local interaction field under the predicted zero-field covariance, the other under independent fair signs.
+
+\begin{theorem}\label{thm:ising}
+If $\eta$ is sufficiently small then, uniformly for all $h\in\R^n$,
+\begin{equation}\label{eq:isingbound}
+      (1-C_1\eta)(D^{-1}-W)^{-1}\preceq\Cov_h X
+         \preceq(1+C_1\sqrt\eta)(D^{-1}-W)^{-1}
+\end{equation}
+with a universal constant $C_1$. Thus $\eta\to0$ implies \cref{thm:field}. In particular at $h=0$ for every nonzero $a$, writing $\sigma^2=a^\top K a$,
+\[
+   \Var(a^\top X)\sim\sigma^2,\qquad
+   \frac{a^\top X}{\sigma}\Longrightarrow\G(0,1)
+                \quad\Longleftrightarrow\quad
+                         \|a\|_\infty=o(\sigma).
+\]
+\end{theorem}
+
+We give the four-point calculation and the covariance lower bound in full. The argument is related to \cite{GSZ}. In the upper bound we will test a projection onto the individual scores against the inverse of a matrix with a potentially small eigenvalue. The entrywise product in \cref{lem:matrix} keeps this cost bounded.
+
+\subsection{Matrix bounds}
+Write $T_{ij}=\tanh W_{ij}$ entrywise, and $\circ$ for entrywise multiplication. Constants $C_1,C_2,\ldots$ in this section are universal and may change.
+
+\begin{lemma}\label{lem:matrix}
+For sufficiently small $\eta$, $I-T\succ0$ and $K_T=(I-T)^{-1}$ satisfies
+\begin{align}
+   (1-C_1\eta^{3/2})K\preceq K_T&\preceq(1+C_1\eta^{3/2})K,\notag\\
+       0\le (K_T)_{ii}-1&\le C_1 r_i,\qquad
+                   \|K_T\circ T\|_{\op}\le C_1\eta.              \label{eq:KT}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The absolute row sums of $T-W$ are at most $C_1\sqrt\eta\, r_i$ in row $i$, using $|\tanh x-x|\le C_1 |x|^3$. Consequently
+\[
+       \pm(T-W)\preceq C_1\sqrt\eta\, D_r
+                          \preceq C_1\eta^{3/2}(I-W).
+\]
+Inversion gives the first assertion. Also $|(K_T)_{ij}|\le C_1$ by its diagonal bound from $K_{ii}=1+b_i$. Thus
+\[
+       (K_T)_{ii}-1=(T K_T T)_{ii}
+              \le 2(W K_T W)_{ii}+
+                        C_1\left(\sum_j|T_{ij}-W_{ij}|\right)^2
+              \le C_2 r_i .
+\]
+
+We claim $\|(K_T-I)^{\circ2}\|_{\op}\le C_1\eta$. Write $T=T_+-T_-$ for the positive and negative spectral parts. By scalar functional calculus
+\[
+       K_T-I=T_+ + B_+ - N,\qquad
+       B_+=T_+ K_T T_+,\qquad N=T_-(I+T_-)^{-1}.
+\]
+For $T_+$ and $N$ the entrywise squares have row sums at most $(T^2)_{ii}\le r_i$, since their matrix squares are bounded by $T^2$. For $B_+$ use $0\preceq B_+\preceq K_T$ and $(B_+)_{ii}\le (T K_T T)_{ii}\le C_1 r_i$. For any positive semidefinite $B$,
+\begin{equation}\label{eq:tensor}
+      \|B^{\circ2}\|_{\op}\le
+             \|B^{1/2}\diag(B_{ii})B^{1/2}\|_{\op}.
+\end{equation}
+Indeed for $v_i=B^{1/2}e_i$ the Gram matrix of $v_i\otimes v_i$ is $B^{\circ2}$. The sum of their outer products is dominated by $\sum_i B_{ii}(v_i v_i^\top)\otimes I$. Apply \eqref{eq:tensor} to $B_+$ and use
+$\|D_r^{1/2} K_T D_r^{1/2}\|_{\op}\le C_1\eta$ by the first assertion. Entrywise squaring the sum of three matrices costs at most three times the sum of the entrywise squares, with norms compared using nonnegative test vectors. This proves the claim. Finally $K_T\circ T=(K_T-I)\circ T$, so by Cauchy--Schwarz on the quadratic forms with absolute coefficients,
+\[
+   \|K_T\circ T\|_{\op}\le
+       \|(K_T-I)^{\circ2}\|_{\op}^{1/2}\|T^{\circ2}\|_{\op}^{1/2}
+                       \le C_1\eta .
+\]
+\end{proof}
+
+\subsection{Four points and the single-site scores}
+In the rest of this section suppress the field subscript. Use the local variables
+\[
+  z_i=h_i+(W X)_i,\qquad A_i=e^{-X_i z_i},\qquad S_i=X_i A_i .
+\]
+Here $S$ denotes the vector of scores, separate from the square root in \cref{sec:fields}. Conditional on all spins except $i$, the means of $X_i,A_i,A_i^2,S_i,X_i A_i^2$ are respectively $\tanh z_i,\sech z_i,1,0,-\tanh z_i$. For a function $f$ on the cube put
+\[
+   \partial_i f=\tfrac12(f(X^{i,+})-f(X^{i,-})),\qquad
+        g_i=A_i\partial_i f,\qquad L f=\sum_i X_i g_i ,
+\]
+where $X^{i,\pm}$ replaces the $i$th spin by $\pm1$. Then
+\begin{align}
+ \E F L f&=\E\sum_i \sech z_i\,\partial_i F\,\partial_i f
+           =\E(\partial F)^\top g,                               \label{eq:L}\\
+ \E(Lf)^2&=\E g^\top(I-T)g+
+        \sum_{i\ne j}(1-T_{ij}^2)\E[A_i A_j(\partial_i\partial_j f)^2].
+                                                                   \label{eq:four}
+\end{align}
+The first follows by conditioning off one site. For the second, condition off $i,j$ and reweight the four possible values by $A_i A_j$. The weights in the resulting table are proportional to $\exp(-W_{ij}X_i X_j)$. Thus the means are zero and the correlation is $-T_{ij}$. Write $\partial_i f=u+v X_j,\ \partial_j f=w+v X_i$ there. The average of
+$(X_i X_j+T_{ij})(u+v X_j)(w+v X_i)$ under the new table is $(1-T_{ij}^2)v^2$. Summing the ordered pairs gives \eqref{eq:four}.
+
+By \eqref{eq:L} the operator $L$ is self-adjoint, has constants as kernel and maps onto all centered functions. As $\E[X L f]=\E g$, \eqref{eq:four} gives
+\begin{equation}\label{eq:crudeIsing}
+                       C\preceq K_T
+\end{equation}
+by duality. Indeed the square of $a^\top\E g$ is at most $(a^\top K_T a)\E(L f)^2$. We also have, with $Q=\Cov A$,
+\begin{align}
+       \E SS^\top &= I-T\circ\E AA^\top,\notag\\
+           Q &\preceq (I-T)\circ\E SS^\top
+                    = I+ T^{\circ2}\circ\E AA^\top\preceq C_1 I .
+                                                               \label{eq:Q}
+\end{align}
+The first follows from the same four-point table. For the second, observe
+\[
+             \E (w^\top A)L f
+                  =\E(\diag(w) S)^\top(I-T)g .
+\]
+Indeed for $i\ne j$ the reweighted table gives
+$\E A_i X_j g_j=-T_{ij}\E S_i g_j$ because $\partial_j f=w_0+v X_i$ on the square. The diagonal is immediate. Apply Cauchy--Schwarz with matrix $I-T$, use \eqref{eq:four} and dualize over $Lf$. For the last inequality use $\E A_i^2=1$ and the absolute row sums of the added matrix.
+
+\subsection{The lower covariance bound}
+The inequality \eqref{eq:crudeIsing} holds at every field. Integrating the second derivative of the log normalizer along a linear tilt gives
+\[
+      \E e^{s(z_i-\E z_i)}\le e^{C_1 b_i s^2/2}\qquad(s\in\R)
+\]
+by $W K_T W\preceq C_1 W K W$. Write $\bar z_i=\E z_i$, $P_i=\E A_i$ and $P=\diag(P_i)$. Taylor expansion yields
+\begin{align}
+     m_i&=\tanh\bar z_i+O(b_i\sech^2\bar z_i),\qquad
+             P_i=\sech\bar z_i(1+O(b_i)),\notag\\
+     P_i^2&=d_i(1+O(b_i)),\qquad
+        \Var(\sech z_i)\le C_1 b_i d_i,\qquad
+        \Var(\tanh z_i)\le C_1 b_i .                             \label{eq:sech}
+\end{align}
+For clarity, $|\tanh'' z|\le2\sech^2 z$ and $|\sech'' z|\le C_1\sech z$, with $\sech(x+y)\le e^{|y|}\sech x$. The centered field increment $\xi$ has $\E\xi^2 e^{2|\xi|}\le C_1 b_i$ by integration of its subgaussian tail. Use the first derivative bounds to estimate the variances. The estimates retain the weights $d_i$ uniformly even close to a face of the cube.
+
+We need the row bounds
+\begin{equation}\label{eq:Qrow}
+          \sum_{j\ne i} Q_{ij}^2\le C_1 r_i,\qquad
+                         \pm(T\circ Q)\preceq C_1 D_r .
+\end{equation}
+The covariance vector of $\sech z_i$ against $A$ has length at most $C_1\sqrt{b_i}$ by \eqref{eq:Q}--\eqref{eq:sech}. For the remaining part $A_i-\sech z_i$ use conditional centering off $i$. For $j\ne i$,
+\[
+       |\E (A_i-\sech z_i) A_j|
+          =|\E(A_i-\sech z_i)(A_j-A_j(X^{i,+}))|
+                 \le C_1 |W_{ij}|
+\]
+since the last difference has magnitude at most $C_1 |W_{ij}| A_j$ and $\E A_i^2=\E A_j^2=1$. This proves the first estimate. The absolute row sums in the second are now bounded by $C_1 r_i$ by Cauchy--Schwarz.
+
+The covariance of $P^{-1}S$ with $X$ is identity by \eqref{eq:L}. Subtracting its linear regression on $X$ gives
+\[
+           C^{-1}\preceq P^{-2}-T-P^{-1}(T\circ Q)P^{-1}.
+\]
+By \eqref{eq:Qrow} and \eqref{eq:sech}, the difference of the right side from $D^{-1}-W$ is bounded above by $C_1 D_r D^{-1}$. Now
+\[
+       D_r D^{-1}=D_r+D_r(D^{-1}-I)
+         \preceq\eta(I-W)+\eta(D^{-1}-I)
+         =\eta(D^{-1}-W).
+\]
+Inversion proves the lower bound of \eqref{eq:isingbound}.
+
+
+\subsection{The upper covariance bound}
+Put $p=\E g=\E[X L f]$. An immediate estimate is $p^\top(I-T)p\le\E(Lf)^2$. Our task is to retain the additional precision $D^{-1}-I$. Let
+\[
+      V_f=\E(g-p)^\top(I-T)(g-p),\qquad
+               l_i=\E[\tanh z_i\,\partial_i f]=-\E S_i g_i.
+\]
+For every deterministic $w$,
+\[
+    (w^\top l)^2=\left(\E(\diag(w) S)^\top(g-p)\right)^2
+                         \le V_f\,w^\top(K_T\circ\E SS^\top)w .
+\]
+By \eqref{eq:Q} the matrix on the right is
+\[
+         \diag((K_T)_{ii})-(K_T\circ T)\circ \E AA^\top
+                        \preceq(1+C_1\eta)I .
+\]
+Indeed $\E AA^\top$ is positive semidefinite with unit diagonal, so its Schur multiplication is a contraction on symmetric matrices by the Schur product theorem. Use \eqref{eq:KT}. Thus $|l|^2\le(1+C_1\eta)V_f$.
+
+Since $p_i=\E[\sech z_i\,\partial_i f]$, Cauchy--Schwarz gives
+\begin{align*}
+   \left|l_i-\frac{m_i p_i}{\sqrt{d_i}}\right|^2
+   &\le \E\left(\tanh z_i-m_i\frac{\sech z_i}{\sqrt{d_i}}\right)^2
+                         \E (\partial_i f)^2\\
+   &\le C_1 b_i\,\E g_i^2 .
+\end{align*}
+Here we used \eqref{eq:sech} and the conditional second moment of $A_i$. On summing this is at most $C_2\eta\,\E(L f)^2$ by $D_r\preceq C_1\eta(I-T)$ and \eqref{eq:four}. Thus
+\[
+     p^\top(D^{-1}-I)p
+                   \le V_f+C_1\sqrt\eta\,\E(Lf)^2 .
+\]
+Add $p^\top(I-W)p\le p^\top(I-T)p+C_1\eta^{3/2}\E(Lf)^2$. The sum $p^\top(I-T)p+V_f$ is at most $\E(L f)^2$ by \eqref{eq:four}. We have proved
+\[
+       (\E[X Lf])^\top(D^{-1}-W)(\E[X Lf])
+                           \le(1+C_1\sqrt\eta)\E(L f)^2 .
+\]
+Duality over all centered functions $L f$ proves the upper bound and completes the proof of \cref{thm:ising}.
+\qed
+
+
+\section{Continuous spins and a Gaussian integral}\label{sec:continuous}
+
+Here is a way to check the single-law hypothesis in which one-site laws can have unbounded support. Let $\pi_i$ be symmetric variance-one probability laws on the line with log Laplace transforms $\psi_i$ finite everywhere. Suppose
+\begin{equation}\label{eq:prior}
+       \psi_i''(s)\le1\quad(s\in\R),\qquad
+                \int x^4\pi_i(\rd x)\le3-c
+\end{equation}
+for some fixed $c>0$. Thus a tilt cannot increase the variance above its value at symmetry. For example, take independent finite or countable sums of unbiased signs of the form $\sum_j \alpha_j\epsilon_j$ with $\sum_j\alpha_j^2=1$ and $\sum_j\alpha_j^4$ bounded below. This includes the uniform law on $[-\sqrt3,\sqrt3]$, with $\alpha_j=\sqrt3\,2^{-j}$ for $j\ge1$. One can add an independent Gaussian component, adjusting the variance normalization and retaining the lower bound on the sum of fourth powers.
+
+Consider
+\begin{equation}\label{eq:cts}
+       \mu(\rd x)\ \propto\ e^{x^\top W x/2}\prod_i\pi_i(\rd x_i),
+         \quad 0\preceq W\prec I,\qquad K=(I-W)^{-1}.
+\end{equation}
+Keep the diagonal of $W$ here. Set $Q=K-I$, $b_i=Q_{ii}$ and
+\[
+                 \theta=\|K^{1/2}\diag(b_i)K^{1/2}\|_{\op}.
+\]
+Equivalently $\diag(b_i)\preceq\theta(I-W)$.
+
+\begin{theorem}\label{thm:cts}
+Assume \eqref{eq:prior} and $\theta\to0$. Then
+$\Cov_\mu X=(1+O(\theta))K$ in semidefinite order. For $\sigma^2=a^\top K a>0$,
+\begin{equation}\label{eq:ctsclt}
+   a^\top X/\sigma\Longrightarrow\G(0,1)
+       \qquad\Longleftrightarrow\qquad
+                        \|a\|_\infty=o(\sigma).
+\end{equation}
+All subsequential limits have the form \eqref{eq:genlaw} using decreasing absolute coefficients $|a_i|/\sigma$ and limits of the corresponding $\pi_i$.
+\end{theorem}
+
+\begin{proof}
+For the law additionally tilted by $h^\top X$ write $C,m$ for the actual covariance and means. Factor $W=U^\top U$ with columns $u_i$ of $U$. Introduce a vector $g$ in the row dimension of $U$ with potential
+\[
+       V(g)=|g|^2/2-\sum_i\psi_i(z_i),\qquad z_i=h_i+u_i^\top g .
+\]
+Its law has density proportional to $e^{-V}$. The conditional laws of the $X_i$ given $g$ are independent tilts of the $\pi_i$ by $z_i$. This Gaussian integral representation follows by completing the square, and all integrals are finite by $I-U U^\top\succ0$ and $\psi_i(s)\le s^2/2$. Put
+\[
+ F=\diag(\psi_i''(z_i)),\qquad
+ \bar F=\E F,\qquad \mathcal R(D)=(D^{-1}-W)^{-1}.
+\]
+Then $V''=I-U F U^\top\succeq I-UU^\top$. The Brascamp--Lieb variance inequality \cite{BL} gives
+\begin{equation}\label{eq:brackets}
+ \mathcal R(\bar F)\preceq C\preceq \E\mathcal R(F)\preceq K,\qquad
+              \Var z_i\le u_i^\top(I-UU^\top)^{-1}u_i=b_i .
+\end{equation}
+Indeed $C=\bar F+\Cov((\psi_i'(z_i))_i)$. For the upper bound apply that inequality to the second term, getting $\E[F U^\top (V'')^{-1}U F]$, and use the matrix inversion formula. For the lower bound regress the vector of conditional means on $\nabla V$. By integration by parts the cross covariance is $\bar F U^\top$, and the covariance of $\nabla V$ is $\E V''$. This gives the lower bound by the same inversion formula.
+
+An important estimate independent of the size of the gap is
+\begin{equation}\label{eq:Fcov}
+            \Cov((\psi_i''(z_i))_i)\preceq C_1 I .
+\end{equation}
+Every centered tilt of a reference law is subgaussian with proxy one, by \eqref{eq:prior}. Hence its cumulants of each fixed order at least two are bounded uniformly. Taylor expansion of $1-\psi_i''\ge0$ with bounded second derivative gives
+$|\psi_i'''(s)|^2\le C_1(1-\psi_i''(s))$. It follows that
+\[
+ U\diag(\psi_i'''(z_i)^2)U^\top
+      \preceq C_1 U(I-F)U^\top\preceq C_1 V''.
+\]
+Another application of the Brascamp--Lieb inequality proves \eqref{eq:Fcov}.
+
+Let $I_i^0$ denote the Cram\'er transform of $\pi_i$. On a fixed interval $|m_i|\le c_0$ about zero the equation $\psi_i'(\lambda_i)=m_i$ has a solution in a fixed neighborhood of zero with $D_{ii}:=\psi_i''(\lambda_i)\ge1/2$. For fields with all means in this interval,
+\begin{equation}\label{eq:Fmean}
+               |\bar F_{ii}-D_{ii}|\le C_1 b_i .
+\end{equation}
+Indeed $m_i=\psi_i'(\E z_i)+O(b_i)$ by \eqref{eq:brackets} and Taylor's formula. Monotonicity and the uniform local inverse give $\E z_i=\lambda_i+O(b_i)$, and expansion of $\psi_i''$ finishes the argument.
+
+For $R=\mathcal R(D)$, $M=I+R W$ and $\Delta=F-D$, the exact identity
+\[
+ \mathcal R(F)=R+M\{\Delta+\Delta U^\top(I-U F U^\top)^{-1}U\Delta\}M^\top
+\]
+follows by multiplying out. The middle matrix in the quadratic term is at most $Q$. Thus
+\[
+ \E[\Delta Q\Delta]=(\E\Delta)Q(\E\Delta)+
+                        Q\circ\Cov((\psi_i''(z_i))_i)
+                 \preceq C_1(1+\theta)\diag(b_i).
+\]
+Use \eqref{eq:Fmean}, $Q\preceq K$, the parameter bound and \eqref{eq:Fcov}. In the lower bound of \eqref{eq:brackets} apply the same identity to $\bar F$ and drop the positive quadratic term. We conclude
+\[
+ \pm(C-R)\preceq C_1 M\diag(b_i)M^\top
+                     \preceq C_1\theta R .
+\]
+For the last inequality use $M=R D^{-1}$ and
+\[
+ D^{-1}\diag(b_i)D^{-1}\preceq4\diag(b_i)
+                      \preceq 4\theta(I-W)\preceq4\theta R^{-1}.
+\]
+
+The tilted mean map reaches the entire small cube under consideration. Indeed, for any fixed dimension take neighborhoods of support points beyond this cube in each orthant. They have positive mass under \eqref{eq:cts} and give coercivity of the log partition function minus $h^\top m$ for any $m$ in the cube. Its minimizer gives the desired tilt. The Hessian of the cost of $\mu$ at $m$ is $C^{-1}$ there. Invert the last estimate and integrate twice to obtain
+\begin{equation}\label{eq:ctscost}
+ I_\mu(m)=(1+O(\theta))\left\{\tfrac12m^\top K^{-1}m+
+                             \sum_i(I_i^0(m_i)-m_i^2/2)\right\}.
+\end{equation}
+This proves the variance assertion too, by the comparison at $m=0$.
+
+We spell out the replacement of reference laws by actual marginals in \eqref{eq:ctscost}. At $h=0$ symmetry gives $\E z_i=0$, and $z_i$ is subgaussian with proxy $b_i$ since \eqref{eq:brackets}'s variance estimate for $u_i^\top g$ holds under every linear tilt of $g$. Write $s_i^2=\Var_\mu X_i$. For $|t|$ in a fixed small interval the actual marginal moment generating function is
+\[
+             \E\exp\{\psi_i(z_i+t)-\psi_i(z_i)\}.
+\]
+This differs from $e^{\psi_i(t)}$ by $O(b_i)$ together with its first four derivatives. Indeed the integrand and those derivatives have second $z_i$-derivatives bounded by $C_1 e^{C_1 |z_i|}$, by the cumulant bounds and $|\psi_i'(z)|\le|z|$. Expand at zero and use the subgaussian estimate. In particular $s_i^2=1+O(b_i)$. With $j_i$ defined as in \eqref{eq:defect} for $X_i/s_i$ we get on a smaller fixed interval
+\[
+             j_i(m_i/s_i)= I_i^0(m_i)-m_i^2/2+O(b_i m_i^2).
+\]
+This follows by local inversion of the first derivatives with second derivatives uniformly bounded below, and then integration. The same estimates imply \eqref{eq:single} for the standardized observations.
+
+Use \cref{thm:general} with $Z=K^{-1/2}X$, $p_i=K^{1/2}e_i/s_i$, $y=K^{-1/2}m$. Now $\sum b_i m_i^2\le\theta|y|^2$ gives \eqref{eq:entropylocal} by \eqref{eq:ctscost}. With $u=K^{1/2}a/\sigma$,
+\[
+      p_i^\top u=(K a)_i/(s_i\sigma),\qquad
+            |((K-I)a)_i|\le\sqrt{b_i}\,\sigma
+\]
+by $(K-I)K^{-1}(K-I)\preceq K-I$. Thus the two lists of coefficients differ uniformly by $o(1)$ and the one-site limits are the reference limits. Ties among limiting absolute coefficients may be ordered either way, since the summands are independent. This proves the theorem.
+\end{proof}
+
+
+\section{Concrete tests with a closing spectral gap}\label{sec:apps}
+
+\subsection{Regular graphs}
+Let $P=A/d$ for a simple $d$-regular graph on $n$ vertices, and give the Ising spins interaction $W=(1-g)P$ for $0<g\le1$.
+
+\begin{corollary}\label{cor:reg}
+The all-field comparison and Lindeberg theorem hold if either
+\begin{enumerate}
+  \item $g\sqrt d\to\infty$, or
+  \item $\lambda_2(P)\le1-\gamma$ for fixed $0<\gamma\le1$ and both
+              $gd\to\infty$ and $g\sqrt n\to\infty$.
+\end{enumerate}
+In particular at zero field the magnetization has variance asymptotic to $n/g$ and divided by $\sqrt{n/g}$ tends to a standard normal. At the same time, for every unit vector $a$ orthogonal to $\1$ in the second case, the variance of $a^\top X$ stays bounded above and below by positive constants and its standardized law is asymptotically normal exactly when $\|a\|_\infty\to0$.
+\end{corollary}
+\begin{proof}
+We have $\|K\|_{\op}=1/g$, $|W e_i|^2\le1/d$. Thus
+$\eta\le2/(dg^2)$. Under the second assumption, separating the constant mode gives
+\[
+         e_i^\top W K W e_i\le\frac1{ng}+\frac1{\gamma d},
+          \qquad \eta\le \frac1{ng^2}+\frac{1+\gamma^{-1}}{dg}.
+\]
+Apply \cref{thm:ising} and use $K\1=g^{-1}\1$.
+\end{proof}
+
+The first scale is sharp as a general condition on $d$ alone. Take a disjoint union of cliques on $m=d+1\to\infty$ vertices and put the statistic on one clique. If $g\sqrt d\to c\in[0,\infty)$, its spin sum $S$ satisfies
+\begin{equation}\label{eq:clique}
+       S/m^{3/4}\Longrightarrow Z_c,\qquad
+          f_{Z_c}(x)\propto\exp(-x^4/12-cx^2/2).
+\end{equation}
+Here is a short derivation. Set $\beta=m(1-g)/(m-1)$, eventually positive. Add an auxiliary scalar $T$ conditionally normal with mean $\beta S/m$ and variance $\beta/m$. Completing the square makes the marginal density proportional to
+$\exp\{m(\log\cosh t-t^2/(2\beta))\}$. For $t=m^{-1/4}x$ the exponent tends to the one in \eqref{eq:clique}. On $|t|$ small it is bounded above by $C x^2-c_1 x^4$, and on the complement by $-c_2 mt^2$ using $\log\cosh t<t^2/2$ off zero and $\log\cosh t\le |t|$. This gives convergence with all moments, also for $S/m^{3/4}$ by the conditional Gaussian identity. The limit after variance normalization is nonnormal although each correlation with the normalized sum tends to zero, being $\sqrt{\Var S}/m$ on the clique. Thus \eqref{eq:one} fails at this scale.
+
+On expanders with $d\ll\sqrt n$, the condition $gd\to\infty$ in \cref{cor:reg} is more restrictive than $g\sqrt n\to\infty$. The corollary makes no prediction about the variance when $g$ is of order $1/d$.
+
+\subsection{A whole subspace of nearly critical directions}
+Let $P$ now be an orthogonal projection, $\ell=\max_i P_{ii}$, and take $W_+=(1-g)P$ with $0<g\le1$. In \eqref{eq:cts}, $K=I+(g^{-1}-1)P$ and $\theta\le\ell/g^2$. Hence $\ell=o(g^2)$ suffices for the conclusions of \cref{thm:cts}. For signs we may also use \cref{thm:ising} with $W=W_+-\diag((W_+)_{ii})$. Its resolvent is bounded above by $K$, and $|W e_i|^2\le\ell$. Thus $\eta\le2\ell/g^2$ and the all-field result applies. At zero field the displayed $K$ for $W_+$ is still correct to vanishing relative error by the bound $\|\diag((W_+)_{ii})\|_{\op}\le\ell$. All unit directions in the range of $P$ have variance asymptotic to $1/g$ and satisfy the CLT since $\|P a\|_\infty\le\sqrt\ell\,|a|$.
+
+The scale $\ell/g^2$ cannot generally be improved even for projections with identical diagonal entries. Use the projection onto vectors constant on disjoint blocks of size $m\to\infty$, with $\ell=1/m$, and take $g\sqrt m$ bounded. The preceding calculation, now with $\beta=1-g$, applies on each block. A growing number of disjoint critical directions is allowed.
+
+\subsection{Random patterns}
+Let $A$ be an $n\times M$ matrix, $M\ge1$, of independent unbiased signs. Take
+\[
+       W_+=\frac{1-g}{n}A A^\top,\qquad r=M/n,\qquad
+            0<g\le1,\qquad r=o(g^2).
+\]
+This includes the high-temperature Hopfield model and a version with the general reference laws in \eqref{eq:prior}.
+
+\begin{corollary}\label{cor:hop}
+With probability tending to one over $A$, the preceding comparisons apply to all scores, including choices made after observing the patterns. For signs the all-field conclusion also holds. In particular at zero field
+\begin{equation}\label{eq:hop}
+  \sqrt{g/n}\ z^\top A^\top X\Longrightarrow\G(0,1)
+                              \qquad\text{for every }|z|=1
+\end{equation}
+uniformly in $z\in\R^M$, with all fixed moments. These statements about conditional laws hold in probability over the patterns.
+\end{corollary}
+
+\begin{proof}
+In probability $\|A^\top A/n-I\|_{\op}=o(g)$. Indeed a fixed unit direction applied to a row has moment generating function bounded by $e^{s^2/2}$, hence its centered square has log moment generating function at most $C s^2$ for small $|s|$ by Taylor expansion and the subgaussian tail. Chernoff's inequality and a $1/4$-net of at most $9^M$ points on the sphere give probability at most $2\exp(C M-c n u^2)$ for an operator error exceeding $u\in(0,1)$. The net follows by packing disjoint balls of radius $1/8$, and the norm is at most twice the maximum absolute quadratic form on this net. Choose $u=o(g)$ with $nu^2/(M+1)\to\infty$.
+
+On these events $W_+\preceq(1-g/2)I$, $(W_+)_{ii}\le r$ and
+$((I-W_+)^{-1}-I)_{ii}\le2r/g$. Thus $\theta\le4r/g^2$. For signs delete the diagonal as above to obtain $\eta\le C r/g^2$. On the column span of $A$, the positive resolvent is $(1+o(1))g^{-1}I$ in relative order. Moreover $|A z|^2/n=1+o(1)$ and $\|A z\|_\infty\le\sqrt M$. These deterministic bounds and \cref{thm:cts} prove \eqref{eq:hop}, with uniformity by the sequential formulation of that theorem.
+\end{proof}
+
+Fixed choices of finitely many overlaps have a substantial earlier theory. In particular Gentz \cite{Gentz} and Bovier and Gayrard \cite{BG} give almost sure CLTs, the latter for sublinear pattern growth. Gentz and L\"owe \cite{GL} address a fixed number of patterns including the critical window. Eichelsbacher and Martschink \cite{EM} give quantitative Stein bounds. Here \eqref{eq:hop} simultaneously allows a closing gap, all pattern-dependent unit directions and different one-site priors. The mode of convergence over the patterns in \cref{cor:hop} is in probability. In particular, the direction $z$ may depend on the pattern matrix $A$ but is fixed before the spins $X$ are sampled.
+
+\section{Scope and points of comparison}
+
+The minimum-entropy formula is classical convex duality. The quadratic correction to a sum of one-spin entropies is the basic mean-field Gibbs potential. Linear response via its Hessian is also classical, see for instance Kappen and Rodr\'iguez Ortiz \cite{KR}. Our use of this approximation requires control on an absolute local scale. An estimate after dividing a free energy by the number of variables gives no such guarantee. Even an error merely bounded on a small fixed ball is insufficient. In the truncated-sum example of \cref{sec:limits} the covariance is bounded above and below in operator order by constant multiples of identity by exchangeability and the variance asymptotic. Thus the proposed cost is bounded on a small ball. So is the true cost. Every variance-one projection has bounded fourth moment, by comparison to the unconditional product law and the covariance bounds. Hence by symmetry and Paley--Zygmund every unit projection after whitening exceeds a fixed positive constant with probability bounded below. The log Laplace transform in the whitened coordinates is therefore bounded below by $c|h|-C$, which bounds its conjugate on the ball of radius $c$.
+
+For finite independent arrays, the last passage from small summands to a Gaussian law and its converse under infinitesimality are the classical Lindeberg--Feller theorem. In the balanced formulation, marginal entropy terms first force near orthogonality in a fourth-power sense. The analytic argument in \cref{sec:rigid} then rules out every positive accumulation of fourth-order cost at small observations. This step lets us reduce the normality test in \cref{thm:sign} to the largest absolute correlation with an individual sign.
+
+In the signed interaction example the four-point identity is related to the estimates of Guo, Spielman and Zhang \cite{GSZ}. Lee, Deb and Mukherjee \cite{LDM} study normal approximation for general single-site laws by a quantitative method requiring a contraction in an induced fourth norm, with an approximate eigenvector term. For a regular graph with $g\to0$, the induced fourth norm of $(1-g)P$ is at least $1-g$, so no fixed contraction margin holds. Deb and Mukherjee \cite{DM} study the total magnetization in approximately regular models, including critical and low-temperature regimes. Our all-field result uses the actual site marginals and gives no error rate in the distributional approximation. The examples above explain both the range of the criterion and the need for a different computation in the critical window.
+
+\begin{thebibliography}{99}
+\bibitem{BG} A. Bovier and V. Gayrard, An almost sure central limit theorem for the Hopfield model. WIAS preprint 283 (1996). \doi{10.20347/WIAS.PREPRINT.283}.
+\bibitem{BL} E. A. Carlen, D. Cordero-Erausquin and E. H. Lieb, Asymmetric covariance estimates of Brascamp--Lieb type and related inequalities for log-concave measures, equation (1.3). \arx{1106.0709}.
+\bibitem{DM} N. Deb and S. Mukherjee, Fluctuations in mean-field Ising models. \emph{Ann. Appl. Probab.} \textbf{33} (2023), 1961--2003. \doi{10.1214/22-AAP1857}.
+\bibitem{EM} P. Eichelsbacher and B. Martschink, On rates of convergence for the overlap in the Hopfield model. \arx{1303.5252}.
+\bibitem{Gentz} B. Gentz, A central limit theorem for the overlap in the Hopfield model. \emph{Ann. Probab.} \textbf{24} (1996), 1809--1841. \doi{10.1214/aop/1041903207}.
+\bibitem{GL} B. Gentz and M. L\"owe, The fluctuations of the overlap in the Hopfield model with finitely many patterns at the critical temperature. \doi{10.1007/s004400050241}.
+\bibitem{GSZ} H. Guo, D. A. Spielman and X. Zhang, Subgaussian vector balancing by an Ising model. \arx{2610.18639}.
+\bibitem{KR} H. J. Kappen and F. de B. Rodr\'iguez Ortiz, Boltzmann machine learning using mean field theory and linear response correction. \href{https://papers.neurips.cc/paper_files/paper/1997/hash/0e4e946668cf2afc4299b462b812caca-Abstract.html}{NIPS 1997}.
+\bibitem{LDM} S. Lee, N. Deb and S. Mukherjee, Fluctuations in random field Ising models. \arx{2503.21152}.
+\end{thebibliography}
+\end{document}

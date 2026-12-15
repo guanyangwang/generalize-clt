@@ -1,0 +1,1195 @@
+
+\input{pre}
+\title[Conditioning on many linear constraints]{Conditioning on many linear constraints\\
+Normal limits and observation thresholds}
+\hypersetup{pdftitle={Conditioning on many linear constraints. Normal limits and observation thresholds}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\al}{\alpha}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\smax}{\sigma_{\max}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\rr}{r_{\max}}
+\newcommand{\tvar}{\mathrm{TV}}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\BG}{\mathcal B}
+\newcommand{\qq}{\mathsf q}
+\newcommand{\gp}{g_*}
+\newcommand{\wh}{\widehat}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PPi}{\mathsf P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\trp}{\mathsf T}
+\newcommand{\vart}{\vartheta}
+\newcommand{\SL}{\mathsf L}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ten}{\otimes}
+\newcommand{\pb}{\overline p}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\dists}[1]{\|#1\|_{\TT}}
+\newcommand{\clr}{\operatorname{clr}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\begin{document}
+\begin{abstract}
+Independent variables are conditioned on a growing collection of linear equations. We give two ways of measuring the effect of the conditioning. For additive statistics a regression residual and a deterministic bias give a limit theorem, including a normality criterion. For any selected coordinates we compute the total variation change by a Gaussian comparison. On dense graphs with prescribed degrees an independent parity comparison is also needed. Applications include sharp profiles at side length $n^{2/3}$ for uniform doubly stochastic matrices, integer tables, binary tables and induced subgraphs of dense random regular graphs. The local estimate underlying the results applies to arbitrary real projections of independent variables with bounded standardized densities, and to several classes of lattice systems. A further application counts Eulerian orientations without a lower bound on edge expansion.
+\end{abstract}
+\maketitle
+
+\section{Two questions about conditioning}\label{sec:intro}
+
+Consider independent variables $X_i$ on which we impose a system of linear equations at its mean. When is a sum of functions of individual sites asymptotically Gaussian under the conditioning? How many sites can we see before their joint law becomes distinguishable from its original product distribution?
+
+Here are two conclusions in simple settings. The full statements below include nonnormal laws, rare events, irregular sets of observed sites, and some arithmetic effects.
+\begin{theorem}\label{thm:first}
+Let the $X_i$ be independent, centered and of variance one, with uniformly bounded densities and sixth moments. Let $A$ have orthonormal rows and write $r_i$ for the squared length of column $i$. Suppose
+\begin{equation}\label{eq:in}
+                  \max_i r_i\to0,\qquad \sum_i r_i^2=O(1).
+\end{equation}
+For $T=\sum_i f_i(X_i)$ of finite variance, subtract its mean and its linear regression on $AX$, and divide by the residual standard deviation $\sigma>0$. Write the resulting sum as $\sum_i W_i$, with each $W_i$ centered and depending only on $X_i$. Put
+\[
+                   D=-\frac12\sum_i r_i\,\E X_i^2 W_i.
+\]
+If $\max_i\E W_i^2\to0$, then
+\[
+ \frac{T-\E T}{\sigma}-D\ \Big|\ AX=0\quad\Longrightarrow\quad\G(0,1)
+\]
+if and only if $\sum_i\E[W_i^2\1_{\{|W_i|>\eps\}}]\to0$ for each $\eps>0$.
+When this holds the conditional mean and variance of the displayed variable converge to zero and one.
+\end{theorem}
+Conditional laws for densities here and below are obtained by restricting the product density to the indicated affine space and normalizing its volume integral. This prescription and positivity are justified in \cref{sec:real,sec:add}. The sum of squared column lengths is the rank, so \eqref{eq:in} allows rank of order the square root of the number of variables when the columns have comparable lengths.
+
+\begin{theorem}\label{thm:second}
+Consider a random $n$ by $n$ matrix from any one of the following models. The comparison distribution has independent entries as specified.
+\begin{enumerate}
+ \item $n$ times a uniform doubly stochastic matrix, compared to exponentials of mean one.
+ \item A uniform nonnegative integer matrix with all margins $M$, compared to geometric variables of mean $M/n$, where $\liminf M/n>0$.
+ \item A uniform binary matrix with all margins $M$, compared to Bernoulli variables of parameter $M/n$ bounded away from zero and one.
+\end{enumerate}
+The total variation distance for any given $k$ by $k$ square, if $k/n^{2/3}\to c\in[0,\infty]$, tends to
+\begin{equation}\label{eq:tableprofile}
+                          2\Phi(c^{3/2}/2)-1 .
+\end{equation}
+For the subgraph induced on $k$ given vertices of a uniform $d_0$-regular simple graph on $n$ vertices, compared to the independent edge model with probability $d_0/(n-1)$ bounded away from zero and one, the limit is
+\begin{equation}\label{eq:graphprofile}
+                         2\Phi(c^{3/2}/(2\sqrt{2}))-1.
+\end{equation}
+The margins or degrees are feasible integers in all cases. Here $\Phi$ denotes the standard normal distribution function.
+\end{theorem}
+
+In the matrix models the general criterion for a set of observed entries to have a vanishing distance is that the sum of squares of their row counts and column counts is $o(n^2)$. In the graph model use the sum of squared observed degrees, counting all edges queried, regardless of their presence. A single long row may thus carry more information than a much larger dispersed set of cells.
+
+Chatterjee, Diaconis and Sly \cite[Theorem 4]{CDS} proved vanishing distance for uniform doubly stochastic matrices at $k=O(\sqrt n/\log n)$. Wu \cite[Theorem 1.2]{Wu} states the geometric comparison for $M=Cn$ with integer $C\ge2$ and $k=o(\sqrt{n/\log n})$. McKay \cite[Theorem 7]{McKay} gives pointwise induced subgraph estimates at sizes $O(n^{1/2+\eps})$ under the hypotheses there. Here the intermediate distances, the transition to distance one and the arbitrary shapes all follow from a common result on what the selected coordinates reveal about the constraints.
+
+\subsection{Background and approach}
+A product law conditioned on linear equations is a classical representation of many counting measures. It is especially effective with the maximum entropy choice of site laws. Barvinok and Hartigan \cite{BH,BHE,BHT} developed Gaussian and Edgeworth estimates in this program. The cubic and quartic corrections in our local estimate have the same origin. Separately, Arratia and Tavar\'e \cite{AT} explain the reduction of marginal total variation to a partial-sum likelihood. For conditional limit theorems and convergence of moments when the constraint is a single sum see Janson \cite{SJ}.
+
+Gamboa and Venker \cite[Theorems 2.1 and 2.3]{GV} give a projected-variance central limit theorem for linear statistics and exponential limits of fixed marginals on nonnegative polytopes with a fixed number of equations. For matrices with given margins, Lyu and Mukherjee \cite[Theorem 1.27 and Remark 1.28]{LM} compare mixtures of one-entry laws with the tilted product model. For a chosen set of coordinates we study its entire joint law, allowing its cardinality to grow.
+
+Three issues arise here. First, at the scale of \eqref{eq:in} the correction at the center can be of constant order. The derivative of the determinant under tilting can also affect the limit. Second, the partial-sum likelihood can be needed far from the peak, where a uniform absolute local error would be too large. We use a one-sided estimate at such a point and a separate normalization argument. Third, noncentral portions of the Fourier integral can contribute. For densities we show that the geometric Brascamp--Lieb bound agrees through the fourth-order correction with the integral near the origin. For integer data we give geometric localization arguments. For unsigned incidence matrices these retain a parity law, which may affect even the qualitative answer.
+
+The two results share the local estimate in \cref{thm:local}. We use it in \cref{sec:add} to transfer limits of additive statistics and in \cref{sec:subproof,sec:observeproof} to compare the laws of the observed coordinates.
+
+
+\section{The systems and the comparison laws}\label{sec:systems}
+Let $A=(A_i)_{i=1}^m$ have $d$ independent rows and let $X_i$ be independent. We allow site units $s_i>0$, so the variables in the estimates are
+\[
+ \begin{gathered}
+ S=AX,\quad \mu=\E S,\quad Y_i=(X_i-\E X_i)/s_i,\quad v_i=\E Y_i^2,\quad
+ a_i=s_i A_i,\\
+ \Sigma=\Cov(S)=\sum_i v_i a_i a_i^\top,\quad
+ b_i=\Sigma^{-1/2}a_i,\quad r_i=|b_i|^2,\quad p_i=v_i r_i.
+ \end{gathered}
+\]
+The $p_i$ are the leverages, the diagonal of the orthogonal projection with entries $\sqrt{v_i v_j}\,b_i^\top b_j$. We can omit zero columns when estimating the constraint probabilities. An omitted site remains independent under conditioning. Write $\kappa_{j,i}$ for the $j$th cumulant of $Y_i$. Throughout we assume
+\begin{equation}\label{eq:mom}
+       0<v_i\le C,\qquad \E |Y_i|^6\le C v_i.
+\end{equation}
+In particular $|\kappa_{j,i}|\le C'v_i$ for $2\le j\le6$. The two parameters used below are
+\[
+                \eta=\sum_i v_i r_i^2,\qquad
+                \delta=\sum_i v_i r_i^3 .
+\]
+For the conditional theorems assume
+\begin{equation}\label{eq:leverage}
+               \rr=\max_i r_i\to0,\qquad \eta=O(1).
+\end{equation}
+Thus $\delta\to0$. Uniform constants may depend on the fixed bounds in a given system. All limits are along sequences. We list the settings, then state the conclusions.
+
+\subsection{The four settings}\label{sec:four}
+\paragraph{Real projections (R).}
+$A$ is any real matrix of full row rank. Choose $s_i$ the standard deviation, so $v_i=1$. For some fixed $q>1$ the $Y_i$ have densities with uniformly bounded $L^q$ norms. Equivalently for the proofs one may take $v_i$ bounded above and bounded away from zero with the same density bound. Theorem~\ref{thm:first} uses the sufficient condition of uniformly bounded densities.
+
+\paragraph{Integer flows (F).}
+$A$ is the oriented vertex-edge incidence matrix of a connected loopless multigraph, with one vertex row deleted. The $X_i$ are integer valued, $s_i=1$, and
+\begin{equation}\label{eq:aper}
+             |\E e^{it X_i}|\le e^{-c v_i t^2},\qquad |t|\le\pi .
+\end{equation}
+No lower bound on the $v_i$ is assumed. Put conductance $v_i$ on edge $i$ and assume the maximum effective resistance between any two vertices tends to zero. In particular the $r_i$, the resistances between endpoints, tend to zero. The case of independent Bernoulli entries on a bipartite pattern includes arbitrary success probabilities, provided the resistance tests hold. The two sets of vertex constraints give row and column sums upon reversing signs on one side.
+
+\paragraph{Dense integer flows with a common scale (L).}
+Again $A$ is an oriented incidence matrix with one row deleted, now of a simple graph on $n$ vertices whose ordinary unweighted Laplacian has second eigenvalue at least $c n$. We take $s_i=s\ge1$, with no upper bound on $s$. Assume the integer laws have $v_i\ge c$ and
+\begin{equation}\label{eq:scale}
+   \sum_{x\in\Z}\PP(X_i=x)^2\le C/s,\qquad
+   |\E e^{it X_i}|\le e^{-c\min(1,s^2t^2)},\qquad |t|\le\pi .
+\end{equation}
+Here $\rr=O(1/n)$ by the spectral assumption and $\eta=O(1)$ automatically. An important example is the geometric law on $\Z_{\ge0}$ with mean $\lambda\ge c_0>0$ and $s=1+\lambda$. Its characteristic function has modulus $(1+4\lambda(1+\lambda)\sin^2(t/2))^{-1/2}$. The moment condition follows by summing the geometric tail, and the largest atom is $1/s$.
+
+\paragraph{Unsigned incidence matrices (U).}
+On a simple graph on $n$ vertices use $A_i=e_u+e_v$ for edge $i=uv$, retaining every row. The variables are integer valued, $s_i=1$, and \eqref{eq:aper} holds. Suppose the signless Laplacian satisfies
+\begin{equation}\label{eq:signless}
+                 \Sigma=\sum_{uv}v_{uv}(e_u+e_v)(e_u+e_v)^\top
+                                      \succeq c n I .
+\end{equation}
+Again \eqref{eq:leverage} follows. The ordinary Laplacian may have additional zero or small eigenvalues. In this setting write
+\begin{equation}\label{eq:gamma}
+           \Ga(k)=2^n\PP(S\equiv k\bmod 2),\qquad k\in\Z^n.
+\end{equation}
+In the other settings put $\Ga=1$. For a subsystem with columns omitted use its own sum in \eqref{eq:gamma}, keeping $n$ unchanged.
+
+In the lattice cases we assume $\mu$ integral for the conditional theorems and, in (U), $\liminf\Ga(\mu)>0$. In particular the latter holds when the $v_i$ are bounded below and the sum of target degrees in each connected component is even, as proved in \cref{sec:spin}. Write $\PP_0$ for conditioning on $S=\mu$ and $\PP_\pi$ for conditioning only on $S\equiv\mu\bmod 2$ in (U), with $\PP_\pi=\PP$ elsewhere.
+
+\subsection{Additive statistics}
+Define the vector
+\begin{equation}\label{eq:h}
+                         h=\tfrac12\sum_i\kappa_{3,i}r_i b_i.
+\end{equation}
+Let $T=\sum_i f_i(X_i)$ have finite variance and form
+\begin{equation}\label{eq:residual}
+   \sigma W_i=f_i(X_i)-\E f_i(X_i)-
+                         \Cov(T,S)\Sigma^{-1}a_iY_i,
+    \qquad W=\sum_i W_i,\qquad D=-\tfrac12\sum_i r_i\E[Y_i^2 W_i],
+\end{equation}
+where $\sigma>0$ makes $\Var W=1$. If the residual variance is zero the statistic is constant under the conditioning. Then
+\begin{equation}\label{eq:resid}
+         W=(T-\E T)/\sigma\ \text{under }\PP_0,\qquad
+         \sum_i\E W_i^2=1,\qquad
+         \sum_i b_i \E[Y_i W_i]=0.
+\end{equation}
+Both $D$ and $|h|$ are $O(\sqrt{\eta})$, by Cauchy--Schwarz and $\sum_i v_i b_i b_i^\top=I$.
+
+\begin{theorem}\label{thm:add}
+In any of the four settings,
+\begin{equation}\label{eq:W1}
+                  W_1\big(\cL_0(W),\cL_\pi(W+D)\big)\longrightarrow0 .
+\end{equation}
+Here $W_q$ denotes the Wasserstein distance of order $q$, with the $q$th root taken. The assertion holds in $W_2$ as well if
+\begin{equation}\label{eq:loss}
+                \sum_i \E\big[W_i^2\min(1,r_iY_i^2)\big]\to0 .
+\end{equation}
+This holds in particular for uniformly bounded $Y_i$ or under the Lindeberg condition on the $W_i$.
+\end{theorem}
+
+Consequently outside (U) a standard normal limit for $(T-\E T)/\sigma-D$ under the conditioning is equivalent to a standard normal limit for the independent sum $W$. Under $\max_i\E W_i^2\to0$ this gives the Lindeberg equivalence by the ordinary triangular-array theorem. To see that Lindeberg implies \eqref{eq:loss}, first restrict to $r_iY_i^2\le\eps$, at cost at most $\eps$. The sum of probabilities of the complements is $O(\delta/\eps^3)$ by \eqref{eq:mom}. On those events use the Lindeberg condition and a fixed truncation of $W_i$. This proves \cref{thm:first} once \cref{thm:add} is established.
+
+The following statement covers the effect of rare large observations on second moments. Let $\wt\PP$ be the product law obtained by multiplying the individual densities or masses by
+\begin{equation}\label{eq:omega}
+                    \omega_i=\exp\big(Y_i b_i^\top h-r_iY_i^2/2\big)
+\end{equation}
+and normalizing separately at each site. Write $\wt\PP_\pi$ for its version with the parity conditioning above.
+\begin{theorem}\label{thm:strong}
+Without \eqref{eq:loss}, under the other hypotheses of \cref{thm:add},
+\begin{align}
+               W_2\big(\cL_0(W),\wt{\cL}_\pi(W)\big)&\to0,\label{eq:W2}\\
+   \E_0(W-D)^2&=\E_\pi W^2+
+                     \sum_i\E_\pi\big[W_i^2(\omega_i-1)\big]+o(1).
+                                                        \label{eq:variance}
+\end{align}
+All functions $W_i$ are kept fixed in this comparison.
+\end{theorem}
+
+\subsection{Seeing a subset}
+Let $J\subset[m]$ be deterministic and $S_J=\sum_{j\in J} A_j X_j$. Write
+\[
+          B=(\sqrt{v_j} b_j)_{j\in J},\quad K=BB^\top,\quad P=B^\top B .
+\]
+Both matrices are positive contractions. In (U) let $\nu_0,\nu$ be the laws of $S_J\bmod 2$ under $\PP_\pi,\PP$, respectively. In all other cases they denote the same point mass.
+
+\begin{theorem}\label{thm:marg}
+In the three incidence settings (F), (L), (U), for any $J$,
+\begin{align}
+ &\tv\big(\cL_0(X_J),\cL(X_J)\big)\notag\\
+ &\qquad=\tv\big(\G(K^{1/2}h,I-K)\ten\nu_0,\
+                         \G(0,I)\ten\nu\big)+o(1).                \label{eq:graphmarg}
+\end{align}
+Here $\tv$ is the supremum of the probability difference over events, and singular Gaussian laws are allowed. The distance tends to zero exactly when $\|K\|_{\HS}\to0$ and $\tv(\nu_0,\nu)\to0$. In (L) and (U) one can omit the shift $K^{1/2}h$.
+\end{theorem}
+
+For real projections an adjustment is needed. Define
+\[
+ D_J=\diag(p_j:j\in J),\qquad A_J^*=\left(\frac{r_j\kappa_{3,j}}{2\sqrt{v_j}}\right)_{j\in J},
+ \qquad
+ \rho=\frac14\sum_{j\in J} r_j^2\Var\left(Y_j^2-\frac{\kappa_{3,j}}{v_j}Y_j\right).
+\]
+Here $A_J^*$ is a vector. Its notation distinguishes it from the columns of the constraint matrix.
+\begin{theorem}\label{thm:real}
+In setting (R), for any $J$,
+\begin{align}
+ &\tv\big(\cL_0(X_J),\cL(X_J)\big)\notag\\
+ &\quad=\tv\left(
+     \G\left((B^\top h-A_J^*,\sqrt\rho),\ (I-P+D_J)\oplus1\right),
+                     \G(0,I_{|J|+1})\right)+o(1).                \label{eq:realmarg}
+\end{align}
+The distance tends to zero exactly when $\|K\|_{\HS}\to0$. If $\sum_{j\in J}v_j r_j^2\to0$, \eqref{eq:graphmarg} holds here too.
+\end{theorem}
+The diagonal adjustment arises because the square of a single variable need not have Gaussian fluctuations. The last coordinate accounts for the part of this square uncorrelated with the variable. In particular \eqref{eq:realmarg} involves just the first four moments of each input.
+
+
+\section{The local estimate}\label{sec:local}
+Use Euclidean norms for vectors and Hilbert--Schmidt norms for tensors, both denoted by $|\cdot|$. Write
+\[
+   T_3=\sum_i\kappa_{3,i}b_i^{\ten3},\qquad
+   L=\tfrac18\sum_i\kappa_{4,i} r_i^2,\qquad
+   \gp=(2\pi)^{-d/2}(\det\Sigma)^{-1/2}.
+\]
+Let $q(k)$ denote the probability mass or density of $S$ at $k$, with respect to the raw coordinates of $A$. The integer cases use counting measure on $\Z^d$, even when some points are inaccessible.
+
+\begin{theorem}\label{thm:local}
+Under the assumptions of the four settings, without integrality of $\mu$ or a lower bound on $\Ga(\mu)$,
+\begin{equation}\label{eq:loc}
+ \frac{q(k)}{\gp e^L}=
+  \Ga(k)\exp\left(-\frac{|T_3|^2}{12}
+                  -\frac{|u+h|^2}{2}\right)+o(1),\qquad
+                  u=\Sigma^{-1/2}(k-\mu),
+\end{equation}
+uniformly in $k$. In (U) we have $\sup_k\Ga(k)=O(1)$.
+
+In (R) the same estimate holds with $\eta=O(1)$ replaced by $\delta\to0$, still with $\rr\to0$. In (F) it holds with \eqref{eq:leverage} and the resistance diameter condition replaced by $\delta\to0$ and
+\begin{equation}\label{eq:osc}
+        \E (\max_v Z_v-\min_v Z_v)\to0,
+\end{equation}
+where $Z$ is the Gaussian potential pinned at any one vertex, of density proportional to $\exp(-\tfrac12\sum_{ij}v_{ij}(Z_i-Z_j)^2)$, summed over edges with multiplicity.
+\end{theorem}
+The error in \eqref{eq:loc} is absolute in the displayed normalization. When $\eta=O(1)$, $|h|^2+|L|+|T_3|^2=O(1)$, so at $k=\mu$ this is a relative estimate when $\Ga(\mu)$ is bounded below. The extra range for (F) includes examples where $L\to-\infty$. We prove the theorem in this and the following sections.
+
+\subsection{Useful bounds}
+Write $Q_{ij}=b_i^\top b_j$. We use
+\begin{equation}\label{eq:proj}
+ \sum_i v_i b_i b_i^\top=I,\qquad
+ \sum_j v_j Q_{ij}^2=r_i,\qquad
+ \left|\sum_i v_i b_i\ten x_i\right|^2\le\sum_i v_i |x_i|^2
+\end{equation}
+for any vectors or tensors $x_i$ in a common space. The last assertion follows by applying the first one to the adjoint map. In particular, with $M=\sum_i v_i r_i b_i b_i^\top$ we have
+\begin{equation}\label{eq:gram}
+  \|M\|_{\op}\le\rr,\quad \tr M=\eta,\quad \tr M^2\le\delta,
+  \quad T_3\otimes_2 T_3\preceq C M.
+\end{equation}
+Here $\otimes_j$ contracts $j$ tensor slots by the Euclidean inner product. The last inequality follows by applying \eqref{eq:proj} to $T_3[x,\cdot,\cdot]$ for any $x$. By rearranging the sums of squares,
+\[
+   |T_3\otimes_1 T_3|^2=|T_3\otimes_2 T_3|^2\le C\delta.
+\]
+
+\subsection{The cubic phase}
+Let $G$ be standard Gaussian on $\R^d$ and define
+\[
+    H(G)=\tfrac16\sum_i \kappa_{3,i}
+                \big[(b_i^\top G)^3-3r_i b_i^\top G\big].
+\]
+Then, uniformly in $w\in\R^d$,
+\begin{equation}\label{eq:cubic}
+ \E e^{\mathrm i(H(G)+w^\top G)}
+      =\exp\big(-|T_3|^2/12-|w|^2/2\big)+O(\sqrt\delta+\sqrt{\rr}).
+\end{equation}
+Here and below $\mathrm i=\sqrt{-1}$. To see this, $H$ has variance $|T_3|^2/6$ by Gaussian moments, and Gaussian integration by parts gives
+$\E H f=\tfrac13\E\langle\nabla H,\nabla f\rangle$ for smooth bounded $f$ with integrable derivatives of polynomial growth. This follows by applying $\Delta-x^\top\nabla$ to the cubic. Moreover
+\[
+ \Var|\nabla H|^2\le C\big(|T_3\otimes_1 T_3|^2+|T_3\otimes_2 T_3|^2\big).
+\]
+Indeed $\partial_j H$ is half the centered quadratic form of the $j$th slice of $T_3$. In the square of a centered Gaussian quadratic form of matrix $U$ the order-four Hermite coefficient is the symmetrization of $U\ten U$ and the order-two coefficient is $4U^2$, as follows by pairing zero or one index across the two factors. The remaining term is constant. Sum over the slices and use Hermite isometry, with factors $4!$ and $2!$. These elementary identities also follow by multiplying the generating functions $e^{t^\top G-|t|^2/2}$.
+
+Thus $\chi(t)=\E e^{\mathrm i tH}$ satisfies
+$|\chi'(t)+t\Var(H)\chi(t)|\le C t\sqrt\delta$ on $[0,1]$. Integrating with the positive damping gives the estimate at $w=0$, even for unbounded variance. For $w\ne0$, replace the component of $G$ along $e=w/|w|$ inside $H$ by an independent copy. The expected squared change is at most $2\E(\partial_e H)^2\le C\rr$ by one-dimensional Gaussian Poincar\'e and \eqref{eq:gram}. This makes the two terms independent and proves \eqref{eq:cubic}. In particular the estimate does not grow with $|w|$.
+
+\subsection{The modulus and its normalizing constant}\label{sec:mod}
+Set $\psi_i(t)=\E e^{\mathrm i tY_i}$. Near zero take the branch of the logarithm with value zero. On a fixed interval, \eqref{eq:mom} gives
+\begin{align}
+  F_i(t):=-\log|\psi_i(t)|&=v_i t^2/2-\kappa_{4,i} t^4/24+O(v_i |t|^6),\label{eq:mod}\\
+  \arg\psi_i(t)&=-\kappa_{3,i}t^3/6+R_i(t),
+                 \qquad |R_i'(t)|\le C v_i |t|^4 .\label{eq:arg}
+\end{align}
+The first estimate may be differentiated up to order two with the corresponding powers reduced. Indeed the characteristic functions are uniformly separated from zero there, and their derivatives of orders two through six are $O(v_i)$, as is the first by centering. Extend $F_i$ as an even function to the real line with
+\begin{equation}\label{eq:convex}
+                     c v_i\le F_i''\le C v_i .
+\end{equation}
+A tangent quadratic outside a small interval suffices, with the inequalities understood almost everywhere and first derivative continuous. The error and its derivative bounds in \eqref{eq:mod} hold globally, with new constants. Extend $R_i$ as an odd function with the same derivative bound. In (F) choose the extension so that, for some fixed $a>0$, $F_i$ is exact on $[-2a,2a]$ and
+\begin{equation}\label{eq:maj}
+           |\psi_i(t)|\le e^{-F_i(t)}
+                          \qquad (|t|\le\pi+2a).
+\end{equation}
+In fact up to a small fixed $a_0$ the exact function has curvature at least $v_i/2$. Extend from $2a<a_0$ with a smaller positive curvature $\kappa v_i$ and $a,\kappa$ so small that outside $[-a_0,a_0]$ on the stated interval the result is at most $c v_i a_0^2$ for the $c$ of \eqref{eq:aper}. Periodicity of the modulus gives the claim.
+
+Put $F(x)=\sum_i F_i(b_i^\top x)$ and $F_0(x)=|x|^2/2$. Then
+\begin{equation}\label{eq:Z}
+ \int_{\R^d} e^{-F(x)}\,\frac{\rd x}{(2\pi)^{d/2}}
+                   =e^{L+O(\delta)},\qquad
+ \tv(\nu_F,\G(0,I))\le C\sqrt\delta ,
+\end{equation}
+where $\nu_F$ has density proportional to $e^{-F}$. The same first assertion, with the lengths of the projected $b_i$ used in $L,\delta$, holds on every linear subspace, replacing $d$ by its dimension.
+
+For the proof interpolate the potentials $F_t=(1-t)F_0+t F$. They have Hessian bounded below by $cI$ and are even. The Poincar\'e inequality for such a density gives $\Var_t g\le c^{-1}\E_t|\nabla g|^2$. One may use the Brascamp--Lieb variance inequality \cite{BLvar}, by smoothing if needed. Applied successively to powers of linear forms this gives $\E_t|b_i^\top x|^j\le C_j r_i^{j/2}$ for every fixed positive $j$, using symmetry and Cauchy--Schwarz. The first derivative of the log integral at zero is $L+O(\delta)$ by \eqref{eq:mod}. Its second derivative is bounded by
+\[
+ \Var_t(F-F_0)\le C\E_t|\nabla(F-F_0)|^2
+                  \le C\sum_i v_i\E_t|b_i^\top x|^6\le C'\delta
+\]
+by \eqref{eq:proj} and $|F_i'(z)-v_i z|\le C v_i |z|^3$. This proves the first assertion. Differentiating expectations of bounded functions gives the second by Cauchy--Schwarz. The same proof works after projection since \eqref{eq:proj} still holds in the subspace.
+
+\subsection{Evaluation at the origin of the Fourier torus}\label{sec:origin}
+In Fourier inversion change frequency from $\theta$ to $x=\Sigma^{1/2}\theta$. After division by $\gp$, the centered integrand is
+\begin{equation}\label{eq:inv}
+                e^{-\mathrm i u^\top x}\prod_i\psi_i(b_i^\top x)
+                           \frac{\rd x}{(2\pi)^{d/2}} .
+\end{equation}
+In any central region where the expansions are exact and which has standard Gaussian probability $1-o(1)$, its integral equals
+\begin{equation}\label{eq:central}
+                e^L\left[\exp\big(-|T_3|^2/12-|u+h|^2/2\big)+o(1)\right]
+\end{equation}
+whenever $\rr,\delta\to0$. Indeed the modulus can be integrated by \eqref{eq:Z}, and we may replace the normalized measure in the phase expectation by the standard Gaussian and extend to the full space. The odd sum $\sum_i R_i(b_i^\top G)$ has mean zero and variance at most $C\sum_i v_i r_i^4\le C\rr\delta$ by Gaussian Poincar\'e and \eqref{eq:proj}. The remaining phase, up to sign, is $H(G)+(u+h)^\top G$. Now use \eqref{eq:cubic}. All errors are uniform in $u$.
+
+
+\section{Localization for real projections}\label{sec:real}
+Here the integral is on the whole space. There is a short way to bound the contribution away from the origin.
+
+Set $Z_i=Y_i/\sqrt{v_i}$ and let $\phi_i$ be its characteristic function. We may decrease $q$ to ensure $1<q\le2$, by interpolation. The $L^q$ bound on the density gives $\int|\phi_i|^{q'}\le C$ by Hausdorff--Young, with $q'=q/(q-1)$. Also
+\begin{equation}\label{eq:continuousgap}
+                   |\phi_i(t)|\le e^{-c\min(t^2,1)} .
+\end{equation}
+Near zero this follows from the moments. For $|t|\ge a$ fixed away from zero, first restrict $Z_i$ to a fixed interval of probability at least $3/4$. Within this interval the set where $tZ_i$ is within $\eps$ modulo $2\pi$ of any given phase has length at most $C_a\eps$. By H\"older's inequality its probability is at most $C_a'\eps^{1/q'}$. Choose the phase of $\phi_i(t)$ to conclude.
+
+For $p\downarrow0$ a scalar Laplace estimate gives, uniformly,
+\begin{equation}\label{eq:laplace}
+ \int_{\R}|\phi_i(\sqrt p\,z)|^{1/p}\frac{\rd z}{\sqrt{2\pi}}
+      =1+\frac{\kappa_{4,i}}{8v_i^2}p+O(p^2).
+\end{equation}
+On $|\sqrt p\,z|\le a$ expand the exponent by \eqref{eq:mod}. For small fixed $a$, the error after the first correction is bounded by $Cp^2(z^6+z^8)e^{-z^2/4}$. On the remainder use \eqref{eq:continuousgap} and leave $q'$ powers for integrability.
+
+The geometric Brascamp--Lieb inequality \cite[Example 1.6]{BCCT}, for unit vectors $b_i/\sqrt{r_i}$ and weights $p_i$ resolving the identity, gives
+\[
+ \int\prod_i|\psi_i(b_i^\top x)|\,\frac{\rd x}{(2\pi)^{d/2}}
+       \le\prod_i\left(\int
+       |\phi_i(\sqrt{p_i}\,z)|^{1/p_i}\frac{\rd z}{\sqrt{2\pi}}\right)^{p_i}
+       =e^{L+O(\delta)} .
+\]
+The integral of this modulus on $\max_i|b_i^\top x|\le a$ already equals $e^L(1+o(1))$ by \eqref{eq:Z}, since $\sum_i r_i^3=o(1)$ gives the Gaussian tail bound by sixth moments. Thus the omitted part is $o(e^L)$. Together with \eqref{eq:central} this proves \eqref{eq:loc} in (R).
+
+\paragraph{Values on a fiber.}
+For clarity, disintegration can be used at every target in the preceding argument. Change to the variables $Z_i$ so that the matrix of the whitened sum has orthonormal rows. On the kernel $\mathcal K$ of this matrix, the squared norms of the coordinate projections are $1-p_i$. For the site densities $f_i$ in these coordinates and any translations $z_i$, geometric Brascamp--Lieb on the kernel gives
+\[
+   \int_{\mathcal K}\prod_i |f_i(x_i+z_i)|\,\rd x
+       \le \prod_i(1-p_i)^{-(1-p_i)/2}
+                              \|f_i\|_{1/(1-p_i)}.
+\]
+Here $\int_{\mathcal K}$ denotes volume integration on this kernel. For large indices $p_i<1/q'$ and all the norms are finite. Applying the bound to a telescoping difference and using continuity of translations shows that the section integral is continuous in the target. Its value must therefore agree everywhere with the Fourier density, with the fixed Jacobian from the change of units. The same argument applies to bounded measurable reweightings of individual sites. For omitted columns whose complement has full rank and small leverages the ordinary formula for integrating first over the complement follows by linear changes of coordinates on the fiber. It holds for all nonnegative tests, by Fubini. In particular the value is insensitive to the choice of density versions.
+
+
+\section{Localization for graph flows}\label{sec:flow}
+We prove (F), starting with some resistance estimates. The weighted Laplacian on potentials with one vertex pinned is $\Sigma$. A centered field $Z$ as in \eqref{eq:osc} has increment variance
+\[
+      R(u,v)=(e_u-e_v)^\top\Sigma^{-1}(e_u-e_v)
+\]
+with the pinned vector omitted, the effective resistance. This is a metric. For example, the potential for unit current from $u$ to $w$ attains its minimum at $w$ by the discrete maximum principle. Its difference from $v$ to $w$ is nonnegative, giving $(e_u-e_w)^\top\Sigma^{-1}(e_v-e_w)\ge0$, which proves the triangle inequality.
+
+\begin{lemma}\label{lem:net}
+The vertices with metric $\sqrt R$ have a $t$-net of size at most $1+C\eta/t^2$. For any random field $Z'$ pinned at a vertex with
+$\|Z'_u-Z'_v\|_6\le C\sqrt{R(u,v)}$, putting $a_*=\max_{u,v}R(u,v)$ gives
+\[
+              \left\|\max_v |Z'_v|\right\|_6
+                  \le C'\big(\sqrt{a_*}+\eta^{1/6}a_*^{1/3}\big).
+\]
+In particular the basic conditions in (F) imply \eqref{eq:osc}.
+\end{lemma}
+\begin{proof}
+A spanning tree drawn with probability proportional to its product of edge conductances includes edge $i$ with probability $p_i$. This follows by expanding $\det\Sigma$ by Cauchy--Binet and differentiating in $v_i$, since the nonzero maximal incidence minors have absolute value one and correspond to trees. There is thus a tree with sum of edge resistances at most $\sum_i p_i r_i=\eta$. Walk around this tree, traversing each edge twice. The resistance distance is bounded by the length traveled with these edge lengths. Recording vertices whenever the distance traveled since the last recording first exceeds $t^2$ gives the net. Now take scales $2^{-j}\sqrt{a_*}$, starting at the pinned root, and link each point of a net to one point at the preceding scale within that preceding radius. The $L^6$ norm of the largest increment at a scale is at most $C$ times the radius times the sixth root of the number of links. Summing the resulting geometric series proves the assertion.
+\end{proof}
+
+\subsection{Charts indexed by vertex phases}
+In this section only assume \eqref{eq:osc}, \eqref{eq:mom}, \eqref{eq:aper} and $\delta\to0$. Put $\omega=\E(\max_v Z_v-\min_v Z_v)$, so $\rr\le C\omega^2$. Write $V$ for the space of potential differences on edges, with norm $\|x\|_v^2=\sum_i v_i x_i^2$. The map $x\mapsto (b_i^\top x)_i$ is an isometry from $\R^d$ onto $V$. Modulo $2\pi$ in each coordinate the image of $V$ is a torus. Pinned vertex phases modulo $2\pi$ parametrize it bijectively by connectedness. We use the induced local volume in the weighted metric, so the common factor in Fourier inversion is as in \eqref{eq:inv}. Define
+\[
+   \|x\|_{\TT,v}=\inf_{\ell\in 2\pi\Z^m}\|x-\ell\|_v,\quad
+   B_R=\{x\text{ on this torus}:\|x\|_{\TT,v}\le R\},\quad
+   C_b=\{u\in V:\|u\|_\infty\le b\}.
+\]
+A chart of radius $b$ is the image of a translate of $C_b$ by a point of the torus.
+
+For any small fixed $a>0$, $B_R$ is covered by at most $4\exp(C_a\omega^2 R^2)$ charts of radius $a$. If $\omega R$ is sufficiently small it lies in the chart of that radius at zero. To prove this, let $e^{\mathrm i\theta_v}$ be the vertex phases with the pinned value one. The real and imaginary parts after subtracting one each have Dirichlet norm at most $R$, by $|e^{\mathrm i t}-1|\le\dists{t}$, where $\dists{t}$ denotes scalar distance modulo $2\pi$ to zero. In the pinned potential space the Dirichlet norm is the Euclidean norm for which $Z$ is standard Gaussian. A ball of radius $R$ there can be covered in vertex supremum norm at fixed accuracy $\eps$ by $2\exp(C_\eps\omega^2 R^2)$ balls. Indeed, scale a separated family by $C\omega/\eps$ and put disjoint translates of the symmetric box $\{\max_v|Z_v|\le 2\omega\}$ at the scaled points. Each translate has Gaussian probability at least $\tfrac12\exp(-C'\omega^2R^2/\eps^2)$ by symmetry and the Gaussian density formula. Use maximality of a separated family. Two close phase fields have vertexwise quotient with arguments of absolute value at most $C\eps$. Taking real differences of these arguments gives the required chart, upon choosing $\eps$ small. Finally every potential of Dirichlet norm at most $R$ has supremum norm at most $C R\omega$ by the Gaussian variance of evaluations. This gives the single chart.
+
+\subsection{The integral on a translated chart}
+In $V$ and its translates write $\mathcal F(x)=\sum_i F_i(x_i)$ with \eqref{eq:maj} and set $Z_0=\int_V e^{-\mathcal F}$. We use the following consequence of strong convexity. On $V$ a function of Lipschitz constant $L_0$ has, under the probability proportional to $e^{-\mathcal F}$, tails about its mean bounded by $C e^{-ct^2/L_0^2}$ for deviations $t$. Indeed if two sets have mutual distance at least $t$, the integral of $e^{-\mathcal F}$ on their midpoint set is at least $e^{ct^2}$ times the geometric mean of the two integrals by strong convexity and Pr\'ekopa--Leindler. Apply this to a set of measure at least one half and the complement of its $t$-neighborhood to get concentration about medians and hence means. This also gives $\E e^{s(f-\E f)}\le C e^{C s^2 L_0^2}$ by integrating the tails.
+
+On a translate $b+V$, $b\perp V$ in the weighted metric, strong convexity and evenness give
+\begin{equation}\label{eq:translate}
+        \int_{b+V} e^{-\mathcal F}\le e^{-c\|b\|_v^2} Z_0 .
+\end{equation}
+Use the midpoint inequality on the opposite translates. Also for any measurable $E\subset V$ we have
+\begin{equation}\label{eq:translate2}
+       \int_{b+E} e^{-\mathcal F}
+          \le C e^{C\|b\|_v^2} Z_0\,\nu_F(E)^{1/2},
+\end{equation}
+identifying the probability of \eqref{eq:Z} with its image on $V$. In fact $\mathcal F(x+b)\ge\mathcal F(x)+\partial_b\mathcal F(x)$, and the derivative is odd and $C\|b\|_v$-Lipschitz by \eqref{eq:convex}. Apply Cauchy--Schwarz and the exponential bound.
+
+Define $D_a(x)=\inf_{u\in C_a}\|x-u\|_{\TT,v}$. The set $D_a\le R$ lies in the union of the charts covering $B_R$ with radii doubled. For $R_0=c_a/\omega$ with $c_a$ sufficiently small this is a single chart at zero when $R=R_0$. For $R=2^j R_0$, $j\ge1$, cover $R/2<D_a\le R$ as above. In a chart with center represented by $\ell\in[-\pi,\pi]^m$, use $\ell+C_{2a}$ to lift the points. By \eqref{eq:maj} the integrand in modulus is bounded by $e^{-\mathcal F}$ on this set. Write $\ell+V=b+V$ as above. If $\|b\|_v\ge\eps R$, use \eqref{eq:translate}. Otherwise, for a point $b+x$ in the stratum the ordinary distance from $x\in V$ to $C_a$ is at least $R/2-\eps R$. Since $\nu_F(C_a)\to1$ by \eqref{eq:Z} and \eqref{eq:osc}, concentration and \eqref{eq:translate2} give a bound $C e^{-cR^2} Z_0$ on choosing $\eps>0$ sufficiently small. This also holds in the first case with changed constants. Sum over the charts and then over $j$. The integral outside the radius $2a$ chart at zero is at most $C e^{-c_a'/\omega^2}Z_0$. The central chart has Gaussian probability tending to one, and \eqref{eq:central} proves \eqref{eq:loc}.
+
+\subsection{An application to Eulerian orientations}\label{sec:euler}
+For a connected simple graph with $n$ vertices, $m$ edges and all degrees even, write $\tau(G)$ for its number of spanning trees. Let $p_i$ now be unit-conductance effective resistances of edges. Let $\mathsf{EO}(G)$ be the number of orientations with all in-degrees equal to out-degrees.
+\begin{corollary}\label{cor:euler}
+If $\sqrt n\max_i p_i\to0$, then
+\begin{equation}\label{eq:euler}
+ \mathsf{EO}(G)=
+     2^m(2/\pi)^{(n-1)/2}\tau(G)^{-1/2}
+                          \exp\left(-\tfrac14\sum_i p_i^2+o(1)\right).
+\end{equation}
+More generally the same formula holds if $\sum_i p_i^3\to0$ and the unit-conductance potential satisfies \eqref{eq:osc}.
+\end{corollary}
+\begin{proof}
+Relative to a fixed orientation, choose each edge independently with probability $1/2$ for reversal. The required event fixes the signed incidence sum at its integral mean. Here $r_i=4p_i$, $\kappa_{3,i}=0$, $\kappa_{4,i}=-1/8$, $\det\Sigma=4^{-(n-1)}\tau(G)$, and $\delta=16\sum_i p_i^3$. This proves the second statement.
+
+Put $p=\max p_i$. Then $\sum_i p_i^3\le (n-1)p^2$. The minimum degree is at least $1/p$ since $R(u,v)\ge 1/d_u$ for an incident edge by testing the potential supported at $u$. Choose a maximal family of vertices with graph distances at least three. Their closed neighborhoods are disjoint, so there are at most $np$ such centers. Every vertex is within distance two of a center. Joining centers within graph distance five makes a connected graph, by projecting adjacent vertices. Traverse a spanning tree of this graph in at most $2np$ steps. Gaussian increments along the traversal have variance at most $5p$ times the number of steps between their positions by the resistance triangle inequality. A dyadic subdivision of the traversal bounds the expected range over centers by $C\sqrt n\,p$. Indeed at level $j$ there are at most $2^j$ increments of length at most $Cnp/2^j$, until unit length is reached, giving the summable bounds $C\sqrt n\,p\sqrt{(j+1)2^{-j}}$. The expected maximum discrepancy to the nearest centers is $O(\sqrt{p\log(2n)})$ by Gaussian tails. Both terms tend to zero.
+\end{proof}
+Isaev, McKay and Zhang \cite[Theorem 1.1]{IMZ} give higher-order expansions, reaching much lower degrees under a Cheeger bound proportional to the maximum degree. For example, two cliques of equal even size joined by a perfect matching have even degrees, edge expansion at most one and $p=O(1/n)$. To bound the resistance across a matched edge send equal currents over all the matching edges, using at most two additional edges per path within the cliques. The same argument works within an even clique by the complete-graph resistance formula. Thus \eqref{eq:euler} also applies across such bottlenecks.
+
+
+\section{An unbounded common lattice scale}\label{sec:lattice}
+We prove (L). Use unscaled vertex phases $\theta$ with one pinned, and write $\phi_i(t)=\E e^{\mathrm i t X_i}$. Define the energy
+\[
+                E_s(\theta)=\sum_{uv}\min\{1,s^2\dists{\theta_u-\theta_v}^2\}.
+\]
+The following proof also records bounds for restricting the integral to a subgraph. Use normalized Haar measure $\rd\theta$ on the pinned torus in this section. The full Gaussian integral in this convention is $\gp$.
+
+\subsection{Large energy}
+We have
+\begin{equation}\label{eq:coarse}
+ \int\prod_{i=uv}|\phi_i(\theta_u-\theta_v)|^{1/2}\,\rd\theta
+             \le (C/(s\sqrt n))^{n-1}\le C_1^n\gp .
+\end{equation}
+In fact take the random spanning tree with edge probabilities $p_i$ as in \cref{lem:net}, now with conductances $s^2 v_i$. Write the integrand as the weighted geometric mean over trees of the products on their edges with powers $1/(2p_i)$. By H\"older and independence of the differences on a tree under Haar measure the integral is at most
+\[
+ \prod_i\left(\int_{-\pi}^{\pi}
+                  |\phi_i(t)|^{1/(2p_i)}\,\frac{\rd t}{2\pi}\right)^{p_i}.
+\]
+Each inner integral is $O(\sqrt{p_i}/s)$ by \eqref{eq:scale}. Integrate the Gaussian bound for $|t|\le1/s$, and on the rest leave two powers to integrate by Parseval. Use $p_i\le C/n$ and $\sum_i p_i=n-1$. The second inequality of \eqref{eq:coarse} follows since $\Sigma\preceq Cns^2 I$. For $E_s\ge M_0 n$ we gain a factor $\exp(-cM_0 n/2)$ from the remaining half-powers. Take $M_0$ sufficiently large.
+
+\subsection{A common phase}
+For $E_s\le M_0 n$ one of the vertex phases, say $\theta_o$, satisfies
+\begin{equation}\label{eq:anchor}
+       \sum_v\min\{1,s^2\dists{\theta_v-\theta_o}^2\}\le C M_0.
+\end{equation}
+For $1\le j\le l=\lceil s\rceil$ apply the graph spectral gap to $(e^{\mathrm i j\theta_v})_v$. Its edge energy is at most $C E_s$, so $n^{-1}\sum_{u,v}|e^{\mathrm i j\theta_u}-e^{\mathrm i j\theta_v}|^2\le C M_0$. The average of $|e^{\mathrm i jt}-1|^2$ over these $j$ is at least $c\min(1,l^2\dists t^2)$. For $\dists t\le 2\pi/l$ this follows by restricting to $j\le l/4$ (using the first term for bounded $l$), and otherwise by summing the geometric series. Average and choose $o$.
+
+Fix a small $a>0$. In the coordinates pinned at $o$, all but a bounded number of phases are within $a/(2s)$ of zero by \eqref{eq:anchor}. Call a vertex bad if its phase has principal value of magnitude greater than $a/s$. Suppose there are $b\ge1$ bad vertices, where $b$ is bounded in terms of $M_0,a$. Each has at least $cn$ neighbors within $a/(2s)$, since the spectral gap implies a linear minimum degree. For fixed good phases satisfying the count just given, the integral over the bad phases of factors incident to them is at most $(C e^{-c_a n}/s)^b$. For each bad vertex use \eqref{eq:scale} on its edges to these close neighbors, reserving two such edges for Cauchy--Schwarz and Parseval. Other factors incident to bad vertices may be discarded.
+
+On the good induced graph the spectral gap is still at least $c'n$. Indeed extend a zero-sum test vector by zero and subtract the energy on the omitted edges, at most $b$ times its squared norm. All good differences are small in the scaled units. Thus integration of the modulus on the good vertices costs at most $C$ times their Gaussian integral by \eqref{eq:Z}. The ratio of this last Gaussian integral to $\gp$ is at most $C e^{C b}(C s\sqrt n)^b$. To verify this, take the principal block of the pinned covariance on good vertices. It differs from the covariance on the induced graph by a diagonal matrix bounded by $Cbs^2 I$. The trace of the inverse of the induced pinned covariance is $O(1/s^2)$, since its diagonal entries are resistances to the pin, at most $C/(ns^2)$ by the gap. Use $\log\det(I+H)\le\tr H$ for $H\succeq0$, then bound the Schur complement on the $b$ remaining vertices by $Cns^2 I$. This proves the claimed ratio.
+
+The at most $n^{b+1}$ choices of the anchor and the bad vertices cost a negligible factor next to $e^{-c_a n b}$. When there are no bad vertices all phases, with any fixed vertex pinned, are within $2a/s$ of zero. The complement of this final box therefore contributes $O(e^{-c_a' n})\gp$ in modulus. The box itself has Gaussian probability tending to one by the resistance bound and Gaussian tails. Taking $a$ small enough for the expansions to hold throughout the box, \eqref{eq:central} proves \eqref{eq:loc} in (L).
+
+
+\section{Unsigned incidence and parity}\label{sec:spin}
+Assume (U). For $\epsilon\in\{-1,1\}^n$ write $\partial\epsilon$ for the crossing edges, those with opposite endpoint signs. Let $w(\epsilon)=\sum_{i\in\partial\epsilon} v_i$. Orthogonality of the characters of the binary cube gives
+\begin{equation}\label{eq:spin}
+ \Ga(k)=\sum_\epsilon \prod_v\epsilon_v^{k_v}
+                      \prod_{i\in\partial\epsilon}\E(-1)^{X_i}.
+\end{equation}
+We give the cut and analytic estimates separately.
+
+\begin{lemma}\label{lem:cuts}
+For sufficiently small fixed $a_0>0$, there are $O(1)$ sign patterns with $w(\epsilon)<a_0 n$. For every fixed $c_1>0$,
+\[
+       \sum_{\epsilon} e^{-c_1 w(\epsilon)}=O_{c_1}(1),\qquad
+       \sum_{\epsilon:\,w(\epsilon)\ge a_0n}e^{-c_1 w(\epsilon)}
+                                                    \le C e^{-c'n}.
+\]
+\end{lemma}
+\begin{proof}
+Write the ordinary weighted Laplacian as $D_0-A_0$ for the degree diagonal and weighted adjacency matrix. We have $D_0\succeq c n I$ by \eqref{eq:signless}, and $\tr A_0^2=O(n^2)$ by the bounded edge weights and simplicity. The eigenspace of the Laplacian below $cn/2$ has bounded dimension by the min--max principle. The squared distance of a sign pattern to this subspace is at most $8w(\epsilon)/(cn)$ by its Laplacian energy. Two distinct patterns of weight below $a_0 n$ differ on at least $c'n$ vertices. Indeed the cut of the set of differences has weight at most $2a_0n$, while a nonempty set of at most $c'n$ vertices has cut weight at least $cn/2$ for small $c'$ by the degree bound. The projections of the patterns are therefore $c''\sqrt n$ separated in a ball of radius $\sqrt n$ in bounded dimension.
+
+For all patterns of weight at most $W$ take a unit net of this projected ball, with at most $n^C$ elements. Each pattern is within squared distance $C(1+W/n)$ of a net point, hence differs in at most that many places from its coordinatewise signs, with any rule for ties. There are at most $\exp(C(1+W/n)\log n)$ such patterns. Sum on dyadic ranges starting at $a_0 n$ to conclude.
+\end{proof}
+
+By \eqref{eq:aper}, \eqref{eq:spin} is absolutely bounded by the first sum of \cref{lem:cuts} with a fixed $c_1$. In particular $\Ga(k)$ is uniformly bounded. Here is the asserted lower bound in the case of $v_i$ bounded below. On any subsequence, extract a further subsequence so the list of patterns of weight below $a_0 n$ has constant length and each listed weight either stays bounded or tends to infinity. The bounded-weight patterns form a group eventually, since weights are subadditive under multiplication. The union of their cuts has a bounded number of edges. The sum in \eqref{eq:spin} over this group is the size of the group times the probability of satisfying all its parity tests. The target is feasible modulo two when the total on each component is even, by solving along a spanning tree from its leaves. Prescribing the corresponding parities on this bounded union has probability bounded away from zero by \eqref{eq:aper}. The other terms sum to $o(1)$ in absolute value. This proves the lower bound by subsequences.
+
+\subsection{Localization near the binary cube}
+Write $e^{\mathrm i\theta_v}=\epsilon_v e^{\mathrm i z_v}$, where $|z_v|\le\pi/2$. In this section use normalized Haar integration on all $n$ vertices. The energy satisfies
+\begin{equation}\label{eq:spinen}
+     \sum_{uv}v_{uv}\dists{\theta_u+\theta_v}^2
+                  \ge c'\big(n|z|^2+w(\epsilon)\big).
+\end{equation}
+Indeed the left side dominates the energy using $|e^{\mathrm i\theta_u}-e^{-\mathrm i\theta_v}|^2$. The imaginary parts contribute the signless quadratic form on $(\sin\theta_v)$, controlling $n|z|^2$ by \eqref{eq:signless}. For a crossing edge the phase sum is $\pi$ modulo $2\pi$ up to an error of at most $|z_u|+|z_v|$. Summing bounds $w(\epsilon)$ as well.
+
+Fix a small $a>0$ for the central expansion. For a fixed sign pattern and fixed set of $b$ bad vertices, those where $|z_v|>a$, the absolute Fourier integral on this region is bounded by
+\begin{equation}\label{eq:spintail}
+                C\gp \exp\big(-c'(w(\epsilon)+nb)\big).
+\end{equation}
+For $w(\epsilon)+nb\ge M_0 n$ this follows by \eqref{eq:aper}, \eqref{eq:spinen} and Gaussian integration, taking $M_0$ sufficiently large to absorb a factor $C^n$ using $\Sigma\preceq Cn I$. Otherwise $b$ is bounded. On good-good edges use $\exp(-F_i(z_u+z_v))$ and on crossing good-good edges include the extra factor $e^{-c v_i}$, valid for small $a$ by \eqref{eq:aper} near $\pi$ and $F_i(t)\le C v_i t^2$. For a bad $u$ and good $v$ we have $\dists{\theta_u+\theta_v}^2\ge z_u^2/2-z_v^2$ independent of the signs. Thus edges of this type contribute at most
+\[
+                \exp(-c_a n b+C b |z_{\rm good}|^2).
+\]
+The weight of crossing good-good edges is at least $w(\epsilon)-Cnb$, so the two negative exponents together dominate a positive constant times $w(\epsilon)+nb$.
+
+The signless Laplacian on the good induced graph is bounded below by $c n I/2$ for large $n$, by restriction and diagonal subtraction. Its modulus integral with the extra factor $\exp(C b |z_{\rm good}|^2)$ is at most $C e^{C'b}$ times its Gaussian integral. To see this, divide first by its modulus normalizer, estimated by \eqref{eq:Z}. In whitened coordinates the extra factor is bounded by $\exp(C'b |x|^2/n)$. Under the even strongly log-concave density the squared norm has mean $O(n)$, and the norm has sub-Gaussian tails about its mean by the midpoint argument used in \cref{sec:flow}. This gives the claimed bound for bounded $b$. By the Schur complement estimate of \cref{sec:lattice} the Gaussian integral ratio is at most $e^{C b}(C\sqrt n)^b$. Upon decreasing $c'$ this proves \eqref{eq:spintail}, including $b=0$.
+
+The $\binom nb$ choices for the bad vertices and \cref{lem:cuts} show that $b>0$ contributes $o(\gp)$ in total. For $b=0$ we may restrict to bounded $w(\epsilon)$ with arbitrarily small normalized loss, by \cref{lem:cuts}. For such a pattern write the integrand as
+\[
+  \left(\prod_v\epsilon_v^{k_v}\right)e^{-\mathrm i(k-\mu)^\top z}
+  \prod_{i=uv\notin\partial\epsilon}\psi_i(z_u+z_v)
+  \prod_{i=uv\in\partial\epsilon}
+             \E\big[(-1)^{X_i}e^{\mathrm i (z_u+z_v)Y_i}\big].
+\]
+Replace each crossing factor by $\E(-1)^{X_i}\psi_i(z_u+z_v)$. The pointwise difference in that factor is at most $C v_i |z_u+z_v|$, because for an independent copy $X_i'$,
+$\E|Y_i|\le\E|X_i-X_i'|\le\E|X_i-X_i'|^2=2v_i$ by integrality. The product of the noncrossing factors is bounded in modulus on this box by $e^{Cw(\epsilon)}$ times the full central envelope. Each $|z_u+z_v|$ has first moment $O(n^{-1/2})$ under its normalized extension by \eqref{eq:convex} and \eqref{eq:signless}. Thus the total replacement cost is $o(\gp)$ for bounded weight. The box has Gaussian probability tending to one. Apply \eqref{eq:central}, then let the weight cutoff tend to infinity and use \eqref{eq:spin}. This proves \cref{thm:local}.
+
+
+\section{Transfer of additive statistics}\label{sec:add}
+We now assume \eqref{eq:leverage}. The leading term in \eqref{eq:loc} at $\mu$ is bounded below, so the conditioning is well defined eventually. The proof of the transfer uses the local estimate both for the original system and for its small modifications. We record the details in a form applicable to further examples.
+
+\subsection{Stability of the local expression}
+When using a covariance matrix in the whitening it is immaterial which orthogonal coordinates follow the whitening. We always begin in the original whitened coordinates and correct the new covariance by its symmetric inverse square root. A fixed number of deleted sites changes the relative covariance in trace norm by $o(1)$. Deletion also preserves the class in each of (R), (F), (L), (U). In (F) the positive lower bound on the relative quadratic form guarantees connectivity, and the resistance diameter changes by a factor $1+o(1)$. In (L) and (U) the gap loses at most a bounded amount.
+
+We describe some general estimates used here and in \cref{sec:subproof}. Suppose sites are reweighted, with their new variances comparable to $v_i$ and satisfying \eqref{eq:mom} in the old units after centering. Use a prime for the new moments and write $\Delta v_i=v'_i-v_i$. For deletions set the corresponding new moments to zero. The new relative covariance is $I+E$ where
+\begin{equation}\label{eq:covchange}
+    E=\sum_i\Delta v_i b_i b_i^\top,\quad
+    |E|^2\le\sum_i r_i(\Delta v_i)^2/v_i,\quad
+    \tr E=\sum_i r_i\Delta v_i.
+\end{equation}
+If $|E|\to0$, then
+\[
+    \log(\det\Sigma'/\det\Sigma)=\tr E+o(1).
+\]
+Furthermore, if
+\begin{equation}\label{eq:cumchange}
+   \sum_i r_i^2|\Delta\kappa_{4,i}|=o(1),\qquad
+   \sum_i r_i^2|\Delta\kappa_{3,i}|^2/v_i=o(1)
+\end{equation}
+then $L',h',T_3'$ differ from $L,h,T_3$ by $o(1)$ in their respective norms. For fixed $b_i$ this follows from \eqref{eq:proj}. To account for the change of coordinates, each $r_i$ changes by at most $C\|E\|_{\op} r_i$. Use $\eta=O(1)$ and \eqref{eq:proj} for the change of these coefficients, and apply $(I+E)^{-1/2}=I+o_{\op}(1)$ to the bounded vectors and tensors. In \eqref{eq:loc} a change in the standardized mean by $o(1)$ and the multiplication of $u$ by this matrix have $o(1)$ effect uniformly in $u$, by first restricting to a large ball and then using decay at infinity.
+
+We will tilt by bounded ratios, sometimes after removing a tail. If site densities relative to the originals are bounded above and below by fixed positive constants, all our site assumptions persist with modified constants. For the characteristic function bounds, use
+$1-|\E e^{\mathrm i tX}|^2=\E[1-\cos(t(X-X'))]$
+with $X'$ independent of the same law, and compare this nonnegative integral. The same argument compares variances. Bounded changes of weights in (F) and (U) preserve their resistance and spectral hypotheses.
+
+\subsection{Bounded parts of a statistic}
+Fix $K_0>1$. Write
+\[
+ H_i=W_i\1_{\{|W_i|\le K_0\}},\quad V_i=H_i-\E H_i,\quad
+ V=\sum_i V_i,\quad e_i=\E W_i^2,\quad d_i=\sqrt{r_i}|Y_i|.
+\]
+Thus $\sum e_i=1$ and $\sum_i\E d_i^6\le C\delta=o(1)$. For a set $I$ of at most two omitted sites, denote by $-I$ restriction to its complement. For bounded real $t$ put on that complement the independent law with each site tilted by $e^{t V_i}$ and normalized. Write $q_{-I}^t(k),\Ga_{-I}^t(k)$ for its local mass or density, and its parity expression. We claim, uniformly in $I,k$ for each fixed $K_0$ and bounded $t$, with $u=\Sigma^{-1/2}(k-\E S_{-I})$,
+\begin{equation}\label{eq:tiltbd}
+    \frac{q_{-I}^t(k)}{q(\mu)}
+     =\frac{\Ga_{-I}^t(k)}{\Ga(\mu)}
+                \exp(tD-|u|^2/2-u^\top h)+o(1).
+\end{equation}
+
+First, the standardized change of mean on the remaining sites is $o(1)$. In the linear part $t\sum_{i\notin I}b_i \E[Y_i H_i]$ this follows from \eqref{eq:resid}. The deleted terms cost $O(\sqrt{\rr})$, and
+\[
+        \sum_i\E[d_i|W_i|\1_{\{|W_i|>K_0\}}]
+           \le \eps/K_0+
+                    \left(\sum_i\E[d_i^2\1_{\{d_i>\eps\}}]\right)^{1/2}
+                 =o(1)
+\]
+by taking limits and then $\eps\downarrow0$. The same holds with $d_i^2$ in place of $d_i$, and with $V_i^2$ in place of $|W_i|\1_{\{|W_i|>K_0\}}$ for either power, using $\sum_i\E V_i^4\le4K_0^2$. The latter bounds control all Taylor remainders from $e^{tV_i}-1-tV_i$. The site denominators are at least one and equal $1+O_{K_0,t}(e_i)$, so correcting the linear terms for them costs $O_{K_0,t}(\sqrt{\rr})$, by $\sum_i e_i^{3/2}\le1$.
+
+Similarly
+\begin{equation}\label{eq:traceD}
+         \tr E=t\sum_i r_i\E[Y_i^2 W_i]+o(1)=-2tD+o(1).
+\end{equation}
+For detail, the site second moment changes to first order by $t\E[Y_i^2 V_i]$. Replacing $V_i$ by $W_i$ uses the preceding $d_i^2$ bound and $\sum_i|\E H_i|\le1/K_0$. The summed remainders with weights $r_i$ cost at most a constant depending on $K_0,t$ times
+$\sum_i \E[d_i^2 V_i^2]+\sum_i r_i v_i e_i=o(1)$.
+Here the last sum handles the normalizations and the subtraction of squared site means, since $|\E^t Y_i|\le C_{K_0,t}\sqrt{v_i e_i}$. Omitted terms cost $O_{K_0,t}(\rr)$.
+
+For $j\le3$, changes in the first three site moments are bounded by $C_{K_0,t}\sqrt{v_i e_i}$ by Cauchy--Schwarz. The same is true of $\Delta v_i,\Delta\kappa_{3,i}$. For the fourth cumulant the change is at most $C_{K_0,t} v_i^{2/3}e_i^{1/3}$ by H\"older with exponents $3/2,3$ on $Y_i^4$ and the change of density. Products from centering obey this bound as well, using also the upper bounds $C_{K_0,t}v_i$ on the absolute second through fourth moments and $C_{K_0,t}\sqrt{v_i}$ on the shifted mean. Hence \eqref{eq:covchange} gives $|E|=o(1)$, and \eqref{eq:cumchange} holds since $\sum_i r_i^2 v_i^{2/3} e_i^{1/3}\le\delta^{2/3}$. The finitely many omitted terms obey \eqref{eq:cumchange} directly. The tilted local estimate, \eqref{eq:traceD} and the boundedness of the parity expressions now give \eqref{eq:tiltbd}.
+
+For use below denote by $\mathcal M_{-I,k}$ the measure on the remaining sites given by restricting the original law to $S_{-I}=k$ and dividing by $q(\mu)$, with the density convention of \cref{sec:real}. Thus its mass is $q_{-I}(k)/q(\mu)$. Define $\Pi_{-I,k}$ in (U) by restricting instead to $S_{-I}\equiv k\bmod2$ and multiplying by $2^n/\Ga(\mu)$, and elsewhere let it be the original product probability on these sites. Then \eqref{eq:tiltbd} gives
+\begin{equation}\label{eq:mgf}
+ \int e^{tV_{-I}}\,\rd\mathcal M_{-I,k}
+       =e^{-|u|^2/2-u^\top h}
+                 \int e^{t(V_{-I}+D)}\,\rd\Pi_{-I,k}+o(1).
+\end{equation}
+Indeed the product moment generating function of $V_{-I}$ is bounded by a constant depending only on $K_0,t$, by centering, bounded terms and total variance at most one. Both sides without the error have the same type of bound, since the tilted parity expressions are bounded.
+
+The conclusion holds for each fixed derivative in $t$ at zero too. For instance use finite differences and the uniform bounds on derivatives on smaller intervals given by the exponential bounds. With $I=\varnothing,k=\mu$, this proves
+\begin{equation}\label{eq:trunc}
+                  W_2(\cL_0(V),\cL_\pi(V+D))\to0 .
+\end{equation}
+Indeed the exponential bounds give tightness and uniform integrability of powers along subsequences. The moment generating functions identify all pairs of weak subsequential limits as equal, and second moments converge along these subsequences.
+
+\paragraph{Uniform moment bounds for deletions.}
+The mass, and the integral of $V_{-I}^2$, under $\Pi_{-I,k}$ are bounded by an absolute constant in the fixed hypotheses, independent of $K_0$. For the second assertion in (U), expand the parity test in characters as in \eqref{eq:spin}. If $w$ is the weight of a cut on the remaining sites, the diagonal terms in the square have absolute sum at most $C e^{-c w}\sum_i e_i$, since removing one character factor loses at most a bounded amount in the exponential bound. A mixed term vanishes unless both indices cross. For an individual centered factor use
+$|\E V_i(-1)^{X_i}|\le C\sqrt{v_i e_i}$ by the variance of $(-1)^{X_i}$, bounded by $C v_i$ using an independent copy and integrality. Thus the mixed terms cost at most $C w e^{-c w}$ by Cauchy--Schwarz. Apply \cref{lem:cuts} after deletion. The corresponding bounds for $\mathcal M_{-I,k}$ follow with $o(1)$ errors for fixed $K_0$ from \eqref{eq:mgf}, since $|h|,|D|$ are bounded.
+
+
+\subsection{An independent correction at every site}
+Put $q_i=b_i^\top h$. We have $|q_i|\le C\sqrt{r_i}$ and $\sum_i v_i q_i^2=|h|^2=O(1)$. By completing the square and by Taylor expansion,
+\begin{align}
+ &0<\omega_i\le C,\qquad
+ |\omega_i-1|\le C\min(1,|q_i Y_i|+r_iY_i^2),\quad
+ \E\omega_i=1+O(v_i r_i),\notag\\
+ &|\omega_i-1-q_i Y_i+r_i Y_i^2/2|
+                      \le C(q_i^2 Y_i^2+r_i^{3/2}|Y_i|^3).
+                                                                \label{eq:omegaTaylor}
+\end{align}
+For the expectation bound also use $|\omega_i-1-q_iY_i|\le C r_iY_i^2$. These inequalities hold globally by separating $d_i\le1$ and $d_i>1$.
+
+For the product law on the nondeleted sites under the tilt from \eqref{eq:tiltbd}, we have
+\begin{equation}\label{eq:omegaM}
+       \sum_{i\notin I}\log\frac{\E^t\omega_i}{\E\omega_i}=tD+o(1).
+\end{equation}
+Indeed the sum of absolute differences of the two expectations is $O_{K_0,t}(1)$ by Cauchy--Schwarz, since $\sum_i\E(\omega_i-1)^2\le C\sum_i v_i(q_i^2+r_i^2)\le C'$ and the squared $L^2$ changes of site densities have bounded sum. Each expectation tends uniformly to one. We may thus replace log ratios by differences. In \eqref{eq:omegaTaylor} the change of the linear term sums to $o(1)$ by the standardized mean estimate, and the quadratic term gives $tD+o(1)$ by \eqref{eq:traceD} and the bound on the shifted site means. The remaining differences cost at most $C_{K_0,t}(\sum_i v_i q_i^4+\delta)^{1/2}=o(1)$ by \eqref{eq:mom}.
+
+The extra normalized weights $\omega_i$ also change every $\Ga_{-I}^t(k)$ by $o(1)$ uniformly in $k$. This matters only in (U). There $\E|Y_i|\le2v_i$ and the extra change in a site expectation of $(-1)^{X_i}$ is at most $C_{K_0,t}\sqrt{r_i}\,v_i$. The moduli of these expectations are still at most $e^{-c_{K_0,t}v_i}$ for all large indices. Thus in \eqref{eq:spin} products on cuts of bounded weight change by $o(1)$, and \cref{lem:cuts} allows the cutoff to increase. In particular $\wt\Ga(\mu)$ stays bounded below. Define $\wt\Pi_{-I,k}$ using the reweighted law and denominator $\wt\Ga(\mu)$ in (U), and just the reweighted law otherwise. We obtain
+\begin{equation}\label{eq:tildeM}
+     \int e^{t V_{-I}}\,\rd\wt\Pi_{-I,k}
+                       =\int e^{t(V_{-I}+D)}\,\rd\Pi_{-I,k}+o(1)
+\end{equation}
+by \eqref{eq:omegaM}. This gives the same moment bounds as before and the analogue of \eqref{eq:trunc} with $\wt\PP_\pi$ in place of $\PP_0$.
+
+\subsection{Restoring the tails}\label{sec:tails}
+We detail this step because closeness in distribution alone would allow a loss of variance. Under each of $\PP_0,\PP_\pi,\wt\PP_\pi$ one- and two-site densities relative to the original product law are bounded by a constant, by \eqref{eq:mgf}, \eqref{eq:tildeM} at $t=0$ and \eqref{eq:omegaTaylor}. For a single site, with $k_i=\mu-A_i X_i$, the density under $\PP_\pi$ is
+\[
+                     \lambda_i=\Ga_{-\{i\}}(k_i)/\Ga(\mu).
+\]
+Under either $\PP_0$ or $\wt\PP_\pi$ the corresponding density is
+\begin{equation}\label{eq:damped}
+                         \lambda_i\omega_i+o(1)
+\end{equation}
+uniformly, by $u=-b_iY_i$ in \eqref{eq:mgf}, or \eqref{eq:tildeM} and normalization of the site weight. These statements for densities hold up to null sets.
+
+Write $L_i'=W_i\1_{\{|W_i|>K_0\}}$, $L'=\sum_i L_i'$ and $B_i=\{|W_i|>K_0\}$. Then $W=V+L'-\E L'$, $\sum_i\E |L_i'|\le1/K_0$ and $\sum_i\PP(B_i)\le1/K_0^2$. Single-site domination and \eqref{eq:trunc} prove \eqref{eq:W1} by taking first the array limit and then $K_0\to\infty$.
+
+Write $\E_*$ for expectation under any of the three laws just listed. Uniformly for fixed $K_0$, with constants independent of $K_0$,
+\begin{align}
+ &\E_*[V^2\1_{\cup_i B_i}]\le C/K_0^2+o(1),\qquad
+   |\E_* V L'|\le C/K_0+o(1),                                  \label{eq:rare}\\
+ &\sum_{i\ne j}\E_* |L_i' L_j'|\le C/K_0^2,\qquad
+   \sum_{i\ne j}\E_*[(L_i')^2\1_{B_j}]\le C/K_0^2.               \label{eq:pair}
+\end{align}
+For \eqref{eq:rare}, on $B_i$ the $i$th term $V_i$ equals $-\E H_i$ of magnitude at most one. The second moment on the remaining sites multiplied by the one-site density is bounded by $C+o(1)$, by the bounds following \eqref{eq:mgf}, \eqref{eq:tildeM} and boundedness of $\omega_i$. Integrate against $\1_{B_i}$ and $|L_i'|$, respectively, and sum. Equation \eqref{eq:pair} is immediate by two-site domination and independence before conditioning.
+
+Compare $\E_0(W-D)^2$ to $\E_\pi W^2$. The bounded contributions match by \eqref{eq:trunc}, all mixed and off-diagonal tail terms are $O(1/K_0)+o(1)$, and the difference of tail diagonals is $\sum_i\E_\pi[(L_i')^2(\omega_i-1)]+o(1)$ by \eqref{eq:damped}. One can replace $(L_i')^2$ by $W_i^2$ in this difference. On $d_i\le\eps$ the error sums to $O(\eps)$, while the sum on $d_i>\eps$ is bounded by $C K_0^2\delta/\eps^6$. This proves \eqref{eq:variance}.
+
+To prove \eqref{eq:W2}, form the finite measure $\gamma=\sum_i\cL_0(W_i\,;\,B_i)$ with mass $p=O(K_0^{-2})$. In either of the laws $\PP_0,\wt\PP_\pi$, the measure counting all large terms with multiplicity differs from $\gamma$ by $o(1)$ in $\int x^2\,|\rd(\cdot)|$ by \eqref{eq:damped}. For each law, the subprobability describing the unique large term on the event of exactly one differs from $\gamma$ in the same integral by at most $C/K_0^2+o(1)$ by \eqref{eq:pair}. On multiple occurrences the second moment of $L'$ is bounded by the same quantity.
+
+Under either law approximate $W$ by $V$ on no occurrence, the single large term on exactly one and zero otherwise. This costs at most $C/K_0^2+o(1)$ in squared $W_2$ by \eqref{eq:rare}--\eqref{eq:pair}. The resulting distribution differs from
+\[
+                         (1-p)\cL_*(V)+\gamma
+\]
+by at most $C/K_0^2+o(1)$ in the weighted absolute integral just used, by \eqref{eq:rare} and $p\,\E_* V^2=O(K_0^{-2})+o(1)$. Such a bound controls squared $W_2$ up to a factor two by matching the common part and coupling the remaining masses. The two mixtures are close in $W_2$ for fixed $K_0$ by \eqref{eq:trunc} and \eqref{eq:tildeM}. Letting $K_0$ increase proves \eqref{eq:W2}.
+
+Finally under \eqref{eq:loss} the same mixture argument works with $W+D$ under $\PP_\pi$ and $V+D$ in its bounded part. Indeed the weighted difference of the single-site measures tends to zero by \eqref{eq:damped} and
+\[
+   \sum_i\E W_i^2 |\omega_i-1|\le
+               C\left(\sum_i \E[W_i^2\min(1,r_iY_i^2)]\right)^{1/2}.
+\]
+The bounded shift on the rare events has negligible cost. This proves both additive theorems.
+
+\begin{remark}\label{rem:transfer}
+For other lattice systems with $\Ga=1$, the same proof requires \eqref{eq:mom}, \eqref{eq:leverage} and \eqref{eq:loc} for the system after omitting at most two sites and reweighting each remaining site by densities bounded above and away from zero by fixed constants. One keeps the original site units $s_i$, recentering after each tilt. No other geometry enters the transfer proof.
+\end{remark}
+
+
+\section{The likelihood on the observed coordinates}\label{sec:subproof}
+We prove \cref{thm:marg,thm:real}. Continue with the notation of those theorems, writing $I$ for an identity matrix of the indicated size. First suppose that
+\begin{equation}\label{eq:gap}
+                 R=I-K\succeq\alpha I,\qquad |K|\le M_0
+\end{equation}
+for fixed $\alpha>0,M_0<\infty$. Constants in the proof may depend on these two bounds. Work under the independent law of the observed coordinates, and put
+\[
+       Z=\sum_{j\in J} b_jY_j,\qquad t=-R^{-1}Z,\qquad z_i=b_i^\top t .
+\]
+The unobserved system, indexed by $J^c$, has full rank. Its covariance in the original whitened coordinates is $R$. It retains the assumptions of its setting. In particular the comparison of quadratic forms carries over to resistance in (F) and the signless gap in (U). In (L) the two-sided bounds on the $v_i$ ensure the ordinary graph gap as well. By \cref{sec:real} or independence, the conditional law on $J$ has density relative to its product law
+\begin{equation}\label{eq:lik}
+                 \mathcal R=\frac{q_{J^c}(\mu-S_J)}{q(\mu)} .
+\end{equation}
+Define $\mathcal P=\Ga_{J^c}(\mu-S_J)/\Ga(\mu)$, identically one except in (U). This bounded ratio has expectation one and is the density of $\nu_0$ relative to $\nu$ evaluated at $S_J\bmod2$ in (U).
+
+\subsection{Small individual tilt parameters}
+For $\ell_i=b_i^\top K b_i$ and $Q'_{ij}=b_i^\top R^{-1} b_j$ we have
+\begin{align}
+ &\sum_{j\in J}v_j(Q'_{ij})^2\le C\ell_i,\quad
+ \sum_i v_i(Q'_{ij})^2\le C r_j,\quad |Q'_{ij}|\le C\sqrt{r_i r_j},\label{eq:qprime}\\
+ &\sum_i v_i \ell_i^2\le\rr\tr K^2=o(1),\qquad
+ \sum_i v_i r_i\ell_i=\tr(MK)\le\sqrt\delta\, |K|=o(1).
+                                                        \label{eq:ell}
+\end{align}
+Recall $M$ from \eqref{eq:gram}. We used that $R$ commutes with $K$ and $\ell_i^2\le r_i b_i^\top K^2 b_i$. Thus
+\begin{equation}\label{eq:sums}
+ \E z_i^2\le C\ell_i,\quad
+ \E z_i^4\le C(\ell_i^2+\rr r_i\ell_i),\quad
+ \sum_i v_i\E z_i^4+\sum_i v_i r_i\E z_i^2=o(1)
+\end{equation}
+by expanding fourth moments. The same bounds hold for mixed sums where some of the variables are omitted or replaced by centered Gaussians of the same variances.
+
+Also $\max_i|z_i|\to0$ in probability. This follows at once from \eqref{eq:sums} when $v_i$ are bounded below. In (U) each $z_i$ has sixth moment at most $C r_i^3=O(n^{-3})$ and there are at most $n^2$ edges. Indeed for a unit vector $x$, expansion of the sixth moment of $x^\top Z$ uses $\sum_j v_j(x^\top b_j)^2\le1$, $\max_j|x^\top b_j|\le\sqrt\rr$ and \eqref{eq:mom}, hence is bounded. In (F) write $b_i=x_u-x_v$ with $x_u=\Sigma^{-1/2}e_u$ and $x_{\rm pin}=0$. The same moment bound gives $L^6$ increments at most $C\sqrt{R(u,v)}$ for the field $x_u^\top t$. Here $R(u,v)$ denotes the resistance of \cref{lem:net}. That lemma proves the assertion.
+
+One more cancellation is necessary, since $\sum_i v_i z_i^2$ may diverge.
+\begin{lemma}\label{lem:cubictilt}
+For any deterministic $|c_i|\le C v_i$,
+\[
+                  \sum_{i\notin J}c_i z_i^3\longrightarrow0
+                                         \quad\text{in }L^2.
+\]
+\end{lemma}
+\begin{proof}
+The absolute mean is bounded by $C\sum_{i\notin J,j\in J} v_i v_j |Q'_{ij}|^3$. By \eqref{eq:qprime} and Cauchy--Schwarz this is $O((\eta\sum_i v_i r_i\ell_i)^{1/2})=o(1)$. For the variance omit $Y_j$ from each $z_i$, writing $z_{i,-j}$. In the cubic as a polynomial of $Y_j$ the nonconstant coefficients, up to factors of magnitude at most three and signs, are
+\[
+  A_j'=\sum_{i\notin J}c_i Q'_{ij}z_{i,-j}^2,\quad
+  B_j'=\sum_{i\notin J}c_i (Q'_{ij})^2 z_{i,-j},\quad
+  C_j'=\sum_{i\notin J}c_i (Q'_{ij})^3.
+\]
+The variance is at most $C\sum_{j\in J} v_j \E[(A_j')^2+(B_j')^2+(C_j')^2]$ by the independent variance inequality (resample one site) and \eqref{eq:mom}. The second term costs at most
+\[
+ C\sum_{j\in J}v_j r_j\sum_i v_i(Q'_{ij})^2 r_i\le C\rr\eta=o(1),
+\]
+by Cauchy--Schwarz, and the third at most $C\rr\delta$ by \eqref{eq:qprime}. For the first we may restore the omitted term in $z_{i,-j}$ at a vanishing summed squared cost, since this changes $A_j'$ by a combination of $Y_j B_j'$ and $Y_j^2 C_j'$ with bounded coefficients. With $z_i$ restored the bound is $C\sum_i v_i\E z_i^4=o(1)$ by \eqref{eq:proj} and the operator norm bound on $R^{-1}$.
+\end{proof}
+
+\subsection{A lower estimate is enough}
+Put
+\[
+      h_0=h-B A_J^*=\tfrac12\sum_{i\notin J}\kappa_{3,i} r_i b_i,
+      \qquad L_J=\tfrac18\sum_{j\in J}\kappa_{4,j}r_j^2.
+\]
+Define the quadratic polynomial
+\begin{equation}\label{eq:score}
+ \ell(Z)=-\tfrac12\log\det R-\tfrac12 Z^\top R^{-1}Z
+              +Z^\top R^{-1}h_0-L_J
+                  -\tfrac12 h_0^\top R^{-1}h_0+\tfrac12 |h|^2 .
+\end{equation}
+It is tight under \eqref{eq:gap}. Indeed $\log\det R+\tr(R^{-1}K)=O(|K|^2)$ by the scalar Taylor bound on $[0,1-\alpha]$. The variance of the quadratic form is bounded by $C(|K|^2+\eta)$ by separating the diagonal fourth moments from the off-diagonal products. The other terms are tight by \eqref{eq:proj}.
+
+We claim
+\begin{equation}\label{eq:oneway}
+               (\mathcal P e^{\ell(Z)}-\mathcal R)_+
+                                    \longrightarrow0\quad\text{in probability}.
+\end{equation}
+The one-sided assertion permits a truncation solely for the lower bound, avoiding any assumption of exponential tails.
+
+For each unobserved site multiply its law by
+$e^{z_iY_i}\1_{\{|z_i Y_i|\le1\}}$ and normalize by $m_i$.
+We work on events whose probabilities tend to one, where $\max_i|z_i|=o(1)$. Taylor expansion with the sixth moment bound gives, in the original units,
+\begin{align}
+ \log m_i&=\tfrac12 v_i z_i^2+\tfrac16\kappa_{3,i} z_i^3+O(v_i z_i^4),
+       &\E'Y_i&=v_i z_i+O(v_i z_i^2),\notag\\
+ v_i'&=v_i+\kappa_{3,i}z_i+O(v_i z_i^2),
+       &|\Delta\kappa_{j,i}|&\le C v_i|z_i|\quad(j=3,4).        \label{eq:sitechange}
+\end{align}
+Indeed the discarded part of the $l$th absolute moment is at most $C v_i|z_i|^{6-l}$ for $0\le l\le6$. These sites retain the hypotheses. In (R) their density norms are bounded. In the lattice cases the discarded probability and the discarded second moment are at most $C v_i |z_i|^6$ and $C v_i |z_i|^4$, respectively. In the symmetrized integral $1-|\E e^{\mathrm i tX_i}|^2$ the corresponding loss is at most $C v_i |z_i|^4\min(1,s_i^2t^2)$ by $1-\cos u\le\min(2,u^2/2)$. On the retained part the tilted likelihood factors are bounded above and below, preserving \eqref{eq:aper} or \eqref{eq:scale}.
+
+The standardized displacement from the new mean at the target $\mu-S_J$ is $o_{\PP}(1)$, since $\sum_{i\notin J}v_i b_i z_i=Rt=-Z$ and the squared norm of the summed error is $O(\sum_i v_i z_i^4)$ by \eqref{eq:proj}. The multiplier expressing the restricted original density by the tilted one has log
+\begin{equation}\label{eq:rate}
+             \sum_{i\notin J}\log m_i+t^\top Z
+                   =-\tfrac12 Z^\top R^{-1} Z+o_{\PP}(1)
+\end{equation}
+by \cref{lem:cubictilt} and \eqref{eq:sums}. This is a lower bound calculation because all sites in the restricted event obey the truncation. For densities use the fiber integrals of \cref{sec:real}.
+
+The base whitening on $J^c$ uses $R^{-1/2} b_i$, with squared lengths $r_i'=b_i^\top R^{-1} b_i$. In particular $0\le r_i'-r_i\le C\ell_i$. The covariance change after this whitening is $o_{\PP}(1)$ in Hilbert--Schmidt norm by \eqref{eq:covchange}, \eqref{eq:sitechange} and \eqref{eq:sums}. The contribution of the determinant to the log ratio of Gaussian peaks, including the initial deletion, is
+\begin{equation}\label{eq:logpeak}
+  -\tfrac12\log\det R-\tfrac12\sum_{i\notin J}\kappa_{3,i} r_i' z_i
+               +o_{\PP}(1)
+       =-\tfrac12\log\det R+Z^\top R^{-1}h_0+o_{\PP}(1).
+\end{equation}
+For the replacement of $r_i'$ use
+\[
+ \sum_i v_i\ell_i |z_i|
+       \le \Big(\sum_i v_i |K b_i|^2\Big)^{1/2}
+                   \Big(\sum_i v_i r_i z_i^2\Big)^{1/2}=o_{\PP}(1).
+\]
+
+For clarity, the parameters of \eqref{eq:loc} after deletion and tilting are
+\begin{equation}\label{eq:parchange}
+         L'=L-L_J+o_{\PP}(1),\qquad
+         h'=R^{-1/2} h_0+o_{\PP}(1),\qquad
+         T_3'=T_3+o_{\PP}(1).
+\end{equation}
+For $L,h$, after deletion the errors from changing squared lengths cost at most $C\sum_i v_i r_i\ell_i$ and $C(\sum_i v_i\ell_i^2)^{1/2}$ respectively. The squared norm of the third tensor on $J$ is at most
+\[
+                   C\rr\sum_{i,j\in J} v_i v_j Q_{ij}^2=C\rr |K|^2.
+\] Applying $R^{-1/2}-I$ in any one slot of $T_3$ costs at most $C\sqrt{\rr}\,|K|$ by \eqref{eq:gram} and $|R^{-1/2}-I|\le C|K|$. Finally the moment changes in the tilt satisfy \eqref{eq:cumchange} by \eqref{eq:sitechange}, \eqref{eq:leverage} and $\max|z_i|=o_{\PP}(1)$.
+
+In (U) the parity term for the tilted system is $\Ga_{J^c}(\mu-S_J)+o_{\PP}(1)$. As in \eqref{eq:tildeM}, on cuts of bounded weight the sum of individual characteristic function changes is $o_{\PP}(1)$ since each costs $O(v_i |z_i|)$ by $\E|Y_i|\le 2v_i$ and the discarded mass bound. For the rest use \cref{lem:cuts}. The comparison estimates apply to the random parameters above by their uniform bounds, or by choosing a deterministic violating sequence if uniformity were to fail. Using \eqref{eq:loc} at the tilted center up to displacement $o_{\PP}(1)$, then \eqref{eq:rate}--\eqref{eq:parchange}, proves \eqref{eq:oneway}. In this last step the additive local error is harmless even if the parity factor vanishes, since \eqref{eq:score} is tight.
+
+
+\section{Gaussian comparison of the likelihood}\label{sec:observeproof}
+Continue under \eqref{eq:gap}. We first identify the distribution of the quadratic score \eqref{eq:score} against bounded Lipschitz functions. We use this comparison for a different fixed test at each fixed truncation level.
+
+\subsection{Keeping the fluctuations of the diagonal}
+In the expansion of $\ell(Z)$ separate the diagonal squares as $v_j+(Y_j^2-v_j)$. Replace the pairs
+\[
+                       (Y_j,Y_j^2-v_j),\qquad j\in J,
+\]
+by independent centered bivariate Gaussian pairs with the same covariances. Each pair contributes linearly when the other pairs are fixed. We justify the replacement for smooth tests with bounded first three derivatives, sufficient by uniform approximation. The random increment at step $j$ is
+\[
+       \xi_j Y_j-\tfrac12 r_j'(Y_j^2-v_j),\qquad
+       \xi_j=b_j^\top R^{-1}(h_0-Z_{-j}),
+\]
+where $Z_{-j}$ is the mixed sum of the first coordinates omitting $j$. The first two terms of Taylor expansion after the constant agree in expectation. For both choices of the pair the sum of absolute third moments of the increments is bounded by
+\[
+          C\sum_{j\in J} v_j\big(\E|\xi_j|^3+r_j^3\big)=o(1).
+\]
+Indeed $\sum_{j\in J}v_j\E\xi_j^2\le C(1+|K|^2)$, by the trace $\tr(KR^{-1}KR^{-1})$ and $|h_0|\le C$. Also $\sum_{j\in J}v_j\E\xi_j^4=o(1)$ by the uniform bounds in \eqref{eq:sums} and
+$\sum_j v_j(b_j^\top R^{-1} h_0)^4\le C\rr$. Apply Cauchy--Schwarz. This proves the replacement even though the diagonal squares and the linear terms need not be uncorrelated.
+
+Let $G$ be a standard Gaussian on the selected coordinates and $G'$ an independent standard normal. Put
+\[
+    S'=B^\top R^{-1}B,\qquad
+    c'=B^\top R^{-1}h_0-A_J^* .
+\]
+The first components of the new pairs can be represented by $\sqrt{v_j}G_j$. In the second components the projections onto the first are $\kappa_{3,j}G_j/\sqrt{v_j}$. The remaining independent Gaussian terms give the extra normal below. In their coefficients and those of the projected first components we may replace $r_j'$ by $r_j$ at cost $o(1)$ in $L^2$, since $\sum_j v_j(r_j'-r_j)^2=o(1)$ by \eqref{eq:ell}. When completing the off-diagonal quadratic form replace its subtracted centered diagonal with entries $v_j r_j'$ by the one with $p_j$ by the same estimate. Thus the resulting expression is, up to $o(1)$ in $L^2$,
+\begin{align}
+   &-\tfrac12\log\det R-\tfrac12 G^\top(S'-D_J)G
+              -\tfrac12\tr D_J+(c')^\top G+\sqrt\rho\,G'\notag\\
+   &\hspace{30mm}{}-L_J-\tfrac12 h_0^\top R^{-1}h_0+\tfrac12 |h|^2 .
+                                                             \label{eq:replaced}
+\end{align}
+
+\subsection{Normalization}
+Write $V_*=(I+S'-D_J)^{-1}$. Since $(I+S')^{-1}=I-P$, $\|D_J\|_{\op}=o(1)$ and $|D_J|\le C$, this covariance is bounded below and has largest eigenvalue at most $1+o(1)$. We have
+\begin{align}
+      V_*&=I-P+D_J+o_{\HS}(1),&
+      V_*c'&=B^\top h-A_J^*+o(1),                            \label{eq:newV}\\
+      \tfrac12\log\det V_*^{-1}
+       &=-\tfrac12\log\det R-\tfrac12\tr D_J+\tfrac14\tr D_J^2+o(1).
+                                                               \label{eq:detV}
+\end{align}
+For the first assertion expand the inverse once. The linear term is $(I-P)D_J(I-P)$, differing from $D_J$ by $o(1)$ in Hilbert--Schmidt norm because $|P|\le M_0$ and $\|D_J\|_{\op}\to0$. For the mean use $(I-P)B^\top=B^\top R$ and $h=h_0+B A_J^*$. For \eqref{eq:detV} use the log determinant expansion on $(I-P)^{1/2}D_J(I-P)^{1/2}$, with cubic remainder bounded by $C\|D_J\|_{\op}\tr D_J^2$, and $\tr(PD_J)=\tr D_J^2$. The second trace differs from $\tr D_J^2$ by $o(1)$ since $\tr(PD_J^2)=o(1)$.
+
+Finally
+\[
+ \begin{split}
+  (c')^\top V_* c'&=h_0^\top R^{-1}h_0-|h|^2+|A_J^*|^2+o(1),\\
+  |A_J^*|^2+\rho&=\tfrac14\sum_{j\in J}r_j^2(\kappa_{4,j}+2v_j^2)
+                           =2L_J+\tfrac12\tr D_J^2 .
+ \end{split}
+\]
+In the first identity use $|c'|=O(1)$ and replace $V_*$ by $I-P$ in the quadratic form. Consequently \eqref{eq:replaced} is, up to $o(1)$, the log likelihood of
+\[
+           \G\big((V_* c',\sqrt\rho),\, V_*\oplus1\big)
+\]
+relative to the standard Gaussian, evaluated at $(G,G')$. Denote this likelihood by $L_G$. The two Gaussian laws being compared have covariance gap bounded below, covariance difference bounded in Hilbert--Schmidt norm and bounded means. Also $\E L_G^2\le C$. To check the last fact, diagonalize. A coordinate with variance $\lambda$ and mean $a$ contributes $[\lambda(2-\lambda)]^{-1/2}\exp(a^2/(2-\lambda))$, and the largest variance is at most $1+o(1)$. By \eqref{eq:newV} we may replace the displayed Gaussian law in total variation by that of \eqref{eq:realmarg}. Indeed the relative entropy tends to zero by the Gaussian formula and the lower eigenvalue bound.
+
+\subsection{Separating parity}
+We check that the parity multiplier $\mathcal P$ in (U) can be treated as independent of the Gaussian log likelihood. For any given accuracy, \eqref{eq:spin} and \cref{lem:cuts} approximate $\mathcal P$ uniformly by a function of a bounded number of binary characters of $S_J$. For any product of these characters the random factor is $\prod_{j\in F}(-1)^{X_j}$ for some $F\subset J$. For every bounded Lipschitz $f$ the covariance of this factor with $f(\ell(Z))$ is $o(1)$ uniformly in $F$.
+
+Indeed take $F'\subset F$ of variance weight $\sum_{j\in F'}v_j\le\sqrt n+C$, taking all of $F$ if possible, otherwise reaching weight at least $\sqrt n$. Removing $F'$ from $Z$ changes $\ell$ by $o(1)$ in $L^1$. The removed part has second moment at most $C(\sqrt n+C)/n$ by $\rr=O(1/n)$, and its cross term against the independent remainder has second moment of the same order by the bounded covariance of the latter. The remaining score is independent of the factors on $F'$. If factors on $F\setminus F'$ remain, the expectation of the removed product is at most $e^{-c\sqrt n}$ in absolute value. This proves the covariance bound. Expanding any function on the bounded binary cube in its characters now gives the asserted decoupling, including tests depending on the discrete values of the parity multiplier.
+
+In particular, for any fixed $M_1>0$ the function $\min(M_1,p e^x)$, $p\ge0$, is bounded and Lipschitz in $x$ uniformly in $p$. In approximating the parity multiplier we may first restrict $x$ to a large compact interval by tightness of the scores, and clip the approximate multiplier at zero. Using the preceding comparison, with an independent parity sample on the Gaussian side, gives
+\begin{equation}\label{eq:capped}
+ \E\min(M_1,\mathcal P e^{\ell(Z)})
+       = \E\min(M_1,\mathcal P L_G)+o(1).
+\end{equation}
+This holds also with the constant multiplier in the other settings.
+
+Since $\E\mathcal R=1$, \eqref{eq:oneway} and \eqref{eq:capped} imply
+\[
+       \E|\mathcal R-\min(M_1,\mathcal P e^{\ell(Z)})|
+                        \le C/M_1+o(1).
+\]
+In fact the positive part of the capped expression minus $\mathcal R$ has expectation $o(1)$ by boundedness. For the mean difference use $\E\mathcal P L_G=1$ and the uniform second moment bound under independence. Thus using $\tv=\E(1-\mathcal R)_+$, applying \eqref{eq:capped} at one and then taking $M_1$ large proves the Gaussian comparison of \eqref{eq:realmarg} under \eqref{eq:gap}, with the independent parity factor added in (U).
+
+\subsection{Simplification on graphs}
+Under \eqref{eq:gap}, in all three incidence settings we have
+\begin{equation}\label{eq:observed}
+                       \sum_{j\in J} v_j r_j^2=o(1).
+\end{equation}
+For (L) and (U) use $\rr=O(1/n)$ and $\tr K\le\sqrt n |K|$. For (F), use the embedding of the vertices by $x_v$ in the proof of \eqref{eq:sums}. For each band $r_j\in[t,2t)$ take a net of the embedded vertices at distance $\sqrt t/8$ as in \cref{lem:net}. Orthogonal projection $\Pi$ onto its linear span preserves at least half the length of every difference in that band, by approximating both endpoints. Consequently
+\[
+         \sum_{j\in J:\,t\le r_j<2t}v_j r_j
+               \le 4\tr(\Pi K)\le C\sqrt{1+\eta/t}\,|K|.
+\]
+Multiply by $2t$ and sum over dyadic bands from $\rr$ downwards. This gives $O((\rr+\sqrt{\eta\rr})|K|)=o(1)$ as desired.
+
+By \eqref{eq:observed}, $|A_J^*|,|D_J|,\rho$ tend to zero. Thus the Gaussian comparison reduces to mean $B^\top h$ and covariance $I-P$. Singular value decomposition of $B$ and the invariance of total variation under adjoining independent common factors give exactly \eqref{eq:graphmarg}. This argument applies as well in (R) under \eqref{eq:observed}.
+
+In (L) and (U) one also has $\max_i|b_i^\top h|\le C/n$. To see this in (U), write the signless matrix as $D_0+A_0$ as above. Then
+\[
+        b_i^\top h=A_i^\top\Sigma^{-1}w,\qquad
+                 w=\tfrac12\sum_j\kappa_{3,j} r_j A_j .
+\]
+Here $\|w\|_\infty\le C$ by bounded weights and simplicity. For $x=\Sigma^{-1}w$ we have $|x|\le C/\sqrt n$ and $D_0 x=w-A_0 x$, implying $\|x\|_\infty\le C/n$ since the rows of $A_0$ have norm $O(\sqrt n)$. In (L) use the full ordinary Laplacian with conductances $v_i$, without the common factor $s^2$. Use the zero-sum solution, so the gap gives the same norm estimates and the equation is $D_0 x=w+A_0 x$. In this unpinned notation $w$ uses full oriented columns. This gives the result for all edge differences. Since $r_i\ge c/n$ as well by the upper spectral bound,
+\[
+              |B^\top h|^2\le C n^{-2}\sum_{j\in J}v_j
+                             \le C(\tr K)/n=o(1).
+\]
+This proves the claimed omission of the shift.
+
+
+\subsection{Removing the gap and size restrictions}
+The right sides of \eqref{eq:graphmarg} and \eqref{eq:realmarg} tend to one if $\|K\|_{\op}\to1$ or $|K|\to\infty$. For the first case project on a variance tending to zero, using $\|D_J\|_{\op}=o(1)$ in \eqref{eq:realmarg}. For the second, $|D_J|$ is bounded by \eqref{eq:leverage}. If the covariance has eigenvalues $0\le\lambda_i\le2$, the affinity with the standard Gaussian, defined as the integral of the square root of the product of densities, is at most
+\[
+        \prod_i\frac{\lambda_i^{1/4}}{((1+\lambda_i)/2)^{1/2}}
+                \le\exp\left(-c\sum_i(1-\lambda_i)^2\right).
+\]
+The first inequality follows by completing the square, with nonzero means only decreasing the affinity. Singular cases have zero affinity. This proves the second case since one minus the affinity is a lower bound on total variation.
+
+The observed distance is monotone under enlarging the observed set. Add its sites one at a time and stop as soon as $\|K\|_{\op}\ge a$ or $|K|\ge M$ for fixed $a<1,M<\infty$. Both norms increase by at most $\max p_i=o(1)$ per step. If either of the above limiting cases holds, the stopping point exists eventually. At the stopping point we have \eqref{eq:gap} with slightly relaxed constants. The comparison already proved and the same affinity or projection bound give a lower limit tending to one as $a\uparrow1$ and $M\to\infty$, uniformly in which threshold was reached. Subsequence extraction handles all remaining sequences. This proves the comparison theorems. The zero-distance assertion in \cref{thm:marg} follows from the affinity bound and projection onto the parity factor for necessity, and Gaussian relative entropy and $|K^{1/2}h|\le\sqrt{\|K\|_{\op}}\,|h|$ for sufficiency.
+
+For \cref{thm:real}, $\|K\|_{\HS}\to0$ implies $|D_J|\to0$ and hence \eqref{eq:observed}, proving sufficiency. For necessity, vanishing distance implies $\rho\to0$ by projection onto the last coordinate, and $|P-D_J|\to0$ by the affinity bound. The variance in each summand of $\rho$ is bounded below uniformly. Indeed the polynomial $y^2-(\kappa_{3,j}/v_j)y-v_j$ has two real roots. Outside their $\eps$-neighborhoods its square is at least $\eps^4$, and those neighborhoods have combined probability at most $C(4\eps)^{1-1/q}$ by the density bound. Take a small fixed $\eps$. Thus $\rho\to0$ forces $|D_J|\to0$ and $|K|=|P|\to0$.
+
+We will also use the following consequence when the shift and parity are negligible. If $\|K\|_{\op}\to0$ and $|K|\to l\in[0,\infty]$, then
+\begin{equation}\label{eq:profile}
+                     \tv(\G(0,I-K),\G(0,I))
+                                    \longrightarrow 2\Phi(l/(2\sqrt2))-1 .
+\end{equation}
+For finite $l$, diagonalizing in the standard Gaussian reference makes the log likelihood a sum of independent affine functions of Gaussian squares. Their mean sum is $-|K|^2/4+o(1)$ and variance sum $|K|^2/2+o(1)$ by Taylor expansion. The largest absolute coefficient tends to zero. The sum converges to $\G(-l^2/4,l^2/2)$ by the scalar central limit theorem, using convergence in probability for $l=0$. Integration of $(1-e^x)_+$ gives \eqref{eq:profile}. The infinite case follows from the affinity estimate.
+
+\section{Applications and boundaries}\label{sec:applications}
+\subsection{Arrays with equal margins}
+In each matrix model of \cref{thm:second}, conditioning the comparison law on the margins gives the stated uniform law. In fact the product density or mass is constant on that fiber. For real matrices use the volume convention of \cref{sec:real}. For any of the three models the standardized coefficient projection $P_{\rm full}$ has entries
+\[
+       (P_{\rm full})_{ij,uv}=
+                      \frac{\1_{i=u}+\1_{j=v}-1/n}{n}.
+\]
+Indeed the row space is the additive functions of the indices, so the projection takes the row mean plus column mean minus overall mean. Its diagonal is $(2n-1)/n^2$, giving \eqref{eq:leverage} for the standardized exponentials. The integer models satisfy (L) on the complete bipartite graph by \eqref{eq:scale} for the geometric family and the elementary Bernoulli bound. All relevant variances in the chosen site units are bounded above and below.
+
+For a set of cells $J$, let $R_i,C_j$ be its row and column counts. Then
+\begin{align}
+          |K|^2&=|P|^2=\frac1{n^2}\left[
+            (1-2/n)\left(\sum_i R_i^2+\sum_j C_j^2\right)
+                                    +2|J|+\frac{|J|^2}{n^2}\right],\label{eq:shape}\\
+      \|K\|_{\op}&\le(\max_i R_i+\max_j C_j)/n .              \label{eq:opshape}
+\end{align}
+Here $P$ is the restriction of $P_{\rm full}$ to $J$. Sum squares, and for the norm drop the negative overall mean term in the projection. In the exponential model, whenever $|K|$ stays bounded, $\sum_{j\in J}v_j r_j^2=O(n^{-1}\tr K)=o(1)$. Also $|b_j^\top h|=O(1/n)$ since the projection fixes the constant vector and all leverages are equal. Thus \eqref{eq:graphmarg} gives in all three cases the same answer up to $o(1)$, namely
+\[
+                      \tv(\G(0,I-P),\G(0,I)).
+\]
+The case $|K|\to\infty$ follows from the preceding subsection. This proves the shape criterion. For a square with $k\to\infty$, $|K|^2\sim2 k^3/n^2$. Now \eqref{eq:opshape} and \eqref{eq:profile} give \eqref{eq:tableprofile}, including the endpoints.
+
+\paragraph{Additive statistics.}
+For any one of these three models, let $Y$ be an individual entry in the independent model, centered and divided by its standard deviation. Take a fixed function $f$ of an entry with finite variance, allowing dependence of $f$ on $n$. Let $U=f-\E f-Y\E[Y f]$ and assume $\Var U>0$. Then the statistic $\sum_{ij}f(X_{ij})$ has residual standard deviation $n\|U\|_2$ before conditioning and
+\[
+                    D=-\frac{2n-1}{2n}\frac{\E[Y^2 U]}{\|U\|_2}.
+\]
+Whenever $U/\|U\|_2$ satisfies the independent Lindeberg condition at scale $n$, the conditional CLT of \cref{thm:add} holds with this bias and with convergence of the first two moments. For the exponential case $f(x)=x^2$ gives $U=x^2-4x+2$ of standard deviation two and $D\to-2$. Thus for a uniform doubly stochastic matrix $X$,
+\begin{equation}\label{eq:birkhoff}
+               \frac n2\left(\sum_{ij}X_{ij}^2-2\right)
+                                    \ \Longrightarrow\ \G(-2,1).
+\end{equation}
+This example also follows from \cref{thm:first}, after centering and whitening the original independent variables. Replacing the center by the independent expectation without adjusting for the bias would give the wrong limiting mean.
+
+For a linear statistic of entries with arbitrary deterministic weights, subtract the row and column means of the weights and add back the overall mean, obtaining $d_{ij}$. If these residuals do not all vanish, the conditional variance is asymptotic to the independent entry variance times $\sum d_{ij}^2$. For this use \eqref{eq:loss}, bounded fourth moments after standardization and $\rr\to0$. The bias vanishes since the residuals sum to zero. The necessary and sufficient condition for a standard normal limit after actual centering and standardization is
+\[
+                      \max d_{ij}^2=o\left(\sum d_{ij}^2\right).
+\]
+Sufficiency is Lindeberg. Otherwise after taking a subsequence, some single normalized residual term has a nonnormal nondegenerate limit. For the geometric model first pass to a subsequential limit of the mean in $(0,\infty]$, giving a standardized geometric or exponential limit. Use compactness of the Bernoulli parameters in the binary case. The remaining independent sum is tight, so the independent law cannot tend to a Gaussian by Cram\'er's decomposition theorem. Apply \cref{thm:add}.
+
+\subsection{A regular graph seen on a set of pairs}
+Use independent Bernoulli variables of parameter $d_0/(n-1)$ on the complete graph, with $d_0$ as in \cref{thm:second}. The signless Laplacian up to the common site variance is $(n-2)I+\one\one^\top$. Thus (U) holds, the degree constraints give the uniform regular graph, and
+\[
+         (P_{\rm full})_{ef}=\frac{|e\cap f|-2/(n-1)}{n-2}.
+\]
+Write $d_v(J)$ for the number of queried pairs incident to $v$. Squaring gives
+\begin{equation}\label{eq:reggraph}
+   |K|^2=\frac{(1-4/(n-1))\sum_v d_v(J)^2
+                         +2|J|+4|J|^2/(n-1)^2}{(n-2)^2},
+           \qquad \|K\|_{\op}\le\frac{2\max_v d_v(J)}{n-2}.
+\end{equation}
+
+In this example the parity factor can always be omitted up to $o(1)$ in the distance. It suffices to check \eqref{eq:gap}. This gives minimum degree at least $c n$ in the complement by testing the signless form on vertex vectors. Also $|J|=O(n^{3/2})$ by \eqref{eq:reggraph}. Any nontrivial cut in the complement therefore has size at least $c' n$, by the minimum degree if its smaller side has at most $c n/2$ vertices, and by subtracting $|J|$ from the complete-graph cut size otherwise. Only the two constant signs contribute up to $o(1)$ in \eqref{eq:spin} for both the full graph and the complement. Since the targets in \eqref{eq:lik} have even total, $\mathcal P=1+o(1)$ uniformly. This proves the claimed shape criterion for the graph. For the induced subgraph on $k\to\infty$ vertices, $|K|^2\sim k^3/n^2$. Use \eqref{eq:profile} to get \eqref{eq:graphprofile} when $c$ is finite, and the affinity estimate for the remaining case. This completes the proof of \cref{thm:second}.
+
+\subsection{What can go wrong with covariance alone?}
+\paragraph{An exact parity obstruction.}
+Take two cliques of equal even size $l$ joined by a matching of size $l$. Put independent fair bits on all edges and condition on degree $l/2$ at every vertex. Take $J$ to be the matching. The signless Laplacian is bounded below by $(l-2)I/4$ using just the cliques. Thus $\|K\|_{\op}=O(1/l)$ by disjointness of the matching edges and $|K|^2=O(1/l)$. Yet summing the degrees on one clique prescribes the parity of the matching sum. This is the entire parity constraint on the matching, since within either clique every even-total binary vector is attained equally often as a degree vector modulo two. The parity comparison has distance $1/2$, so \eqref{eq:graphmarg} gives a limiting distance of $1/2$.
+
+\paragraph{A nonzero Gaussian shift on flows.}
+Join vertices $u,v$ by $q$ paths of length two through distinct intermediate vertices. Replace each leg by $q$ parallel edges and also put $q^2$ direct edges from $u$ to $v$. Direct all paths from $u$ to $v$. Use Bernoulli variables of parameter $p=1/3$ on the edges and take $q$ divisible by three. With $v_0=p(1-p)$ and $b$ the common whitened direct column, the resistances of a direct edge and of a path leg are
+\[
+       r_d=|b|^2=\frac{2}{3v_0 q^2},\qquad
+       r_a=\frac{1}{2v_0q}+\frac{r_d}{4}.
+\]
+The latter follows by conditioning the Gaussian potential at the intermediate vertex on the endpoint values. The resistance diameter vanishes and $\eta$ is bounded. For the direct edges $J$, $K$ has one nonzero eigenvalue $2/3$. Since every path sums to the direct column,
+\[
+       h=\frac{v_0(1-2p)}{2}q^2(r_a+r_d)b,\qquad
+            |K^{1/2}h|\longrightarrow \frac{|1-2p|}{6\sqrt{v_0}}.
+\]
+Thus the limiting comparison has a nonzero shift as well as a variance change to $1/3$. A nonzero shift strictly increases the distance here. For instance represent the overlap integral by lengths of intersections of the density superlevel intervals. They are maximized at common centers, with strict loss on a set of levels of positive measure since the two centered radii agree at some positive level.
+
+\paragraph{The variance may increase.}
+In this example modify just one direct site by adding, independently of its bit, a jump $+m$ or $-m$ each with probability $q^{-7}/2$, and zero otherwise, with $m=\lfloor x/\sqrt{r_d}\rfloor$ for fixed $x>0$. The original means remain unchanged. The sixth moment bound and \eqref{eq:aper} persist, and \eqref{eq:covchange}--\eqref{eq:cumchange} show that all the displayed limiting parameters are unchanged. Indeed the variance perturbation is $O(q^{-5})$, and the changed fourth cumulant is $O(q^{-3})$. Write $\alpha=\lim b^\top h/\sqrt{r_d}>0$. The positive jump is detected from the single site for large $q$. By \eqref{eq:damped}, its conditional probability divided by its original probability tends to
+$\exp(\alpha x-x^2/2)>1$ when $0<x<2\alpha$. The ratio of conditional to independent variances of its indicator has the same limit. Regressing that indicator as in \eqref{eq:residual} changes its independent variance by a vanishing fraction, since the removed fraction is bounded by the site leverage. Thus a comparison in $W_2$ to the original independent residual with just a deterministic translation would fail.
+
+
+\section{An exact inequality for all comparison margins}\label{sec:support}
+For an integer matrix $A$ write
+$N(b)=\#\{x\in\Z_{\ge0}^m:Ax=b\}$. Leake and Mohammadi Yekta
+\cite[Theorem 1.4]{LMY} proved the midpoint log-concavity of finite
+fiber counts for unimodular matrices. Their Question~1.6 asks for
+the inequality at an arbitrary integral barycenter. We prove a
+quantitative version under the conditions below on the barycenter
+alone.
+
+Suppose $q_i=e^{\vartheta^\top A_i}<1$ and
+$\lambda_i=q_i/(1-q_i)$ satisfy $A\lambda=b\in\Z^d$. Give the sites
+independent geometric laws with means $\lambda_i$. Assume (F) with
+uniformly bounded means, or (L) with means bounded above and below
+by positive constant multiples of $s$. In particular this includes
+complete rectangular contingency tables of bounded aspect ratio
+with all typical entries comparable to a common $s\ge1$. Reverse
+the column signs in the constraints and omit one redundant margin.
+\begin{corollary}\label{cor:support}
+For all sufficiently large indices, for every random integer vector
+$D$ with $\E D=b$,
+\begin{equation}\label{eq:bary}
+ \log N(b)\ge \E\log N(D)+c\,\E\min\{|U|^2,|U|\},
+               \qquad U=\Sigma^{-1/2}(D-b),
+\end{equation}
+where $c>0$ is uniform and $\log 0=-\infty$. There are no regularity
+conditions on the other margins. The conclusion also holds for the
+binary counts when independent Bernoulli variables of odds
+$e^{\vartheta^\top A_i}$ and mean vector $\lambda$ satisfy
+$A\lambda=b$ and (F).
+\end{corollary}
+Indeed in either case the probability of the sum at $a$ is
+$C N(a)e^{\vartheta^\top a}$ for a constant $C$ independent of $a$,
+with the appropriate definition of $N$. Take logarithms and
+expectations in the next result. Its upper bound ensures integrability
+of the positive part.
+
+\begin{theorem}\label{thm:support}
+Assume (F) and $\E[Y_i^2e^{t_0|Y_i|}]\le C_0 v_i$ for fixed
+$C_0,t_0>0$, or the geometric case of (L) just specified.
+Suppose $\mu$ integral. For all sufficiently large indices there is a
+vector $l=-h+o(1)$ in Euclidean norm such that for all $k\in\Z^d$,
+\begin{equation}\label{eq:support}
+ q(\mu+k)\le q(\mu)\exp\!\left(l^\top u-c\min(|u|^2,|u|)\right),
+                    \qquad u=\Sigma^{-1/2}k .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Normalize the centered Fourier integral by its value at $u=0$.
+This value before the last normalization, in the units of
+\eqref{eq:inv}, is bounded above and away from zero by
+\cref{thm:local}. On its central chart the normalized real part
+$P(u)$ is defined for all $u\in\R^d$. By \eqref{eq:central},
+uniformly on every fixed ball,
+\begin{equation}\label{eq:compactextend}
+       P(u)=\exp(-h^\top u-|u|^2/2)+o(1).
+\end{equation}
+All directional derivatives up to order three in unit directions
+are uniformly bounded, by integrating absolute powers of a linear
+form under the even strongly convex density in \eqref{eq:Z}.
+Thus \eqref{eq:compactextend} holds also for the first two directional
+derivatives, by finite differences on a slightly larger ball,
+uniformly in the direction. In particular the log Hessian is
+$-I+o(1)$ in operator norm on fixed balls. For small lattice increments
+an additive $o(1)$ error in the outer integral would invalidate the
+argument. We show that there are real $c_0=o(1)$ and $c_1$ with
+$|c_1|=o(1)$ such that its normalized real part is
+\begin{equation}\label{eq:outerlin}
+                c_0+c_1^\top u+o(1)|u|^2
+\end{equation}
+on the standardized lattice.
+
+\paragraph{The exterior in (F).}
+Use the strata and charts of \cref{sec:flow}, assigning overlaps
+measurably. A lifted chart is in $y+V$, $y\perp V$ in the weighted
+norm. Write its points as $y+(b_i^\top z)_i$. Because the lifted
+points and $(b_i^\top z)_i$ represent points of the same torus,
+$y\in V+2\pi\Z^m$. For any spanning tree $B$ the Fourier multiplier
+at a lattice shift is
+\[
+          e^{-\mathrm i u^\top z}
+            \exp(-\mathrm i y_B^\top A_B^{-1}k).
+\]
+Indeed $A_B$ is unimodular. The second factor is independent of $B$.
+For a tree chosen with determinant weights as in \cref{lem:net},
+\[
+ \E_B y_B^\top A_B^{-1}k=0,\qquad
+ \E_B (y_B^\top A_B^{-1}k)^2\le |u|^2\|y\|_v^2 .
+\]
+To see this, perturb $A$ to $A+t k y^\top$. By orthogonality
+$A\diag(v_i)y=0$, its weighted Gram determinant divided by
+$\det\Sigma$ equals $1+t^2|u|^2\|y\|_v^2$. In the Cauchy--Binet
+expansion the tree terms give $\E_B(1+t y_B^\top A_B^{-1}k)^2$,
+and all other terms are nonnegative multiples of $t^2$. Comparing
+coefficients proves both facts. Taylor expansion followed by
+averaging shows the second factor equals $1+O(|u|^2\|y\|_v^2)$.
+
+In a chart on $R/2<D_a\le R$ the integral of the modulus times
+$1+\|y\|_v^2+|e^\top z|^2$ for any unit $e$ is at most
+$C e^{-cR^2}Z_0$. Here are details of the additional moment bound.
+Under the slice probability proportional to $e^{-\mathcal F}$ on
+$y+V$, linear forms of unit norm have bounded centered fourth
+moments by the same concentration argument. If the slice mean is
+$m$, its integral of $e^{-\mathcal F}$ is at most
+$C e^{-c\|m\|_v^2}Z_0$. Indeed for large $\|m\|_v$ at least half
+the mass has projection at least $\|m\|_v/2$ in direction $m$,
+and the midpoint estimate applied to this set and its reflection
+gives the bound. For bounded means use \eqref{eq:translate}.
+Thus the unrestricted integral of the squared multiplier
+$(1+\|y\|_v^2+|e^\top z|^2)^2$ against $e^{-\mathcal F}$ is
+$O(Z_0)$ since $\|y\|_v\le\|m\|_v$. Apply Cauchy--Schwarz with
+the stratum bound of \cref{sec:flow} for this same envelope.
+Summing and expanding $e^{-\mathrm i u^\top z}$ to first order now
+proves \eqref{eq:outerlin}.
+
+\paragraph{The exterior in (L).}
+Choose the pinned angles $\theta_v\in[-\pi,\pi)$, writing $x=\Sigma^{1/2}\theta$.
+It suffices to insert $1+|x|^2$ in the exterior modulus estimate and
+retain an $o(1)$ bound. Write $a_*=\max_v |\theta_v|$. Two distinct
+edges have angular difference modulo $2\pi$ at least $c a_*$.
+Indeed even after deleting one edge the graph has minimum degree
+$\Omega(n)$ and is connected by the spectral bound, hence has
+bounded diameter by taking disjoint closed neighborhoods along a
+shortest path. Use a path from the pin to a maximizer, then repeat
+after deleting the selected edge. As $|x|^2\le C n^2 s^2 a_*^2$,
+the product of the two geometric characteristic moduli absorbs
+$1+|x|^2$ at cost $C n^2$. Sum over $O(n^4)$ possible pairs.
+The exterior estimate for the remaining product is exponentially
+small in $n$, uniformly after two edge deletions, since the spectral
+bound and the fixed central chart persist, and the Gaussian
+normalizations are comparable by $\rr=O(1/n)$. This proves
+\eqref{eq:outerlin} with no upper restriction on $s$.
+
+\paragraph{From compact to arbitrary shifts.}
+Fix a large constant $R_*$ to be specified. Set
+$Q(u)=P(u)+c_0+c_1^\top u$. Then $Q(0)=1$ and on $|u|\le R_*$
+this real function is bounded away from zero,
+$\nabla\log Q(0)=l=-h+o(1)$, and its log Hessian is at most
+$-\tfrac34 I$ for large indices. By \eqref{eq:outerlin} and Taylor's
+formula the log probability ratio on this ball is at most
+$l^\top u-\tfrac14|u|^2$.
+
+For $|u|>R_*$ put $e=u/|u|$. Tilt the sites by
+$\exp(t b_i^\top e\,Y_i)$, with $t$ fixed larger than
+$2+\sup|h|$. The tilt coefficients tend uniformly to zero. In both
+settings the exponential moment bound gives a total log normalizer
+$O(t^2)$ and variance changes at most $Ct v_i|b_i^\top e|$. The
+trace norm of the relative covariance change is therefore at most
+$Ct\sum_i v_i r_i|b_i^\top e|\le Ct\sqrt\eta$, while the operator
+norm tends to zero. The new peak is comparable to the old.
+All hypotheses persist. In (L) the geometric parameters change
+by a factor $1+o(1)$ in the means. In (F) the exponential moment
+bound preserves \eqref{eq:mom} and the variances are uniformly
+comparable. For \eqref{eq:aper} use the identity
+$1-|\E e^{\mathrm i z X_i}|^2=\E[1-\cos(z(Y_i-Y_i'))]$ for
+independent copies. The expectation restricted to
+$|Y_i|,|Y_i'|\le L_*$ remains at least $c v_i z^2$ for large fixed
+$L_*$ by the exponential moment bound and $1-\cos x\le x^2/2$.
+The tilt densities are bounded below on this central set.
+By \cref{thm:local} the tilted point probability is at most
+$O_t(\gp)$. Undo the tilt to obtain an upper bound
+$\exp(-t|u|+O_t(1))$ on the ratio. Choosing $R_*$ sufficiently
+large in terms of $t$ proves \eqref{eq:support}.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\bibitem{AT} R. Arratia and S. Tavar\'e, Independent process approximations for random combinatorial structures. \arx{1308.3279}.
+\bibitem{GV} F. Gamboa and M. Venker, Limit theorems under several linear constraints. \arx{2503.13361}.
+\bibitem{LM} H. Lyu and S. Mukherjee, Large random matrices with given margins. \arx{2407.14942}.
+\bibitem{BH} A. Barvinok and J. Hartigan, Maximum entropy Gaussian approximation for the number of integer points and volumes of polytopes. \arx{0903.5223}.
+\bibitem{BHE} A. Barvinok and J. A. Hartigan, Maximum entropy Edgeworth estimates of the number of integer points in polytopes. \arx{0910.2497}.
+\bibitem{BHT} A. Barvinok and J. A. Hartigan, An asymptotic formula for the number of non-negative integer matrices with prescribed row and column sums. \arx{0910.2477}.
+\bibitem{BCCT} J. Bennett, A. Carbery, M. Christ and T. Tao, The Brascamp--Lieb inequalities, finiteness, structure, and extremals. \arx{math/0505065}.
+\bibitem{BLvar} E. Carlen, D. Cordero-Erausquin and E. H. Lieb, Asymmetric covariance estimates of Brascamp--Lieb type and related inequalities for log-concave measures. \arx{1106.0709}.
+\bibitem{CDS} S. Chatterjee, P. Diaconis and A. Sly, Properties of uniform doubly stochastic matrices. \arx{1010.6136}.
+\bibitem{IMZ} M. Isaev, B. D. McKay and R.-R. Zhang, Cumulant expansion for counting Eulerian orientations. \arx{2309.15473}.
+\bibitem{SJ} S. Janson, Moment convergence in conditional limit theorems. \emph{J. Appl. Probab.} \textbf{38} (2001). \doi{10.1239/jap/996986753}.
+\bibitem{LMY} J. Leake and M. Mohammadi Yekta, Log-concavity and approximate counting for totally unimodular polytopes. \arx{2609.39917}.
+\bibitem{McKay} B. D. McKay, Subgraphs of dense random graphs with specified degrees. \arx{1002.3018}.
+\bibitem{Wu} D. Wu, Asymptotic properties of random contingency tables with uniform margin. \arx{2010.05331}.
+\end{thebibliography}
+\end{document}
