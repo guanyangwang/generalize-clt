@@ -10,22 +10,6 @@ For typical interactions in the high-temperature, zero-field Sherrington–Kirkp
 
 [Paper I](papers/01-reversible-chains.pdf) uses random exchanges to bound the distance to a Gaussian law. [Paper II](papers/02-dependent-binary.pdf) gives Wasserstein and Kolmogorov error bounds for nonlinear statistics of weakly dependent spins.
 
-## Key consequences
-
-- **Selected eigenspaces.** In the same SK model, we can select any $o(n)$ eigenvectors after seeing the interaction matrix. Every unit direction in their span satisfies the CLT (III, Corollary 9.3).
-- **Fourth moments.** For the standardized polynomial residuals covered by Paper II (Theorem 4.2), a CLT holds exactly when the fourth moment tends to three.
-- **Spanning trees.** With independent, equally likely edge weights $e^{\pm a}$ for fixed $a>0$, the log of the total spanning-tree weight satisfies a CLT on complete graphs. Adding one leaf breaks the CLT (II, Corollary 7.2).
-
-## Dependencies
-
-```mermaid
-flowchart LR
-    A["III · Single-site limits"] --> B["Adaptive SK directions"] --> C["Selected eigenspaces"]
-    D["I · Heat flow"] -.-> E["II · Dependent spins"] --> F["Spanning trees"]
-```
-
-Paper II reproves the heat-flow estimate from I. The SK result also uses external estimates for the spectral gap and the two-point function.
-
 [LaTeX sources](src/) · [Paper I](src/short.tex) · [Paper II](src/jacobian.tex) · [Paper III](src/frozen.tex)
 
 ---
