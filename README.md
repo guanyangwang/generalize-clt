@@ -12,4 +12,6 @@ For typical interactions in the high-temperature, zero-field Sherrington–Kirkp
 
 [Paper I](papers/01-reversible-chains.pdf) uses random exchanges to bound the distance to a Gaussian law. [Paper II](papers/02-dependent-binary.pdf) gives Wasserstein and Kolmogorov error bounds for nonlinear statistics of weakly dependent spins.
 
+**Companion to Paper I** · [Normal approximation by disjoint exchanges](papers/01b-disjoint-exchanges.pdf) (23 pages) · [LaTeX](src/exchange.tex)
+
 [LaTeX sources](src/) · [Paper I](src/short.tex) · [Paper II](src/jacobian.tex) · [Paper III](src/frozen.tex)
