@@ -1,0 +1,57 @@
+% Common macros for the research drafts
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{microtype}
+\usepackage[margin=1.08in,headheight=15pt]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{marine}{HTML}{134B66}
+\definecolor{evergreen}{HTML}{076152}
+\usepackage[colorlinks=true,citecolor=evergreen,linkcolor=marine,urlcolor=marine,pdfencoding=auto,psdextra]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\usepackage{bookmark}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\G}{\mathcal N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dk}{d_{\mathrm K}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\rd}{\,\mathrm d}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\widetilde}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\thinspace #1}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\osc}{osc}
+\date{Research draft, December 2026}
+\setlist[enumerate,1]{label={\rm(\roman*)},itemsep=2pt,topsep=3pt}
+\emergencystretch=2em

@@ -1,0 +1,947 @@
+\input{pre}
+\title[Normal approximation under a spectral gap]{Normal approximation for nonlinear statistics\\ of dependent binary variables}
+\hypersetup{pdftitle={Normal approximation for nonlinear statistics of dependent binary variables}}
+\newcommand{\xx}{\{-1,1\}^n}
+\newcommand{\bM}{\mathsf M}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\oof}{\mathrm{off}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\sech}{sech}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We give a second order criterion for a central limit theorem on the discrete cube under a spectral gap for single-site updates. We assume bounded absolute row sums of the second and third differences of the log density. Pair interactions of bounded strength per site only require the spectral gap. For an arbitrary statistic, the criterion tests the operator norm of one matrix of first and mixed differences at the observed sample. The bound is dimension free for scalar statistics. In a weak interaction regime it is linear, simultaneously for quadratic Wasserstein and scaled Kolmogorov distances. We also give a vector estimate allowing singular covariance. For bounded-degree polynomials of small individual influences we obtain a converse, a fourth moment theorem after projection off lower degrees, and a description of all subsequential limits. Applications include random determinants, spanning tree counts and permanents. The inputs need not approach independence.
+\end{abstract}
+\maketitle
+
+\section{A matrix at the observed sample}\label{sec:main}
+Let $X$ have any law $\mu$ of full support on $\xx$. Write $\partial_i f(x)=(f(x^{i,+})-f(x^{i,-}))/2$, where the superscripts set coordinate $i$ to the corresponding sign. Use subscripts $ij$ for iterated differences, so $\partial_{ii}=0$. For a scalar statistic $f$ put
+\begin{equation}\label{eq:D}
+    \bM(f)_{ii}=\partial_i f,\qquad
+    \bM(f)_{ij}=\partial_{ij} f\ \ (i\ne j),\qquad
+    D(f)=\big(\E\|\bM(f)(X)\|_{\op}^2\big)^{1/2}.
+\end{equation}
+For a vector $F=(f_1,\ldots,f_m)$ stack the $m$ matrices vertically and use the same definition for the resulting $mn$ by $n$ matrix. The operator norm uses Euclidean spaces. Write $Z_F$ for a Gaussian with the mean and covariance of $F(X)$ and set $s_F^2=m^{-1}\tr\Cov F(X)$. All transport distances use Euclidean norm with the indicated root taken.
+
+We impose two assumptions on the underlying law. First take a fixed $\lambda>0$ such that
+\begin{equation}\label{eq:gap}
+         \lambda \Var_\mu g
+           \le\sum_i \E\Var(g(X)\mid X_{-i})\qquad\text{for every }g .
+\end{equation}
+This is the spectral gap condition for the dynamics that resample each coordinate at rate one given the others. Second, writing $V=\log\mu$, put
+\begin{equation}\label{eq:bounds}
+  b=\max_{x,i}\sum_j|\partial_{ij} V(x)|,\qquad
+  j_*=\max_{x,i}\sum_{j,\ell}|\partial_{ij\ell} V(x)|,\qquad
+                           b+j_*\le M
+\end{equation}
+for fixed $M<\infty$. For pair interactions $V(x)=\mathrm{const}+h^\top x+x^\top Bx/2$, $B$ symmetric with zero diagonal, this is just the bound on absolute row sums of $B$. For general interactions $\sum_S J_S\prod_{i\in S}x_i$, a sufficient bound is $\max_i\sum_{S\ni i}(|S|-1)^2|J_S|\le M$. Arbitrary external fields are allowed.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:gap} and \eqref{eq:bounds} there exist $C<\infty$ and $0<\delta\le1$ depending only on $\lambda,M$ such that
+\begin{align}
+      W_2(F(X),Z_F)&\le C\sqrt m\,s_F^{1-\delta}D(F)^\delta ,
+                                                        \label{eq:vec}\\
+    \sigma\dk(f(X),Z_f)&\le C\sigma^{1-\delta}D(f)^\delta
+       \qquad\text{in the scalar case, }\ \sigma^2=\Var f(X)>0 .
+                                                        \label{eq:kol}
+\end{align}
+In particular, $D(f)=o(\sigma)$ implies a central limit theorem. For each fixed $0<\gamma<1$ there is a constant $c_\gamma>0$ such that if
+\begin{equation}\label{eq:sharp}
+    b\le1-\gamma,\qquad
+    \tau+j_*\le c_\gamma,\qquad
+    \tau=\max_{x,i}\left(\sum_j(\partial_{ij} V(x))^2\right)^{1/2},
+\end{equation}
+then \eqref{eq:gap} holds with $\lambda=\gamma$ and one can take $\delta=1$ with $C$ depending only on $\gamma$.
+\end{theorem}
+
+For example the linear bound applies eventually to any sequence of pair interactions of absolute row sums at most $1-\gamma$ and maximum entry tending to zero. It also applies to sufficiently small fixed couplings on graphs of bounded degree. For the weaker power bound the row sums can exceed one. The spectral gap in \eqref{eq:gap} is at the given law, with no requirement on its tilts.
+
+The linear and dimension dependences in the last assertion are both sharp. For $f=n^{-1/2}\sum_i X_i$ under independent fair signs $D(f)=n^{-1/2}$, and the lattice spacing gives a matching lower bound in both distances. For $F=(X_1,\ldots,X_m)$, $D(F)=1$ whereas $W_2(F,Z_F)$ is of order $\sqrt m$ by additivity of squared transport cost on products. The signs in \eqref{eq:D} matter. For a polynomial mixing all pairs of coordinates, taking absolute values of its coefficients before calculating the norm can destroy the central limit test.
+
+\paragraph{Some consequences.}
+For linear statistics the test is simply $\max_i|a_i|=o(\sigma)$, independent of any representation of the joint law. Under additional nondegeneracy and concentration it is also necessary. For polynomials of bounded degree under uniformly bounded conditional fields and negligible individual influences, the test is equivalent to the CLT. For the residual after projecting off lower degrees, convergence of fourth moments is also equivalent. The latter conclusions allow fixed nonzero local correlations. We prove these claims and describe the limits below.
+
+\paragraph{Method.}
+The reversible-chain bound of \cite{Heat} tests the length of the vector of local changes along the heat flow. In an interacting system neither taking differences nor flipping a coordinate usually commutes with this flow. We control the operator norm after evolving the statistic by differentiating its largest singular value. The same single-site randomness changes every entry of the matrix. Its dissipation controls the errors from moving the rates past the differences, even in the absence of a lower bound on the rates.
+
+
+\section{Heat flow estimates}\label{sec:heat}
+Here we prove the first result. Use $x^i$ for $x$ with spin $i$ flipped, $\Delta_i g(x)=g(x^i)-g(x)=-2x_i\partial_i g(x)$, and $x^{ij}$ for two distinct flips. Write
+\[
+ z_\ell=\partial_\ell V,\qquad
+ T_\ell=\tanh z_\ell,\qquad
+ q_\ell=(1-x_\ell T_\ell)/2,\qquad
+ L g=-\sum_\ell q_\ell\Delta_\ell g
+            =\sum_\ell (x_\ell-T_\ell)\partial_\ell g .
+\]
+Thus $L$ is the positive generator, $q_\ell$ the flip rates. Each $T_\ell$ is a conditional mean. Let $P_t=\exp(-tL)$ and $F_t=P_t F$, $F$ centered as we may assume throughout. The inner product with $L$ is the sum of conditional covariances, and $\mu(x)q_\ell(x)=\mu(x^\ell)q_\ell(x^\ell)$.
+
+We first record a consequence of the reversible-chain theorem. For $Z_i(t,x)=F_t(x^i)-F_t(x)$ define
+\begin{align}
+ R_t(x)&=\left(\tfrac12\sum_i q_i(x) Z_i(t,x) Z_i(t,x)^\top\right)^{1/2},
+ &v_t^2&=\E\|R_t-\E R_t\|_{\HS}^2,\notag\\
+   J_t(a)&=\E\sum_i q_i |Z_i(t,X)|^2\1_{\{|Z_i(t,X)|>a\}} .\label{eq:jumps}
+\end{align}
+Here and below $|\cdot|$ denotes Euclidean norm and $\HS$ denotes the Hilbert--Schmidt norm.
+
+\begin{lemma}\label{lem:heat}
+Suppose \eqref{eq:gap} holds. If for some $a>0,c>0,K_0<\infty$ and all $t\ge0$,
+\begin{equation}\label{eq:flow}
+                        v_t^2+J_t(a)\le K_0 m a^2\e^{-ct},
+\end{equation}
+then
+\[
+ W_2(F(X),Z_F)\le C\sqrt m\,a,\qquad
+         \sigma\dk(f(X),Z_f)\le Ca\quad(m=1)
+\]
+with $C$ depending only on $\lambda,c,K_0$.
+\end{lemma}
+\begin{proof}
+Use the generator $-L/\lambda$, with $r(x,x^i)=q_i(x)/(2\lambda)$ in the notation of \cref{sec:chain}. The two integrals in \eqref{app:heat-test} are bounded by $Cma^2$ by \eqref{eq:flow} after rescaling time. The first assertion follows from \cref{athm:heat}. It holds also starting at $F_t$, with the same $a$, for all $t$. In the scalar case the three bounds in \eqref{app:class} therefore hold with parameter $C a$. The distribution function estimate in \cref{sec:chain} proves the second assertion.
+
+\end{proof}
+
+\subsection{Local changes}
+Put $w_i=\partial_i F_t$, $H_{ij}=\partial_{ij} F_t$, and view $H$ as acting on $\R^n$ with values in $(\R^m)^n$. Set
+\[
+      r=\max_i|w_i|,\qquad g=\|H\|_{\op},\qquad d_t^2=\E(r^2+g^2).
+\]
+They depend on $t$, and the first two on $x$ also. We have $d_t\asymp D(F_t)$ by testing columns for the diagonal, then using the triangle inequality. Let
+\[
+    B_{i\ell}=\partial_{i\ell} V,\qquad
+    A_{i\ell}=\partial_i T_\ell,\qquad
+    K_{ij\ell}=\partial_{ij\ell} V .
+\]
+In particular $B$ and $K$ can depend on the configuration. Under \eqref{eq:bounds}, constants denoted by $C_M$ depend only on $M$.
+\begin{align}
+ |A_{i\ell}|&\le |B_{i\ell}|,\qquad
+              |A_{i\ell}|\le C_M q_\ell |B_{i\ell}|,\label{eq:A}\\
+ |\Delta_i\sqrt{q_\ell}|&\le C_M(|B_{i\ell}|+\1_{\{i=\ell\}}),\label{eq:q}\\
+ \partial_{ij}T_\ell&=\tanh''(z_\ell)B_{i\ell}B_{j\ell}
+                +O_M\big(q_\ell(\tau |B_{i\ell}B_{j\ell}|+|K_{ij\ell}|)\big)
+                               \qquad(i\ne j).\label{eq:second}
+\end{align}
+For \eqref{eq:A}--\eqref{eq:q}, use the mean value formula, $1-T_\ell^2\le4q_\ell$ and the bounded logarithmic derivative of the flip rate in its field. For \eqref{eq:second} only the case of three distinct indices needs proof. Bilinearly interpolate $z_\ell$ on the $i,j$ square. Its mixed derivative is $K_{ij\ell}$, and its first derivatives differ from $B_{i\ell},B_{j\ell}$ by at most $2|K_{ij\ell}|$. All values of the interpolation are within $4\tau$ of $z_\ell(x)$. Integrate the mixed derivative of its hyperbolic tangent over the square with normalized area. The first three derivatives of $\tanh$ there are bounded by $C_M q_\ell(x)$. This proves \eqref{eq:second}.
+
+\begin{lemma}\label{lem:local}
+Under \eqref{eq:gap}--\eqref{eq:bounds},
+\begin{equation}\label{eq:local}
+                  v_t^2\le C m d_t^2,\qquad J_t(8d_t)\le C d_t^2 .
+\end{equation}
+The constants depend only on $\lambda,M$.
+\end{lemma}
+\begin{proof}
+The distance of $(w_i)_i$ to the product of closed balls of radius $2d_t$ is
+$U=(\sum_i (|w_i|-2d_t)_+^2)^{1/2}$. It is convex and $1$-Lipschitz in $(w_i)_i$. The positive decreases at $x$ are bounded by the absolute values of its supporting linear functional applied to the changes. The matrix of those changes has columns $(\Delta_j w_i)_i=-2x_j(H_{ij})_i$. Hence
+$\sum_j (U(x)-U(x^j))_+^2\le4g(x)^2$. By reversibility and \eqref{eq:gap}, $\Var U\le4d_t^2/\lambda$. Since $\PP(U>0)\le1/4$ for $d_t>0$, $\E U^2\le(4/3)\Var U$. This bounds $J_t(8d_t)$ by $16\E U^2$. The zero case is immediate.
+
+For the first assertion let $S$ have columns $\sqrt{2q_i}\,w_i$, so $R_t=(S S^\top)^{1/2}$. By \eqref{app:polar},
+\[
+ \|R_t(x)-R_t(x^j)\|_{\HS}^2
+   \le\|(\Delta_j S)\Pi_x\|_{\HS}^2+
+                            \|(\Delta_j S)\Pi_{x^j}\|_{\HS}^2
+\]
+where $\Pi_x$ is the orthogonal projection onto the row space of $S(x)$. The two terms contribute equally after summing with rates and integrating. For any unit vector $y\in\R^n$, the product rule gives
+\[
+ (\Delta_j S)y=\sqrt2\sum_i y_i
+     \left[-2x_j\sqrt{q_i}\,H_{ij}+(\Delta_j\sqrt{q_i})\,w_i(x^j)\right].
+\]
+The squares summed over $j$ are at most $C_M(r^2+g^2)$. Indeed the first term uses the symmetry $H_{ij}=H_{ji}$ and the operator norm of $H$. The second uses \eqref{eq:q}, $|w_i(x^j)|\le r+2g$ and the row and column sums of $|B|$ (entrywise absolute values). Take an orthonormal basis of the range of $\Pi_x$, of size at most $m$, and apply \eqref{eq:gap} entrywise to $R_t$.
+\end{proof}
+
+\subsection{Propagation of the operator norm}
+Use the convention that a scalar matrix on the left of $H$ acts on its row blocks, with identity on $\R^m$. If $Q$ is a matrix of vectors, $\diag(Q)$ below keeps only its diagonal blocks and sets all other entries to zero.
+
+\begin{lemma}\label{lem:prop}
+Under \eqref{eq:bounds}, $d_t\le C_M\e^{C_M t}d_0$. Under \eqref{eq:sharp},
+$d_t\le C_\gamma \e^{-c'_\gamma t}d_0$ for constants depending only on $\gamma$.
+\end{lemma}
+
+\begin{proof}
+The identity
+$\partial_i(fg)=f\,\partial_i g+(\partial_i f)g(x^i)$
+and the commutation of different half-differences give
+\begin{align}
+ \dot w_i&=-(L+1)w_i+\sum_\ell A_{i\ell}w_\ell(x^i),
+                                                       \label{eq:w}\\
+ \dot H&=-(L+2)H+AH+HA^\top-2\diag(AH)
+                              +E+E^{\mathrm{tr}}+N,   \label{eq:H}\\
+ E_{ij}&=\sum_\ell A_{i\ell}\Delta_i H_{\ell j}
+              =\sum_\ell x_i x_\ell A_{i\ell}\Delta_\ell H_{ij},
+                                                       \label{eq:E}\\
+ N_{ij}&=\sum_\ell (\partial_{ij}T_\ell)\,w_\ell(x^{ij})\quad(i\ne j),
+                                      \qquad N_{ii}=0. \label{eq:N}
+\end{align}
+Here $E^{\mathrm{tr}}_{ij}=E_{ji}$ interchanges only the two site indices. In \eqref{eq:H} one differentiates at distinct sites, then uses $H_{ii}=E_{ii}=0$. In particular the double derivative of the product $T_\ell w_\ell$ has four terms, with the two single derivatives of $T_\ell$ multiplying shifted first derivatives of $w_\ell$. This explains the two copies of \eqref{eq:E}. The second equality in \eqref{eq:E} is symmetry of the third difference.
+
+At an index attaining the maximum in $r$, use
+$w_\ell(x^i)=w_\ell-2x_i H_{i\ell}$.
+Since the row norms of $A$ are at most $\tau$ and the Euclidean column norms of $H$ are at most $g$, we obtain
+\begin{equation}\label{eq:rflow}
+       \tfrac12\frac{\diff}{\diff t}\E r^2
+            \le -(1-b)\E r^2+2\tau\E rg.
+\end{equation}
+The $-L$ term is nonpositive after averaging by convexity of $r^2$ and stationarity. All derivatives of norms in this proof are used almost everywhere in time. The norms are locally Lipschitz and at times of differentiability any maximizing index, or pair of maximizing singular vectors, gives the derivative by the supporting inequality. There are only finitely many states.
+
+At each state choose unit vectors $u\in(\R^m)^n$ and $v\in\R^n$ with
+$H v=g u$ and $H^\top u=g v$. Define
+\[
+   W^2=\sum_\ell q_\ell\left((\Delta_\ell g)^2+
+           |(\Delta_\ell H)v|^2+|(\Delta_\ell H)^\top u|^2\right).
+\]
+Use the following three upper bounds, each valid with the same first term,
+\begin{equation}\label{eq:diss}
+  2g\,u^\top(\Delta_\ell H)v
+       \le \Delta_\ell(g^2)-
+       \begin{cases}
+            (\Delta_\ell g)^2,\\
+            |(\Delta_\ell H)v|^2,\\
+            |(\Delta_\ell H)^\top u|^2 .
+       \end{cases}
+\end{equation}
+Indeed use respectively $u^\top H(x^\ell)v\le g(x^\ell)$,
+$|H(x^\ell)v|\le g(x^\ell)$, or the transposed inequality. Averaging the three and then integrating against the rates shows that the $-L$ term in $\tfrac12\frac{\diff}{\diff t}\E g^2$ contributes at most $-\E W^2/6$.
+
+The terms $AH+HA^\top$ cost at most $2b g$ in operator norm by \eqref{eq:A}, and $\|\diag(AH)\|_{\op}\le\tau g$ by Cauchy--Schwarz. The reason for keeping the dissipation terms in \eqref{eq:diss} is that
+\begin{equation}\label{eq:EE}
+        |u^\top E v|+|u^\top E^{\mathrm{tr}} v|\le C_M\tau W.
+\end{equation}
+For the first term use the second form in \eqref{eq:E}. Bound the contraction by
+\[
+ C_M\sum_{i,\ell} q_\ell |B_{i\ell}|\,|u_i|\,|((\Delta_\ell H)v)_i|
+       \le C_M \tau W .
+\]
+For the second one replace $|u_i|$ by $|v_i|$ and use $|((\Delta_\ell H)^\top u)_i|$.
+
+We claim also that
+\begin{equation}\label{eq:NN}
+       \|N\|_{\op}\le C_M r+C_M(\tau+j_*)(g+W).
+\end{equation}
+Put $S_*=\max_\ell q_\ell\|\Delta_\ell H\|_{\op}\le2g+W$. Use for distinct $i,j$ the exact expansion
+\[
+ w_\ell(x^{ij})=w_\ell-2x_i H_{i\ell}-2x_j H_{j\ell}
+                                  -2x_i x_j x_\ell\Delta_\ell H_{ij}.
+\]
+The remainder in \eqref{eq:second} gives an operator bounded by
+$C_M(\tau+j_*)(r+g+S_*)$, by absolute row and column sums, estimating each vector entry by its length. For the leading part of \eqref{eq:second}, the unshifted $w_\ell$ costs at most $C_M r$. The terms with $H_{i\ell}$ or $H_{j\ell}$ cost at most $C_M\tau g$ since the nonnegative matrix with entries $|B_{i\ell}|\,|H_{i\ell}|$ has row and column sums at most $\tau g$. For the last term keep the signs. With $D_\ell=\diag_i(B_{i\ell})$, apart from outside diagonal signs and a factor two the matrix is
+\[
+                   \sum_\ell x_\ell\tanh''(z_\ell)
+                               D_\ell(\Delta_\ell H)D_\ell .
+\]
+Its diagonal already vanishes. Testing on unit vectors on both sides gives cost at most $C\tau^2 S_*$ since $\sum_\ell D_\ell^2\preceq\tau^2 I$ and $|\tanh''(z_\ell)|\le C q_\ell$. This proves \eqref{eq:NN}.
+
+It follows from \eqref{eq:H}, \eqref{eq:diss}, \eqref{eq:EE} and \eqref{eq:NN}, absorbing the $g W$ cost by Young's inequality, that
+\begin{equation}\label{eq:gflow}
+       \tfrac12\frac{\diff}{\diff t}\E g^2
+         \le-\big(2(1-b)-C_M(\tau+j_*)\big)\E g^2+C_M \E rg .
+\end{equation}
+Together with \eqref{eq:rflow} this proves the growth bound. For the decay bound take $M=2$ and fix a sufficiently small weight $\alpha>0$ depending on $\gamma$. Add $\alpha$ times \eqref{eq:gflow} to \eqref{eq:rflow}. The mixed coefficient $2\tau+\alpha C_2$ is at most $\gamma\sqrt\alpha$ if $c_\gamma$ is sufficiently small after fixing $\alpha$. The claimed decay follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Under \eqref{eq:sharp} the maximum principle applied to \eqref{eq:w} shows that $\max_{x,i}|w_i(t,x)|$ decays at least as $\e^{-\gamma t}$ times the initial maximum. Applying this observation to nonconstant eigenfunctions proves \eqref{eq:gap}. Now \cref{lem:local,lem:prop} give \eqref{eq:flow} with $a=C_\gamma d_0$ and constants depending only on $\gamma$. Apply \cref{lem:heat}.
+
+For the general bound take $0<d_0<s_F$, the other cases following from a constant statistic or the trivial estimates. By spectral expansion, for $t\ge1$,
+\[
+         v_t^2+J_t(0)\le 3\E\tr(R_t^2)
+               \le C\e^{-\lambda t}m s_F^2
+\]
+since $\sup_{\rho\ge\lambda}\rho\e^{-2\rho t}\le C\e^{-\lambda t}$. Choose $B_0\ge1$ so that $d_t\le B_0\e^{B_0 t}d_0$ and set
+\[
+ T=1+\frac{\log(s_F/d_0)}{B_0+\lambda/2},\qquad
+                 a=8B_0\e^{(B_0+\lambda/4)T}d_0 .
+\]
+For $t\le T$ the local estimates give \eqref{eq:flow} with $c=\lambda/2$. For $t\ge T$ use the spectral bound and $s_F\e^{-\lambda T/4}\le a$. Thus \cref{lem:heat} applies and $a=C_{\lambda,M}s_F^{1-\delta}d_0^\delta$ with $\delta=\lambda/(4B_0+2\lambda)$.
+\end{proof}
+
+\section{A linear bound with higher interactions}\label{sec:sharper}
+
+In this and the following sections we use the nondegeneracy assumption
+\begin{equation}\label{eq:nonnull}
+              \max_{i,x}|\partial_i V(x)|\le K_0<\infty.
+\end{equation}
+It is equivalent to a uniform positive lower bound for both single-site conditional probabilities. The following improvement of \eqref{eq:sharp} covers, for example, interactions on triples with coefficients $O(n^{-2})$ in the Dobrushin region.
+
+\begin{theorem}\label{thm:sharper}
+Under \eqref{eq:bounds}, \eqref{eq:nonnull} and $b\le1-\gamma$, the two conclusions of \cref{thm:main} hold with $\delta=1$ if $\tau\le c_{\gamma,M}$, for some positive $c_{\gamma,M}$. The constants in the conclusion may also depend on $K_0$.
+\end{theorem}
+
+The argument uses a reversible evolution of the first differences. Put $d_i(x)=1-T_i(x)^2$ and give pairs $(i,x_{-i})$ the finite measure
+$\pi_i(x_{-i})=\mu_{-i}(x_{-i})d_i(x)$. Write $P_{i\ell}$ for conditional averaging over $x_\ell$ under $\pi_i$ for $\ell\ne i$. This operator maps fields on $i$-edges to functions independent of both coordinates. The distinction between $P_{i\ell}$ and $P_{\ell i}$ is important.
+
+\begin{lemma}\label{lem:edge}
+Under $b\le1-\gamma$, the equation for $w_i=\partial_i F_t$ has an extension to all fields $w=(w_i(x_{-i}))$ given by
+\begin{equation}\label{eq:edge}
+   \dot w_i=-w_i+\sum_{\ell\ne i}
+               (P_{i\ell}w_i-w_i+A_{i\ell}P_{\ell i}w_\ell).
+\end{equation}
+Its semigroup has norm at most $\e^{-\gamma t}$ on both $L^\infty$ and $L^2(\pi)$, with Euclidean values permitted.
+\end{lemma}
+\begin{proof}
+Condition on coordinates other than $i,\ell$. For this two-spin conditional law use $m_i,m_\ell$ for the means, $s_i,s_\ell$ for variances and $c$ for covariance. Then $A_{i\ell}=c/s_i$ and $A_{\ell i}=c/s_\ell$, by binary regression. We have
+\[
+   (1-A_{i\ell}A_{\ell i})(X_i-m_i)
+           =X_i-T_i+A_{\ell i}(X_\ell-T_\ell).
+\]
+Multiply by $F_t$ and average. For each site $i$,
+$\E[(X_i-T_i)F_t]=\E[d_i w_i]$ and $\E d_i=s_i(1-A_{i\ell}A_{\ell i})$. Thus if $\E_\ell$ averages coordinate $\ell$ given all others,
+\[
+           \partial_i\E_\ell F_t
+              =\frac{\Cov(X_i,F_t)}{s_i}
+              =P_{i\ell} w_i+A_{i\ell}P_{\ell i}w_\ell .
+\]
+This proves the equation. The diagonal averaging terms are self-adjoint and nonpositive after subtracting identity. The off-diagonal operator is self-adjoint by $s_i A_{i\ell}=s_\ell A_{\ell i}$ and the formulas for $\E d_i,\E d_\ell$. The same holds with absolute values on $A$, in which case the row sums of the off-diagonal operator are bounded by $1-\gamma$. Its $L^2$ bound follows by symmetry and Cauchy--Schwarz. The maximum principle gives the $L^\infty$ estimate.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sharper}]
+Clip each initial $w_i$ radially at $2d_0$, where $d_0^2=\E(r(0)^2+g(0)^2)$ as in \cref{sec:heat}. The argument for $U$ in \cref{lem:local} gives a remainder of squared $L^2(\pi)$ norm at most $C d_0^2$. Apply \cref{lem:edge} to both terms. By \eqref{eq:nonnull},
+\begin{equation}\label{eq:clip}
+      w_i=a_i+e_i,\qquad
+       \max_{x,i}|a_i|\le2d_0\e^{-\gamma t},\qquad
+        \E\sum_i |e_i|^2\le C d_0^2\e^{-2\gamma t}.
+\end{equation}
+In particular $\E r^2\le C d_0^2\e^{-2\gamma t}$.
+
+In \eqref{eq:N} write $P_{ij\ell}=|B_{i\ell}B_{j\ell}|+|K_{ij\ell}|$, so that $|\partial_{ij}T_\ell|\le C_M P_{ij\ell}$. Its sum over any two indices with the other fixed is bounded by $C_M$. The contribution of $a$ in \eqref{eq:clip} therefore has operator norm at most $C_M d_0\e^{-\gamma t}$. By Cauchy--Schwarz the contribution of $e$ has squared Hilbert--Schmidt norm bounded by
+\[
+       C_M\sum_{i\ne j,\ell}P_{ij\ell}(x)|e_\ell(x^{ij})|^2.
+\]
+Changing variables $x\mapsto x^{ij}$ costs at most $\exp(4K_0)$ in the measure. For distinct indices $|B_{i\ell}(x^{ij})|\le |B_{i\ell}(x)|+2|K_{ij\ell}(x)|$, and the third difference is invariant under either flip. Repeated indices give zero in the original sum. Thus the expected squared operator norm of $N$ is bounded by $C d_0^2\e^{-2\gamma t}$. Using this in place of \eqref{eq:NN} and retaining all other estimates gives
+\[
+ \tfrac12\frac{\diff}{\diff t}\E g^2
+  \le -(2\gamma-C_M\tau)\E g^2+
+                     C d_0\e^{-\gamma t}(\E g^2)^{1/2}.
+\]
+For sufficiently small $\tau$ this proves exponential decay of $d_t$. The remainder follows from \cref{lem:local,lem:heat}.
+\end{proof}
+
+\section{A converse for polynomials}\label{sec:converse}
+
+Suppose throughout this section that \eqref{eq:gap}, \eqref{eq:bounds} and \eqref{eq:nonnull} hold uniformly. Use the unique multilinear representation of functions on the cube. A polynomial of degree at most $d$ has no terms involving more than $d$ spins. We fix $d$ while the number of spins goes to infinity. Let
+\begin{equation}\label{eq:T}
+             T_k f=\E\partial^k f,\qquad 0\le k\le d
+\end{equation}
+be the tensors of expected differences. Here $T_0 f=\E f$, and entries of $T_k f$ are indexed by ordered $k$-tuples. They vanish if an index is repeated. For any tensor $T$ of order $k\ge2$ set
+\[
+     \rho(T)=\max_{1\le l<k}
+          \left\|(T_{i_1\cdots i_l j_1\cdots j_{k-l}})
+                           _{(i_1,\ldots,i_l),(j_1,\ldots,j_{k-l})}
+                   \right\|_{\op}.
+\]
+This is the largest matrix norm obtained by splitting the slots into two nonempty sets, for symmetric $T$. We call a sequence of polynomials \emph{diffuse} if
+\begin{equation}\label{eq:low}
+                \max_i \|\partial_i f\|_2\longrightarrow0 ,
+\end{equation}
+where $\|\cdot\|_p$ on random variables means $L^p(\mu)$. Under \eqref{eq:nonnull}, \eqref{eq:low} is equivalent to vanishing maximal influence defined by expected conditional variance.
+
+\begin{theorem}\label{thm:converse}
+For any diffuse sequence of polynomials of degree at most $d$ with mean zero and variance one, the following conditions are equivalent:
+\begin{enumerate}
+ \item $f(X)$ converges in distribution to a standard normal.
+ \item $D(f)\to0$ for the single matrix in \eqref{eq:D}.
+ \item $\rho(T_k f)\to0$ for $2\le k\le d$.
+\end{enumerate}
+Every weak subsequential limit, Gaussian or otherwise, belongs in law to the closed span in $L^2$ of polynomials of degree at most $d$ in countably many independent standard Gaussians. Along each such subsequence all moments converge.
+\end{theorem}
+
+\begin{theorem}[Fourth moment theorem]\label{thm:four}
+Let $f$ have mean zero and variance one, degree at most $d\ge2$, and be orthogonal in $L^2(\mu)$ to every polynomial of degree below $d$. If $f$ is diffuse then
+\begin{equation}\label{eq:four}
+ f(X)\Longrightarrow\G(0,1)
+       \quad\Longleftrightarrow\quad \E f^4\to3
+       \quad\Longleftrightarrow\quad \rho(T_d f)\to0 .
+\end{equation}
+Also $\liminf \E f^4\ge3$. Here diffuseness can equivalently be imposed on the leading coefficients alone,
+\begin{equation}\label{eq:toprow}
+          \max_i\sum_{i_2,\ldots,i_d}
+                     |(T_d f)_{i i_2\cdots i_d}|^2\to0 .
+\end{equation}
+\end{theorem}
+
+In particular, take any homogeneous multilinear polynomial of degree $d$, subtract its best $L^2$ approximation by polynomials of degree at most $d-1$, and standardize. Its variance before standardization is comparable to the sum of squares of the original coefficients, and its top tensor is unchanged by the subtraction. Thus the test only uses the coefficients of the original homogeneous polynomial. This applies, for example, when the inputs are spins sampled from a nearest-neighbor Ising model on bounded-degree graphs with bounded fields and sufficiently small fixed couplings. The lower-degree fit in general depends on their law.
+
+To see the role of small influences, let $X_i$ be independent fair signs and consider
+\[
+                         X_1\sum_{i=2}^n X_i/\sqrt{n-1}.
+\]
+It obeys the CLT and belongs to the orthogonal degree-two space, but has a large mixed-difference norm. Orthogonality in \cref{thm:four} also matters. In mixtures of orders, correlations between limits at different degrees need not vanish even if the statistics are defined by products of centered spins.
+
+\subsection{Two-sided estimates for polynomial coefficients}
+We write $|T|$ for the Hilbert--Schmidt norm of a tensor. Constants below may depend on the fixed assumptions and degree.
+
+\begin{lemma}\label{lem:reverse}
+For polynomials of degree at most $d$ we have
+\begin{align}
+       \Var f&\asymp\sum_i\|\partial_i f\|_2^2
+                       \asymp\sum_{k=1}^d |T_k f|^2,\label{eq:rev}\\
+       \|f\|_p&\le C_{p,d}\|f\|_2\qquad(2\le p<\infty). \label{eq:mom}
+\end{align}
+The map $f\mapsto(T_0 f,\ldots,T_d f)$ is onto the direct sum of the spaces of symmetric tensors vanishing on repeated indices. A bounded sequence in $L^2$ is diffuse exactly when for each $k\ge1$ all first-slot slices of $T_k f$ have norm uniformly tending to zero.
+\end{lemma}
+\begin{proof}
+For $w_i=\partial_i f$ and $H_{i\ell}=\partial_{i\ell} f$, the generator identity and \eqref{eq:w} give
+\[
+ \E(Lf)^2
+   =\sum_i\E d_i w_i\left((L+1)w_i-\sum_\ell A_{i\ell} w_\ell(x^i)\right)
+               \le C_M\E\left(\sum_i w_i^2+\sum_{i,\ell} H_{i\ell}^2\right).
+\]
+For the term with $L w_i$ use the Dirichlet form on $d_i w_i,w_i$. Its integrand is controlled by $C(H_{i\ell}^2+|B_{i\ell}||w_i H_{i\ell}|)$ since $|\Delta_\ell d_i|\le C |B_{i\ell}|$. Sum by Cauchy--Schwarz and the row bound. For the other term substitute $w_\ell(x^i)=w_\ell-2x_i H_{i\ell}$ and use \eqref{eq:A}. Inducting on degree in the desired reverse estimate for each $w_i$ now bounds the last sum of squares in expectation by $C_d\E\sum w_i^2$. The induction starts with constant polynomials. Since
+\[
+       c_{K_0}\E\sum w_i^2\le \E f L f\le\sqrt{\Var f}\,\|Lf\|_2 ,
+\]
+we obtain the lower variance bound. The upper bound follows from \eqref{eq:gap}. Iterate both bounds on the derivatives after separating their means to obtain \eqref{eq:rev}. Applying these estimates to each first derivative gives the slice assertion. The map to expected derivatives is triangular with the monomial coefficients on its diagonal when one representative of each unordered tuple is taken. This proves surjectivity.
+
+For completeness, \eqref{eq:gap} gives, for any $g$ and dyadic $p\ge2$,
+\begin{equation}\label{eq:Lp}
+            \|g\|_p\le|\E g|+C_{p,\lambda}
+                        \left\|\left(\sum_i |\partial_i g|^2\right)^{1/2}\right\|_p.
+\end{equation}
+Indeed apply it to $|g|^{p/2}$ and use the mean value inequality at both endpoints of each edge. By reversibility the two endpoints give the same contribution. This gives
+$\|g\|_p^p-\|g\|_{p/2}^p\le C_{p,\lambda}\|g\|_p^{p-2}\|\sum_i|\partial_i g|^2\|_{p/2}$ for $p\ge4$. Iterate down to $p=2$. Minkowski's inequality and induction in the degree using \eqref{eq:rev} give \eqref{eq:mom}, first on dyadic powers and then in general.
+\end{proof}
+
+In particular products of two bounded-degree, $L^2$-bounded diffuse sequences are again diffuse and bounded in $L^2$. This follows from \eqref{eq:mom}, H\"older's inequality and the product rule, since $f(x^i)=f(x)-2x_i\partial_i f(x)$. Also
+\begin{equation}\label{eq:continuity}
+        D(f)\le C_d\|f\|_2,
+\end{equation}
+by bounding the operator norm by the Hilbert--Schmidt norm and applying the reverse estimate twice.
+
+
+\subsection{Matrix moments}
+Let $S_4(A)^4=\tr (A^\top A)^2$.
+
+\begin{lemma}\label{lem:matrix}
+For a matrix $A$ of polynomials of degree at most $r$,
+\begin{equation}\label{eq:s4}
+    \E S_4(A)^4\le C_{r,\lambda}
+       \sum_{k=0}^r \sum_\pi S_4(\pi(\E\partial^k A))^4 ,
+\end{equation}
+where $\pi$ allocates each of the $k$ difference indices to the rows or the columns of the original matrix, in all $2^k$ ways.
+\end{lemma}
+\begin{proof}
+Let $A_i=\partial_i A$ and write $A_+$ for their horizontal concatenation, $A_-$ for the vertical one. Applying \eqref{eq:gap} to $A$ acting on each fixed vector gives
+\[
+ \E A^\top A\preceq(\E A)^\top\E A+\lambda^{-1}\E A_-^\top A_- .
+\]
+The square of the Hilbert--Schmidt norm on the left is therefore bounded by
+$2S_4(\E A)^4+2\lambda^{-2}\E S_4(A_-)^4$. For the variance term apply \eqref{eq:gap} entrywise to $A^\top A$ and use
+\[
+ \partial_i(A^\top A)=A_i^\top A+A^\top A_i-2x_i A_i^\top A_i.
+\]
+In the sum of squared Hilbert--Schmidt norms use
+\[
+ \sum_i |A_i^\top A|^2
+       =\tr(A A^\top A_+ A_+^\top)\le S_4(A)^2 S_4(A_+)^2,
+         \qquad \sum_i|A_i^\top A_i|^2\le S_4(A_-)^4 .
+\]
+The last inequality uses nonnegativity of traces of products of two positive semidefinite matrices. By Young's inequality absorb half of $\E S_4(A)^4$ on the left. The resulting estimate involves $S_4(\E A)^4$ and the two lower-degree expectations $\E S_4(A_\pm)^4$. Induct on $r$.
+\end{proof}
+
+Suppose condition (iii) of \cref{thm:converse} holds for a diffuse $L^2$-bounded sequence. Apply \cref{lem:matrix} to $A=\partial^2 f$. Because $S_4(U)^4\le\|U\|_{\op}^2|U|^2$, the right side tends to zero by \eqref{eq:rev}. Also
+\[
+   \E\max_i|\partial_i f|^4
+        \le C_d\sum_i\|\partial_i f\|_2^4=o(1).
+\]
+This proves (iii) implies (ii), and \cref{thm:main} gives (ii) implies (i). In particular any finite family of such sequences satisfying (iii) has jointly Gaussian limits once means and covariances converge. Indeed this applies to every linear combination, including those whose limiting variance is zero.
+
+\subsection{Extracting products of lower degrees}\label{sec:extract}
+Call a centered diffuse $L^2$-bounded sequence satisfying (iii) a \emph{primitive sequence} in the proof. Its assigned degree is the degree bound for that sequence, at least one. This term follows the Gaussian polynomial literature \cite{Jones,Assaad}. The decomposition below uses the principle of separating tensors detected by products from tensors with vanishing matrix norms, as in \cite[Section 3.3]{Jones} and \cite{Assaad}. We give a subsequence argument. The expected derivatives \eqref{eq:T} form a bounded isomorphism by \cref{lem:reverse}. They need not give orthogonal components.
+
+For tensors use $\odot$ for averaging the tensor product over all permutations of the slots and then setting entries with any repetition to zero. It is a contraction for Hilbert--Schmidt norms in the sense $|U\odot V|\le |U|\,|V|$. A symmetric tensor sequence with zero repeated entries will be called diffuse when all first-slot slices tend uniformly to zero in norm. Below, boundedness of tensor sequences means boundedness of Hilbert--Schmidt norms.
+
+\begin{lemma}\label{lem:extract}
+If $T_n$ is a bounded diffuse symmetric tensor sequence of order $r\ge2$ vanishing on repetitions, one can pass to a subsequence and find a bounded diffuse tensor sequence $R_n$ of the same kind with $\rho(R_n)\to0$ such that $T_n-R_n$ is approximable by finite linear combinations of $U_n\odot V_n$ of strictly lower positive orders. Both factors are bounded, diffuse, symmetric and vanish on repetitions. Here approximable means to arbitrary accuracy in $\limsup_n$ Hilbert--Schmidt norm, with fixed coefficients.
+\end{lemma}
+\begin{proof}
+Pass to a subsequence where $|T_n|^2$ converges. At each step project $T_n$ orthogonally onto the span of the products selected so far. Suppose the residual $R_n^{(k)}$ after $k$ products is diffuse and has convergent squared norm. Initially this holds with $k=0$. If $\limsup_n \rho(R_n^{(k)})=0$, stop. Otherwise take a further subsequence along which this upper limit $a_k>0$ is reached at a common split. Use unit left and right singular vectors for the largest singular value at that split, with signs chosen for positive pairing. They are symmetric within their slots and vanish on repeated indices, by contraction of the residual against the opposite singular vector. Contracting also bounds the largest slice norm of each factor by that of the residual divided by the singular value, so both are diffuse. Their product with $\odot$ has norm at most one and inner product with $R_n^{(k)}$ tending to $a_k$. Such a product is itself diffuse by the triangle inequality on each slice.
+
+Remove its projections on earlier orthonormalized products and normalize. The norm before normalization is bounded away from zero by the pairing just obtained. Pass to a subsequence where the finitely many new coefficients in this procedure and the projection coefficient of $T_n$ converge. Thus all fixed-stage residuals remain diffuse and have convergent squared norms. The limiting squared norm has decreased by at least $a_k^2$.
+
+If the procedure continues indefinitely, $\sum_k a_k^2<\infty$. Write $s_k$ for the limiting squared norm at step $k$. Take the usual diagonal subsequence, choosing its $n$th term far enough down the refined subsequences for the first $n$ steps that all corresponding projection coefficients and squared norms are within $1/n$ of their limits, the largest slice norm of $R_n^{(n)}$ is below $1/n$ and $\rho(R_n^{(n)})\le a_n+1/n$. The last condition uses the additional refinement at step $n+1$. Put $R_n=R_n^{(n)}$ there. By nested projections, for each fixed $k$,
+\[
+        \lim_n |R_n^{(k)}-R_n|^2=s_k-\lim_j s_j .
+\]
+This tends to zero with $k$. The finite-stage projections are combinations of products with convergent coefficients, which may be replaced by their limits. The terminating case uses the same finite-stage conclusion.
+\end{proof}
+
+\begin{proposition}\label{prop:generate}
+From any countable family of diffuse $L^2$-bounded polynomial sequences of bounded degree per sequence one can extract a common subsequence and a countable collection of primitive sequences with converging pairwise covariances. Each original polynomial of degree at most $r$ can be approximated to arbitrary accuracy in $\limsup_n L^2$ by fixed polynomials in finitely many of these primitive sequences of weighted degree at most $r$, using the assigned degrees as weights.
+\end{proposition}
+\begin{proof}
+First prove the approximation assertion for one sequence by induction in the degree. For degree zero pass to a convergent subsequence of constants. For degree one also include its centered part. For degree $r\ge2$ apply \cref{lem:extract} to $T_r f$. Realize $R_n$ as the top coefficient tensor of a primitive sequence with every lower tensor zero, using \cref{lem:reverse}. Realize each product $U\odot V$, of orders $l,r-l$, as the top tensor of $g h/\binom rl$ by taking $T_l g=U,T_{r-l}h=V$ and all lower tensors zero. Indeed the coefficient of a square-free monomial of top degree is the sum over disjoint splits of its sites. Repetitions can contribute only to lower degrees, since $X_i^2=1$.
+
+For each of countably many accuracies, subtract the top primitive and the finite combination of products just constructed. Match all tensors below order $r$ of the difference by a single polynomial of degree at most $r-1$. It is $L^2$-bounded and diffuse by \cref{lem:reverse} and the product observation following it. The remaining error in $L^2$ is at most a fixed constant times the top tensor error. Apply the induction hypothesis to all the lower-degree sequences introduced in this construction. Approximating their products is legitimate by \eqref{eq:mom}, since the approximations are bounded in $L^2$ and retain the degree bounds. The same induction works simultaneously for countably many sequences of degree at most $r$, by diagonal extraction, since the approximation assertions persist on further subsequences. Applying the single-sequence assertion successively and taking a diagonal subsequence treats a countable family of possibly different degree bounds. Finally extract convergence of all pairwise covariances.
+\end{proof}
+
+\subsection{The limiting Gaussian space}
+Apply \cref{prop:generate} to any given subsequence, using the degree bounds of the polynomials under consideration. Realize the limiting covariance matrix of the centered primitive sequences by a countable jointly Gaussian family $(G_j)$ with the same assigned degrees $r_j$. This is possible by completing the vector space with that covariance inner product after dividing out its kernel, and using independent standard normals along an orthonormal basis. All finite joint laws converge to the indicated family by the sufficiency already proved, and their moments converge by \eqref{eq:mom}.
+
+Consequently expectations of products of any fixed polynomials in the primitive sequences converge to their Gaussian counterparts. For each original sequence its approximants therefore define a Cauchy sequence in Gaussian $L^2$, with a unique limit there, denoted by $Y$. This realizes jointly all the original limits in distribution, by the $L^2$ approximation and bounded Lipschitz tests. Their joint moments converge too by \eqref{eq:mom}. Importantly, an approximation of $Y$ by any polynomial in the family $(G_j)$ transfers back with the same limiting $L^2$ error. This follows first for a fixed approximant in \cref{prop:generate}, then by taking the approximation error to zero.
+
+For each integer $s$ let $\cH_s$ be the closed linear span of $G_j$ with $r_j\le s$, and $\cH_0=\{0\}$. Take orthonormal bases of $\cH_s\ominus\cH_{s-1}$, assigning weight $s$ to each resulting independent standard normal coordinate. For any $r$ the closed span of polynomials of weighted degree at most $r$ is unchanged by this operation. Indeed each coordinate of weight $s$ is an $L^2$ limit of linear combinations of the original Gaussian variables of assigned degrees at most $s$, and conversely. Products pass to the limit by Gaussian moments. This space has an orthogonal basis of products of Hermite polynomials whose weighted orders are at most $r$, by triangularity. In particular the realized $Y$ of a polynomial of degree at most $r$ belongs to the first $r$ ordinary Gaussian chaoses together with constants.
+
+\begin{proof}[Completion of the proof of \cref{thm:converse}]
+The preceding representation gives the assertion on weak limits. If $Y$ is itself standard normal, it belongs to the first Gaussian chaos. To see this, condition on successively larger finite lists of independent Gaussian coordinates. The conditional expectation is an ordinary polynomial of degree at most $d$. By Jensen it has an exponential square moment at any parameter below $1/2$. A polynomial with a nonzero term of highest degree at least two cannot have such a moment, as is seen by integrating on a cone where its top homogeneous part has constant sign and is bounded away from zero on the sphere. Each conditional expectation is therefore affine. Passing to the limit proves the assertion.
+
+It follows that $Y$ can be approximated by finite linear combinations of the $G_j$ with assigned degrees at most $d$. Transfer these approximations back to the original sequence. Each linear combination has vanishing matrix norm $D$ and vanishing nontrivial tensor norms in the limit. The error is bounded for these tests by $C_d$ times the $L^2$ error by \eqref{eq:continuity} and \eqref{eq:rev}. This proves necessity along the extracted subsequence. Since we started with any subsequence, necessity holds for the full sequence.
+\end{proof}
+
+\section{Orthogonal polynomials and the fourth moment}\label{sec:four}
+
+We first prove \eqref{eq:four} for diffuse polynomials. We will subsequently show that \eqref{eq:toprow} suffices. Pass to any subsequential Gaussian representation of \cref{prop:generate} for $f$. Its limit $Y$ is orthogonal to all polynomials in the primitive Gaussian variables of weighted degree at most $d-1$, since their counterparts before taking the limit are polynomials of degree at most $d-1$. Thus $Y$ belongs to the space spanned by Hermite products of weighted order exactly $d$.
+
+Here the fourth moment calculation of Ledoux and Azmoodeh--Campese--Poly \cite{Ledoux,ACP} applies on the limiting space. We include it to specify the role of the weights. For independent normal coordinates $g_i$ of integer weights $s_i\ge1$ put
+\[
+      \mathcal L=\sum_i s_i(\partial_{g_i}^2-g_i\partial_{g_i}),\qquad
+        \Gamma(Y)=\sum_i s_i(\partial_{g_i} Y)^2 .
+\]
+The spectral projections $P_j$ of $-\mathcal L$ are onto Hermite products of weighted order $j$. Since $-\mathcal L Y=dY$, $Y^2$ has orders at most $2d$, and
+\[
+       \Gamma(Y)=(d+\mathcal L/2)Y^2,\qquad
+         \tfrac d3\E Y^4=\E Y^2\Gamma(Y).
+\]
+The latter identity follows by Gaussian integration by parts. Consequently
+\begin{equation}\label{eq:chaos}
+    \frac{\E Y^4-3}{3}
+            =\sum_{j=1}^{2d}\left(1-\frac{j}{2d}\right)\|P_j Y^2\|_2^2.
+\end{equation}
+All identities follow first for conditional expectations onto finitely many coordinates, which retain the weighted order, then by passage to the limit. In detail the finite projections converge in $L^4$: the Gaussian Poincar\'e inequality applied to the square of a polynomial, followed by Cauchy--Schwarz and induction on its degree, bounds its $L^4$ norm by $C_d$ times its $L^2$ norm. In the induction one uses $\sum_i\|\partial_{g_i}Y\|_2^2\le d\|Y\|_2^2$ by ordinary Hermite expansion. Thus the squares converge in $L^2$, and $\mathcal L$ is bounded there on weighted orders up to $2d$. This also justifies the limiting identity
+$d\,\E[Y h(Y)]=\E[\Gamma(Y)h'(Y)]$ for smooth bounded $h$ with bounded derivative. Equality to zero in \eqref{eq:chaos} forces $\Gamma(Y)=d$, hence the standard Gaussian law, by taking $h(y)=\exp(ity)$. This proves the fourth moment equivalence and the lower limit assertion via \eqref{eq:mom}.
+
+Suppose now $\rho(T_d f)\to0$. Match this top tensor by a primitive sequence $p$ with all lower tensors zero using \cref{lem:reverse}. The difference $f-p$ is diffuse of degree at most $d-1$. Include $p$ as an original primitive of weight $d$ in a joint construction for $f,p,f-p$. Such an inclusion only requires extracting covariance limits with the other primitive sequences. We obtain $Y=G+H$ with $G$ a centered linear Gaussian of weight at most $d$ and $H$ in the closed space of weighted orders up to $d-1$. Orthogonality shows that $Y=P_dG$, a linear Gaussian. The reverse implication follows from \cref{thm:converse}.
+
+
+\subsection{Projecting onto lower degrees}\label{sec:projection}
+
+A local test below means any uniformly bounded function of at most a fixed number of spins, whose positions may change with $n$.
+
+\begin{lemma}\label{lem:localdec}
+If $a$ is a local test and $p$ a diffuse $L^2$-bounded polynomial sequence of bounded degree, then $\Cov(a,p)\to0$. The local test can also be paired with $\exp(itp)$ in place of $p$ for any fixed $t$.
+\end{lemma}
+\begin{proof}
+For $w_i(s)=\partial_i P_s a$, \eqref{eq:w} gives
+\[
+  \frac{\diff}{\diff s}\sum_i \E |w_i(s)|
+     \le\sum_{i,\ell}\E |B_{i\ell}(X)|\,|w_\ell(s,X^i)|
+     \le C \sum_\ell\E |w_\ell(s)|.
+\]
+The diffusion part is nonpositive by convexity. The last bound follows by changing $X$ to $X^i$, using \eqref{eq:nonnull}, the column sum bound and invariance of $B_{i\ell}$ under this flip. The initial sum is bounded. Also $|w_i(s)|\le\|a\|_\infty$, so $\sum_i\E |w_i(s)|^{4/3}$ stays bounded on each fixed time interval. For $p$ or its exponential, denoted by $u$, we have $\sum_i\E|\partial_i u|^4=o(1)$ by \eqref{eq:low} and \eqref{eq:mom}. Hence for fixed $T$,
+\[
+ \Cov(a,u)=\Cov(P_T a,u)+\int_0^T\sum_i\E d_i w_i(s)\partial_i u\,\rd s
+          =O(\e^{-\lambda T})+o(1),
+\]
+by H\"older's inequality and the gap. Now let $T$ increase.
+\end{proof}
+
+\begin{lemma}\label{lem:localproducts}
+From any $L^2$-bounded sequence of polynomials of degree at most $r$ we can extract a subsequence on which the polynomials are approximable in $\limsup_n L^2$ by finite sums of a local test times a diffuse $L^2$-bounded polynomial of degree at most $r$. One may require that the degree of the local test plus that of the polynomial be at most $r$ in every term.
+\end{lemma}
+\begin{proof}
+Induct on $r$, starting with constants. Write $T=T_r f$. For each $n$, order the coordinates by decreasing norms of the first-slot slices of $T$, and extract convergence of those norms at every fixed position. The squared limiting norms are summable by \eqref{eq:rev}. Choose $k_n$ tending slowly to infinity so that the sum of squared norms through the first $k_n$ positions converges to their full limiting sum. In finite arrays along an increasing ambient dimension we take $k_n\le n$.
+
+Restrict $T$ to tuples avoiding the first $k_n$ sites. The result is diffuse, as its largest slice norm is $O(k_n^{-1/2})$. Realize it by a diffuse polynomial with all lower tensors zero. For any fixed $k$, the part of $T$ meeting the first $k$ sites is the top tensor of a sum of $k$ products of the corresponding single spins with $L^2$-bounded polynomials of degree at most $r-1$. Indeed assign each monomial to its first such site and remove that variable. Realize the remaining top tensors with lower tensors zero by \cref{lem:reverse}, using the coefficients for unordered sets. The removed variable has zero derivative in the polynomial thus obtained since all of the corresponding tensor slices vanish. The uncaptured squared tensor norm is bounded by $r$ times the sum of squared first-slot norms in positions $k+1,\ldots,k_n$. Its upper limit tends to zero as $k\to\infty$.
+
+Match lower tensors of the residual by a polynomial of degree at most $r-1$, as in \cref{prop:generate}. Apply induction to all the lower-degree sequences, passing to a diagonal subsequence. Multiplying approximants by a single spin preserves their error bound and increases their local degree by at most one.
+\end{proof}
+
+\begin{proposition}\label{prop:diff}
+The $L^2(\mu)$ projection of a diffuse $L^2$-bounded polynomial sequence of bounded degree onto polynomials of degree at most $s$, with $s$ fixed, is diffuse.
+\end{proposition}
+\begin{proof}
+Let $p$ be the original sequence and $q$ its projection. On any subsequence apply \cref{lem:localproducts} to $q$ and take a finite approximation $u=\sum_l a_l h_l$ with $\limsup\|q-u\|_2\le\epsilon$. Set $u_0=\sum_l(\E a_l)h_l$. By \cref{lem:localdec} applied to each $(p-u_0)h_l$, we have
+\[
+       \|p-u\|_2^2
+           =\|p-u_0\|_2^2+\|u-u_0\|_2^2+o(1).
+\]
+By orthogonality of $p-q$ to both approximants,
+$\limsup\|q-u_0\|_2\le\epsilon$. Since $u_0$ is diffuse, the reverse estimate in \cref{lem:reverse} gives $\limsup\max_i\|\partial_i q\|_2\le C_s\epsilon$. The result follows.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:four}]
+Condition \eqref{eq:toprow} is necessary for diffuseness by \cref{lem:reverse}. If it holds, realize $T_d f$ with zero lower tensors by a diffuse polynomial $p$ as in that lemma. Then $f$ is $p$ minus its lower-degree projection. Apply \cref{prop:diff}. Finally, the unnormalized variance comparison for the residual of any homogeneous polynomial follows from the lower bound by the top tensor alone and the upper bound from the candidate $p$.
+\end{proof}
+
+
+\section{The size of the fourth cumulant}\label{sec:kappa}
+
+The fourth moment theorem identifies when the fourth cumulant tends to zero. A further comparison is possible even when the cumulant stays away from zero. For a symmetric tensor $T$ of order $d$ denote by $T^{[s]}$ its matrix with $s$ row slots and $d-s$ column slots. Define
+\[
+       B_4(T)=\sum_{s=1}^{d-1} S_4(T^{[s]})^4,\qquad
+       \kappa_4(f)=\E(f-\E f)^4-3(\Var f)^2 .
+\]
+Let $Q_\mu(T)$ be the polynomial with top tensor $T$ orthogonal to lower degrees. It is unique by full support. Only tensors with zero entries at repeated indices are considered here.
+
+\begin{theorem}\label{thm:kappa}
+Let the laws satisfy \eqref{eq:gap}, \eqref{eq:bounds}, \eqref{eq:nonnull} uniformly, and let $T$ range over diffuse symmetric tensors of fixed order $d\ge2$ with $|T|\le1$. Then
+\begin{equation}\label{eq:kappa}
+   c_d B_4(T)-o(1)\ \le\ \kappa_4(Q_\mu(T))\
+                    \le\ C_d B_4(T)+o(1)
+\end{equation}
+with positive finite constants depending only on $d$ and the fixed bounds. The additive errors tend to zero uniformly as the maximum slice norm tends to zero. No relative estimate at vanishing $B_4$ is asserted.
+\end{theorem}
+
+Thus even for strong local interactions, on subsequences with a nonzero fourth cumulant the deterministic contractions from the independent case measure its size up to constants. We prove the comparison by changing the Gaussian inner products in \cref{sec:four}.
+
+\subsection{A calculation with weighted Hermite products}
+In finitely many independent normal coordinates with integer weights $w_i\ge1$ use the orthonormal Hermite products $e_\alpha$ normalized by $\sqrt{\alpha!}$, where $\alpha!=\prod_i\alpha_i!$ and $|\alpha|_w=\sum_i w_i\alpha_i$. Let $V_s$ be the span of those with weighted order $s$. Denote Wick multiplication by
+\[
+    e_\alpha\diamond e_\beta
+          =\sqrt{\frac{(\alpha+\beta)!}{\alpha!\beta!}}\,e_{\alpha+\beta}.
+\]
+For $F\in V_d$ write $L_s(F)$ for the matrix indexed by $|\alpha|_w=s$ and $|\beta|_w=d-s$ with entries
+$\langle F,e_\alpha\diamond e_\beta\rangle$. Then
+\begin{equation}\label{eq:fock}
+  \sum_{s=1}^{d-1} S_4(L_s(F))^4
+     \le\kappa_4(F)
+     \le (1+2^{2d})\sum_{s=1}^{d-1} S_4(L_s(F))^4 .
+\end{equation}
+
+Here are details. Write $M_A$ for Wick multiplication by $A$ and $D^\alpha$ for ordinary partial derivatives. On polynomials we have the two identities
+\[
+  F^2=\sum_{\alpha}
+              \frac{D^\alpha F\diamond D^\alpha F}{\alpha!},
+       \qquad
+  M_F^* M_F=\sum_\alpha
+              \frac{M_{D^\alpha F} M_{D^\alpha F}^*}{\alpha!}.
+\]
+The first follows by multiplying two generating functions
+$\exp(t^\top g-|t|^2/2)$, which gives the generating function at the sum of the parameters times the exponential of their inner product. For the second, the adjoint of $M_{g_i}$ is $D_i$ and $D_i M_{g_j}=M_{g_j}D_i+\1_{\{i=j\}} I$. Moving all the derivatives to the right in two Wick monomials gives the identity by the product rule and bilinearity. We use real coefficients throughout.
+
+For $|\alpha|_w=s$ the coefficients of $D^\alpha F/\sqrt{\alpha!}$ are the row $\alpha$ of $L_s(F)$. Applying the second identity between $F$ and $F$ gives
+\[
+   \|F\diamond F\|_2^2=\sum_{s=0}^d S_4(L_s(F))^4 .
+\]
+Indeed the coefficients of $M_{D^\alpha F/\sqrt{\alpha!}}^* F$ are the inner products of this row with all rows of $L_s(F)$. The endpoints contribute $2\|F\|_2^4$ together. In the first identity the contribution from weight $s$ lies in $V_{2d-2s}$. At $s=0,d$ these contributions are $F\diamond F$ and $\|F\|_2^2$, respectively. For $0<s<d$ the contribution is Wick multiplication applied to the tensor with matrix $L_s(F)^\top L_s(F)$. The map $V_u\otimes V_v\to V_{u+v}$ given by this multiplication has squared norm at most $2^{u+v}$, since its distinct rows are orthogonal with squared norms bounded by the sum of all binomial coefficients of the target multi-index. Squaring and adding the orthogonal components proves \eqref{eq:fock}.
+
+If $S$ maps one weighted coordinate space bijectively to another preserving weights, let $\Gamma_s(S)$ on $V_s$ send a Wick product of linear forms to the Wick product of their images. The assignment is well defined by the monomial basis. When $S$ is orthogonal on each weight, this map is isometric by invariance of the Gaussian generating function. By taking a singular value decomposition separately in each weight,
+\[
+    \|\Gamma_s(S)\|_{\op}\le\max(1,\|S\|_{\op})^s,\qquad
+             \Gamma_s(S)^*=\Gamma_s(S^*) .
+\]
+The same norm estimate applies to the inverse, with $S^{-1}$. The multiplication rule thus gives
+\[
+ L_s(\Gamma_d(S)F)=\Gamma_s(S)L_s(F)\Gamma_{d-s}(S)^\top.
+\]
+Since $S_4(ABC)\le\|A\|_{\op} S_4(B)\|C\|_{\op}$, \eqref{eq:fock} shows that changing the inner products on the coordinates by uniformly bounded factors in both directions changes the fourth cumulant by at most bounded factors. The constants are independent of the number of coordinates.
+
+\subsection{Transferring between two laws}
+Suppose $\mu,\mu'$ both satisfy the hypotheses, enlarging the uniform constants if necessary. Pass to any subsequence where both cumulants converge. By \cref{lem:extract}, recursively on the tensor order, we can approximate $T$ to arbitrary accuracy in $\limsup$ Hilbert--Schmidt norm by finite linear combinations of symmetrized products of bounded diffuse tensors $U$ of orders $s\ge1$ which also satisfy $\rho(U)\to0$ for $s\ge2$. To see this, retain the residual tensor of that lemma as one such factor and decompose its finitely many product approximants one degree lower. The bound $|U\odot V|\le |U|\,|V|$ propagates each approximation. Extract for countably many accuracies. Intermediate deletions of repeated entries make no difference upon final symmetrization and deletion.
+
+Fix one finite approximant and its list of factors. Under either law $Q_\mu(U)$, with the appropriate order understood, is diffuse by \cref{prop:diff} and asymptotically normal along subsequences with converging variances by \cref{thm:four}, or the linear case of \cref{thm:main}. A factor whose variance tends to zero can be taken to have zero limit. The list converges jointly to centered Gaussians after extraction of covariances because each factor has all the vanishing matrix norms by \cref{thm:converse}, and we can apply \cref{thm:main} to linear combinations. In a common representation as in \cref{prop:generate}, we can include all nonvanishing factors as primitive sequences. Each limiting linear Gaussian has weight exactly its assigned order by orthogonality to lower degrees.
+
+For a product $U_1\odot\cdots\odot U_k$ with orders $s_1+\cdots+s_k=d$, the corresponding $Q_\mu$ is the degree-$d$ orthogonal projection of
+\[
+              \frac{\prod_i s_i!}{d!}\prod_{i=1}^k Q_\mu(U_i).
+\]
+The multiplier follows from the top tensor product formula. The projection and the lower-degree remainder are diffuse by \cref{prop:diff}. Include them in the same Gaussian representation. The remainder has weighted orders at most $d-1$, and the projection is orthogonal to all such orders. The limiting projection is therefore exactly the displayed multiple of the Wick product of the limiting linear Gaussians. Indeed every contraction in ordinary Gaussian multiplication strictly decreases the weighted order. The same conclusions hold simultaneously for all the finitely many terms of the approximant.
+
+The linear map between the two lists of limiting Gaussians taking each factor under $\mu$ to its counterpart under $\mu'$ is well defined on their spans, and invertible there with uniform bounds. In each weight this follows by applying
+\[
+          c_s |U|^2\le\|Q_\mu(U)\|_2^2\le C_s |U|^2
+\]
+to every linear combination by \cref{lem:reverse}. Distinct weights are orthogonal. Thus the cumulants of the two limiting projections are comparable by \eqref{eq:fock} and the change-of-coordinates formula. Approximation errors can be sent to zero uniformly by \eqref{eq:mom} and the last display. This proves the comparison for the original subsequential cumulants.
+
+\begin{proof}[Proof of \cref{thm:kappa}]
+Use independent fair signs for $\mu'$. Then $Q_{\mu'}(T)$ is the ordinary multilinear polynomial with coefficients $T_{i_1\cdots i_d}$ on unordered distinct sets. Replacing each of its inputs by an independent standard normal changes the fourth moment by $o(1)$ and preserves the variance. Indeed in a single replacement write the polynomial as $a+b X_i$, with $a,b$ independent of that input. The fourth moment changes by $2\E b^4$ as the first three moments agree. Uniformly throughout the replacements $\E b^4\le C_d(\E b^2)^2$. This follows by the same argument as \eqref{eq:Lp} and \eqref{eq:mom}, using the product Poincar\'e inequality on signs and Gaussians and the ordinary derivative on the latter. The needed squared derivative sum in expectation is bounded by the degree times the squared norm by orthogonality of multilinear monomials. Alternatively, condition on all signs and use the Gaussian fourth moment bound for polynomials, followed by Minkowski and the sign bound. The sum of the squared slice norms is bounded and the maximum vanishes, as required.
+
+On independent normals with all weights one, the square-free polynomial is in $V_d$. For its matrix $L_s$ the rows and columns with repetitions are zero, and the remaining entries are exactly the coefficients on disjoint unordered subsets of sizes $s,d-s$, zero for intersecting ones. Passing to $T^{[s]}$ repeats each such row $s!$ times and each column $(d-s)!$ times. Thus $S_4(T^{[s]})^4=(s!(d-s)!)^2 S_4(L_s)^4$. Now apply \eqref{eq:fock} and the comparison of laws. Uniformity of the additive errors follows by contradiction along subsequences.
+\end{proof}
+
+\subsection{Two criteria using connectivity}\label{sec:motif}
+Here are applications of \cref{thm:four} where the normality criterion has no probability parameters. In both cases we make assumptions \eqref{eq:gap}, \eqref{eq:bounds} and \eqref{eq:nonnull} uniformly, with no symmetry of the spin law. For a degree-$d$ statistic call its residual the result of subtracting its $L^2$ projection onto all polynomials of degree at most $d-1$.
+
+\begin{corollary}\label{cor:connected}
+Let $H$ be a fixed simple hypergraph with $d\ge2$ distinct nonempty edges and no isolated vertices. Place spins on all subsets of $[N]$ having sizes occurring in $H$. Sum $\prod_{e\in H}X_{\phi(e)}$ over injections $\phi$ of the vertices into $[N]$. The standardized residual satisfies the CLT exactly when the intersection graph of the edges of $H$ is connected. Its variance before standardization has order $N^{v(H)}$. The same holds with arbitrary deterministic weights on the injections between two fixed strictly positive constants.
+\end{corollary}
+\begin{proof}
+Write $v=v(H)$ and scale the top tensor by $N^{-v/2}$. Its squared norm is comparable to one since a given set of edges has only a bounded number of representations. The largest squared slice norm is $O(1/N)$ since at least one vertex is specified by a single edge. For each split of the edges into two nonempty lists, let $v_1,v_2$ count the vertices covered by the two lists. Fix the assignment of tensor slots to pattern edges. The maximum row sum of the corresponding nonnegative matrix is $O(N^{v/2-v_1})$, from the free vertex count, and the column bound uses $v_2$. Thus its operator norm is $O(N^{(v-v_1-v_2)/2})$ by the row and column bound. Sum over the bounded number of assignments. If the intersection graph is connected every such exponent is negative. If disconnected take a split into unions of components. Testing the matrix on the normalized indicators of legal images on each side gives a lower bound of constant order, since $v_1+v_2=v$ and the total entry sum is at least $c N^{v/2}$. Apply \cref{thm:four}.
+\end{proof}
+
+The same result holds with occupation indicators $(1+X_i)/2$ since this changes the top tensor by a constant factor. For instance in a network with both dependence and inhomogeneous edge probabilities, the residual of the triangle count has a CLT, while that of the count of pairs of disjoint edges does not.
+
+\begin{corollary}\label{cor:matroid}
+Fix a finite field $\mathbb F_q$ and distinct nonzero linear forms $\ell_1,\ldots,\ell_d$ spanning the dual of $\mathbb F_q^r$, $d\ge2$. Place spins on $G=\mathbb F_q^m$, $N=|G|\to\infty$. Consider
+\[
+             \sum_{z\in G^r}\prod_{j=1}^d X_{\ell_j(z)},
+\]
+where the forms act componentwise. The residual has variance of order $N^r$. After standardization it has a CLT exactly when the vector matroid of the forms is connected, i.e.\ for every nonempty proper $S\subset[d]$,
+\[
+        \dim\operatorname{span}\{\ell_j:j\in S\}
+            +\dim\operatorname{span}\{\ell_j:j\notin S\}>r .
+\]
+\end{corollary}
+\begin{proof}
+Discard coincidences among the images, which only produce lower-degree terms. There are $O(N^{r-1})$ such tuples by distinctness. The full tuple determines $z$, so the scaled top tensor, with factor $N^{-r/2}$, has norm comparable to one. Each squared slice norm is $O(1/N)$ since every form is nonzero. For a list of rank $s$ there are $N^s$ possible image tuples and $N^{r-s}$ completions each before imposing distinctness. The preceding row and column proof applies with ranks in place of the vertex counts, including the lower bound if there is a direct-sum split.
+\end{proof}
+
+For example $z_1,z_1+z_2,z_1+2z_2$ over a field of odd characteristic give a connected matroid. The standardized cubic residual counting three-term progressions therefore has a Gaussian limit even with nonexchangeable dependent spins under the uniform assumptions. A direct sum of two copies gives a non-Gaussian residual. These statements concern the full lower-degree projection. For arbitrary external fields and interactions its coefficients may themselves require computation.
+
+
+\subsection{Three-term progressions without a projection}\label{sec:ap}
+
+For triples one can go further. Let $G$ be any finite abelian group of odd order $N\to\infty$ and assume invariance of the spin law under the simultaneous change of all signs. Define
+\[
+   P=\frac1N\sum_{x\in G,\ h\ne0}X_x X_{x+h}X_{x+2h},\qquad
+     C_{xy}=\E X_x X_y,\qquad
+     t_x=\frac1N\sum_{h\ne0}\left(2 C_{x+h,x+2h}+ C_{x-h,x+h}\right).
+\]
+
+\begin{theorem}\label{thm:ap}
+Under \eqref{eq:gap}, \eqref{eq:bounds} and \eqref{eq:nonnull}, $\Var P\asymp1$, and $\max_x |t_x|\to0$ suffices for the standardized CLT. In particular the CLT holds under translation invariance. Under \eqref{eq:dob} the maximum condition is necessary as well.
+\end{theorem}
+\begin{proof}
+The tensor $T_3P$ has norm comparable to one and largest squared slice norm $O(N^{-1})$. Every pair of positions specifies the remaining position once their roles are given, since two is invertible. Thus the maximum flattening norm is $O(N^{-1/2})$ by the row and column estimate. We have $T_2P=0$ by symmetry, and $T_1P=t$. The two maps $(x,h)\mapsto(x+h,x+2h),(x-h,x+h)$ are bijections on ordered distinct pairs. Hence
+\[
+          \sum_x t_x^2\le (9/N)\tr(C^2)=O(1)
+\]
+by \eqref{eq:gap} for linear functions. This proves the variance statement and sufficiency by \cref{lem:reverse,thm:converse}. In the translation invariant case the $t_x$ are constant.
+
+For necessity order sites by decreasing $|t_x|$, pass to a subsequence of coordinate limits with first absolute limit positive and let $k$ grow slowly as in \cref{thm:global}. The sum of the linear terms $t_x X_x$ on the first $k$ sites has a nondegenerate, non-Gaussian subsequential limit by \eqref{eq:rev} and the subquadratic log Laplace argument following \eqref{eq:tail}. Removing these terms from $P$ leaves a diffuse polynomial with vanishing higher matrix norms and hence Gaussian limits. The two limits are independent. Indeed approximate the first sum by a fixed number of sites with arbitrarily small $L^2$ error by \eqref{eq:gap}, and apply \cref{lem:localdec} to characteristic functions. This proves necessity.
+\end{proof}
+
+A single symmetry can make the test fail. Take $G=\Z/N\Z$ with $N$ tending to infinity through primes above three. Give each pair $\{y,-y\}$, $y\ne0$, the same nonzero Ising coupling $|\beta|<1$ and no other interactions or fields. The origin is independent of the pairs. Then $t_0\to\tanh\beta$ and $t_x=O(1/N)$ uniformly elsewhere. Indeed the reflected term agrees with a coupled pair for every $h$ at zero, while $x+h=-(x+2h)$ has at most one solution at each $x$. Thus the limit includes a single nonzero sign component despite the uniform combinatorial degrees of all sites in the progression system.
+
+
+
+\section{A nonlinear converse and random partition functions}\label{sec:global}
+A different converse works for certain functions of unbounded degree. Assume \eqref{eq:bounds}, \eqref{eq:nonnull} and first \eqref{eq:gap}. For any statistic $f$ put $a_i=\|\partial_i f\|_2$ and $A=(\sum_i a_i^2)^{1/2}$. Consider the hypothesis
+\begin{equation}\label{eq:rowf}
+           \sup_x\bigg(|\partial_i f(x)|+
+                          \sum_j |\partial_{ij} f(x)|\bigg)\le C_0 a_i
+                   \qquad(1\le i\le n).
+\end{equation}
+No sign requirement is made. For necessity we use the Dobrushin condition
+\begin{equation}\label{eq:dob}
+   b=\sup_{x,i}\sum_j|\partial_{ij}V(x)|\le1-\gamma .
+\end{equation}
+It implies \eqref{eq:gap} by the maximum principle in the proof of \cref{thm:main}.
+
+\begin{theorem}\label{thm:global}
+Under \eqref{eq:rowf}, $\sigma^2=\Var f(X)\asymp A^2$ and $D(f)\le C_0\max_i a_i$. Thus $\max_i a_i=o(A)$ implies the CLT for the centered and standardized statistic when $A>0$. Under \eqref{eq:dob} this condition is also necessary. In that case convergence holds in every fixed $W_p$, $1\le p<\infty$.
+\end{theorem}
+\begin{proof}
+The variance upper bound is \eqref{eq:gap}. The proof of \cref{lem:reverse} gives for any statistic
+\[
+ \|Lf\|_2^2\le C_M\left(A^2+\E|\partial^2 f|^2\right).
+\]
+By \eqref{eq:rowf} the last expectation is at most $C_0^2 A^2$. Thus the same proof gives the lower bound. The estimate on $D(f)$ follows from row sums and symmetry.
+
+We give details of the two consequences of \eqref{eq:dob} needed below. Conditional on any pins, the single-site gap is at least $\gamma$ by the same proof as before. For two assignments of pins differing at site $i$, couple the free spins by common uniform random numbers at each update, in a stationary law of the coupled finite chain. For two configurations, choose a single path flipping each discrepancy once, including the changed pin. The sum over free sites of the probabilities of disagreement upon updating that site is at most the sum along the path of the absolute row sums of $B(x)$, where the row at a step is indexed by the site flipped there. Indeed the total variation change at site $j$ upon flipping $i$ is $|A_{ij}|$, bounded by $|B_{ij}|$. Consequently if $H$ counts free discrepancies, stationarity gives $\E H\le b(1+\E H)$, so $\E H\le b/\gamma$.
+
+For a function with deterministic bounds $c_i$ on its single-flip oscillations, expose the free spins in decreasing order of $c_i$. The two conditional means at reveal $i$ differ by at most $c_i(1+\E H)\le c_i/\gamma$, since every remaining site has oscillation at most $c_i$. The conditional Hoeffding bound applied successively gives, for the centered function under any pinning,
+\begin{equation}\label{eq:pin}
+                 \log\E_{\rm pins}\e^{t(g-\E_{\rm pins}g)}
+                             \le C_\gamma t^2\sum_{\rm free}c_i^2 .
+\end{equation}
+Here the values of the pinned variables are fixed in the martingale argument. In particular the standardized statistics in the theorem have uniformly bounded exponential moments at all fixed parameters.
+
+For necessity normalize $A=1$, order $a_i$ decreasingly and take a subsequence on which $a_i\to a_i^\infty$ at each fixed position, with $a_1^\infty>0$. Since $\sum_i(a_i^\infty)^2\le1$, choose $k=k_n\to\infty$ sufficiently slowly that
+\[
+   k a_{k+1}^2\to0,\qquad
+        \sum_{i\le k} a_i^2\longrightarrow\sum_{i\ge1}(a_i^\infty)^2 .
+\]
+One can pad with independent unused signs if necessary. Let $I=\{1,\ldots,k\}$ and $g$ be $f$ with all spins in $I$ fixed to minus one. Then $D(g)\le C_0 a_{k+1}$. Let $h=f-g$. For every $x$,
+\begin{equation}\label{eq:tail}
+ \sum_{j>k}|\partial_j h|^2
+       \le C a_{k+1}\sum_{i\le k} a_i=o(1).
+\end{equation}
+In fact the largest of these derivatives is at most $2C_0 a_{k+1}$. To bound their absolute sum, flip the first $k$ spins successively as needed and use the mixed row bound at each intermediate configuration. This proves \eqref{eq:tail}. By the conditional gap, $h$ is within $o(1)$ in $L^2$ of $h_0=\E[h\mid X_I]$. Its variance is bounded away from zero, by the conditional variance at site one since $\partial_1 h=\partial_1 f$, using \eqref{eq:nonnull}. The same therefore holds for $h_0$.
+
+On $I$ the oscillations of $h_0$ are bounded by $C(a_i+a_{k+1})$. This follows from the direct change in $h$ and the coupling of the free spins just proved, each free discrepancy costing at most $4C_0 a_{k+1}$. After centering, $h_0$ has subsequential limits with strictly positive variance, by \eqref{eq:pin}. Every such limit $H$ satisfies
+\[
+                   \lim_{|t|\to\infty} t^{-2}\log\E\e^{tH}=0 .
+\]
+Indeed fix the first $m_0$ spins. The centered conditional means of $h_0$ are bounded by a constant depending on $m_0$ by the variance bound and the positive probability of each fixed assignment from \eqref{eq:nonnull}. For the residual, \eqref{eq:pin} gives a coefficient of $t^2$ at most $C(\sum_{m_0<i\le k}a_i^2+k a_{k+1}^2)$. First take the subsequential limit, then let $|t|$ increase, and finally take $m_0\to\infty$. The reverse bound is Jensen's inequality. Thus $H$ is non-Gaussian.
+
+The centered $g$ has Gaussian limits, allowing zero variance, by \cref{thm:main} and its bounded variance. For each fixed real $u$ the conditional characteristic function $\E[\exp(iu g)\mid X_I]$ has oscillations at most $C|u|a_{k+1}$ at each site of $I$ by the coupling. Its variance tends to zero by \eqref{eq:gap} since $k a_{k+1}^2\to0$. Thus the limiting centered $g$ is independent of $H$. Their sum cannot be Gaussian by Cram\'er's theorem. This proves necessity.
+\end{proof}
+
+\subsection{Binary random sets with random activities}
+Let $I=(I_i)_{1\le i\le n}$ be inclusion indicators of a random set with a given law $\rho$, and let $p_i(t)=\E_t I_i$ in its exponential tilt by $\exp(t^\top I)$. Write $p_i=p_i(0)$. The law of the spins $X$ is separate from $\rho$. For fixed $\theta_*>0$ suppose that for all $\|t\|_\infty\le\theta_*$,
+\begin{equation}\label{eq:activity}
+            \sum_j |\Cov_t(I_i,I_j)|\le C_1 p_i(t)\qquad(1\le i\le n).
+\end{equation}
+This holds with $C_1=2$ for sets of fixed cardinality having nonpositive pair covariances in every external field, the Rayleigh property. Indeed the rows of their covariance matrix sum to zero.
+
+\begin{corollary}\label{cor:partition}
+For deterministic $|\theta_i|\le\theta_*$ put
+\[
+     f(X)=\log \E_\rho\exp\bigg(\sum_i\theta_i X_i I_i\bigg),
+               \qquad v^2=\sum_i\theta_i^2 p_i^2 .
+\]
+Under \eqref{eq:activity} and the standing gap, interaction and nondegeneracy assumptions, $\Var f\asymp v^2$ and $D(f)\le C\max_i|\theta_i|p_i$. For $v>0$, $\max_i|\theta_i|p_i=o(v)$ suffices for the CLT, and under \eqref{eq:dob} it is necessary.
+\end{corollary}
+\begin{proof}
+Discard terms with $p_i=0$. Integrating the derivatives of $\log p_i(t)$ and using \eqref{eq:activity} gives $p_i(t)\asymp p_i$. Thus $|\partial_i f(x)|\asymp|\theta_i|p_i$. For the mixed derivative integrate the covariance over the rectangle obtained by varying just $t_i,t_j$ between their two values, keeping all other sites at $t_\ell=\theta_\ell x_\ell$. Throughout this rectangle its absolute value is at most a constant times its value in absolute terms at the original corner. Indeed a binary covariance is the determinant of the two-by-two probability table. The changes multiply rows and columns of the table by bounded positive factors bounded away from zero, followed by normalization. Consequently the sum of absolute mixed half-differences is bounded by
+$C|\theta_i|\sum_{j\ne i}|\Cov_t(I_i,I_j)|$. Apply \cref{thm:global}.
+\end{proof}
+
+\paragraph{Spanning trees and squared minors.}
+For vectors $v_i$ spanning $\R^r$ and positive numbers $c_i$, consider
+\[
+     \log\det\left(\sum_i c_i\e^{\theta_i X_i} v_i v_i^\top\right),
+ \qquad p_i=c_i v_i^\top\left(\sum_j c_j v_j v_j^\top\right)^{-1}v_i .
+\]
+By Cauchy--Binet the determinant is a partition function on $r$-element sets with base weights proportional to the squared minors times the product of the $c_i$. Differentiating its logarithm in the log activities gives the displayed $p_i$ at zero. Differentiating once more at any tilt gives for $i\ne j$ the negative of
+$c_i c_j (v_i^\top(\sum_k c_k v_k v_k^\top)^{-1}v_j)^2$
+with the tilted $c$ in place of $c$. Hence \cref{cor:partition} applies. For the reduced incidence matrix of any connected graph this gives the log weighted spanning tree count with $p_i$ equal to the original conductance times effective resistance. No uniformity of the graph or divergence of the variance is required. For example at common fixed positive noise amplitude and unit conductances a complete graph satisfies the CLT, while attaching a single leaf destroys it under \eqref{eq:dob}. Indeed the old inclusion probabilities are $2/n$ on the $n$-vertex complete graph and the pendant edge has inclusion probability one.
+
+\paragraph{Permanents and perfect matchings.}
+For an $N\times N$ array of arbitrary deterministic weights $0<c_-\le c_{ij}\le c_+<\infty$, take a spin for each cell. Then
+\begin{equation}\label{eq:per}
+   f(X)=\log\operatorname{per}(c_{ij}\e^{\theta_{ij}X_{ij}}),\qquad
+              \Var f\asymp N^{-2}\sum_{ij}\theta_{ij}^2 .
+\end{equation}
+The test for the CLT in \cref{cor:partition} is $\max_{ij}|\theta_{ij}|=o((\sum_{ij}\theta_{ij}^2)^{1/2})$. In particular when all amplitudes are equal and nonzero, the standardized $W_2$ and Kolmogorov errors are $O(1/N)$ under \eqref{eq:sharp} or \cref{thm:sharper}.
+
+To prove this, take permutations with probabilities proportional to the product of the selected weights. At every tilt each weight is between fixed positive constants. On every square submatrix of side $m$, the probability of choosing an individual cell is between $c/m$ and $C/m$, since swapping the columns assigned to two rows gives a bijection with bounded weight ratio. Compare perfect matchings on two square submatrices with the same rows and column sets differing in one element. Couple the rows assigned to the two exceptional columns by a maximal coupling. They agree with probability at least $c$. If they agree the remaining matchings can be identical. If they differ the two smaller remaining problems have identical columns and row sets differing by one element. Repeat with roles reversed. The number of stages has a geometric tail, so the expected size of the symmetric difference of the matchings is bounded. A matching conditional on containing a prescribed cell can now be coupled to an unconditional one at bounded expected cost: first expose the chosen column in the prescribed row of the latter matching, then apply the preceding construction. Thus
+\[
+ \sum_j |\Cov_t(I_i,I_j)|
+        =p_i(t)\sum_j |\PP_t(I_j=1\mid I_i=1)-p_j(t)|
+             \le C p_i(t)
+\]
+where $i,j$ now index cells. This proves \eqref{eq:per} and the claims. The argument also works for the sum of weights of perfect matchings of the complete graph on $2N$ vertices. After coupling the partners of the two exceptional vertices the same two smaller problems have vertex sets differing by one vertex. To compare probabilities for partners $v,w$ of a vertex $u$, interchange $v,w$ in the matching, changing at most two edges.
+
+\section{Stability under small exceptional sets}\label{sec:weak}
+
+In applications to a single phase, the following version can be useful. It imposes a gap up to an error smaller than every inverse power of the number of sites. Keep the uniform assumptions \eqref{eq:bounds}, \eqref{eq:nonnull}, and replace \eqref{eq:gap} by
+\begin{equation}\label{eq:weak}
+ \lambda\Var_\mu u\le \E u L u+\epsilon_n\|u\|_\infty^2
+     \qquad\text{for every }u,\qquad
+           n^a\epsilon_n\longrightarrow0\quad\text{for every fixed }a.
+\end{equation}
+
+\begin{theorem}\label{thm:weak}
+Under \eqref{eq:weak} in place of \eqref{eq:gap}, the conclusions of \cref{thm:converse,thm:four,thm:kappa} still hold, as do the norm comparisons in \cref{lem:reverse}. More generally, if $\|f\|_\infty$ is polynomially bounded in $n$, $f$ has mean zero and variance one, and $D(f)\to0$, then $f$ tends to the standard Gaussian in $W_2$.
+\end{theorem}
+\begin{proof}
+The reverse derivative estimate in \cref{lem:reverse} uses no gap. Applied repeatedly, each $|T_j f|$ is bounded by $C_d\|f\|_2$. For a polynomial of degree at most $d$ there is a polynomial bound $\|f\|_\infty\le C_d n^{C_d}\|f\|_2$. Indeed its highest monomial coefficients are bounded by these estimates. Subtract the sum of the top monomials, bounding its supremum by their absolute sum, and repeat at lower degrees. This absorbs the exceptional term in \eqref{eq:weak} on such polynomials (subtract the mean first). It proves the ordinary gap estimate on each fixed degree. It also applies to powers in the dyadic argument of \eqref{eq:Lp} and to the matrix entries used in \cref{lem:matrix}. In \cref{lem:localdec} the residual covariance estimate becomes $O(\e^{-\lambda T})+o(1)$ by integrating \eqref{eq:weak} for $P_s a$, which stays bounded. All algebraic and projection arguments are then unchanged once the CLT assertion is established.
+
+For the general statistic in the theorem, $F_t=P_t f$ is bounded in supremum norm by a fixed polynomial in $n$. By \cref{lem:prop}, $d_t\to0$ uniformly on each fixed $[0,T]$. In \cref{lem:local}, all functions to which we applied \eqref{eq:gap} have polynomially bounded suprema, including the truncated distance and the length $R_t$. Hence $v_t^2+J_t(8d_t)\to0$ uniformly on $[0,T]$ by \eqref{eq:weak}. Moreover $\E F_T^2\le\e^{-2\lambda T}+o(1)$ by integration.
+
+Here a direct characteristic function argument suffices. Put $Q_t=\E R_t^2$, $B_t=1-\E F_t^2$ so $B'_t=2Q_t$ and $\int_0^\infty Q_t\,\rd t=1/2$. For a fixed $u\in\R$ differentiate
+\[
+               \e^{-u^2 B_t/2}\E\e^{iu F_t}.
+\]
+Using the Dirichlet form on the two endpoints of each jump, and Taylor expansion of the exponential, the absolute derivative is at most
+\[
+         C_u\left(\E|R_t^2-Q_t|+
+                       \eta Q_t+J_t(\eta)\right)\qquad(0<\eta<1).
+\]
+Indeed the difference of the two first derivatives times the displacement can be replaced by the second derivative at the initial point times squared displacement, at cost $C_u |z|^2\min(1,|z|)$ for displacement $z$. Also $\E|R_t^2-Q_t|\le C v_t\sqrt{Q_t}$. Integrate through $T$, let $n$ tend to infinity, then $\eta$ decrease to zero and $T$ increase to infinity. The resulting characteristic function is standard Gaussian. Equality of second moments gives $W_2$ convergence.
+\end{proof}
+
+\subsection{Restriction to a phase}
+Let $V$ now be any potential on the whole cube satisfying \eqref{eq:bounds} and \eqref{eq:nonnull}. Take a region $\Omega$ and let $\mu$ be the restriction of weights $\exp V$ to $\Omega$, renormalized. Assume that
+\begin{equation}\label{eq:boundary}
+     \mu\{x\in\Omega:\ x^i\notin\Omega\text{ for some }i\}
+                         \le\epsilon_n,
+\end{equation}
+with the smallness in \eqref{eq:weak}. Use the rates $q_i$ from $V$ on the full cube and set
+\[
+     \mathcal E(u,u)=\tfrac12\sum_i\E_\mu q_i(\Delta_i u)^2 .
+\]
+Assume \eqref{eq:weak} with $\mathcal E(u,u)$ replacing $\E u L u$. An estimate with the reflecting Dirichlet form (dropping edges leaving $\Omega$) suffices as well. All polynomials and derivatives are on the ambient cube.
+
+\begin{corollary}\label{cor:phase}
+The conclusions of \cref{thm:weak} hold for $\mu$.
+\end{corollary}
+\begin{proof}
+For functions bounded by a fixed polynomial in $n$, all endpoint reversals, generator integrations by parts and single-site conditional identities incur an error smaller than every inverse polynomial. Indeed the exact identities hold on edges with both endpoints in $\Omega$, and the remaining terms are bounded using \eqref{eq:boundary}, with at most $n$ choices of an edge direction per state. More explicitly
+\[
+   |\E_\mu u L v-\mathcal E(u,v)|
+       \le 4n\epsilon_n\|u\|_\infty\|v\|_\infty
+\]
+where $\mathcal E(u,v)$ is the polarized expression. Also
+$|\mathcal E(u,v)-\sum_i\E_\mu d_i\partial_i u\partial_i v|$
+satisfies the same estimate by the binary calculation on interior edges.
+
+We verify the polynomial supremum bound before using these errors. With probability $1-o(1)$ a draw from $\mu$ has its whole Hamming ball of any fixed radius $d$ inside $\Omega$. To see this, count paths of length at most $d$ to the first inside boundary point, reversing their interior segments, using at most $\sum_{j=0}^d n^j$ choices and a density ratio at most $\exp(2dK_0)$. The same counting shows that the integral over such deep points of the sum of squared values of a polynomial on their radius-$d$ ball is at most $C_d n^d\|f\|_2^2$. Hence some such ball has every value bounded by $C_d n^{d/2}\|f\|_2$. A multilinear polynomial of degree at most $d$ can be expanded in indicators of coordinates differing from the center of this ball. Its coefficients are alternating sums of at most $2^d$ values on the ball. This proves the required supremum bound, as well as uniqueness of its ambient representative in each fixed degree for large $n$.
+
+The reverse estimate now follows by the induction of \cref{lem:reverse} applied to centered normalized polynomials with the preceding negligible errors. In detail, writing $D_1^2=\sum_i\E_\mu w_i^2$, after normalization it gives $\|Lf\|_2^2\le C_d D_1^2+o(1)$ by induction and $cD_1^2\le\|Lf\|_2+o(1)$, whence $D_1=O(1)$. All other polynomial estimates in the proof of \cref{thm:weak} apply. For the heat argument use the full-cube semigroup generated by $-L$ from $V$. On each fixed time interval the supremum bounds persist by the Markov property, so all the averaged inequalities in \cref{lem:local,lem:prop} used for the growth estimate acquire only negligible additive errors. The same is true for \cref{lem:localdec}, including the change $X\mapsto X^i$ on interior edges. Finally $B_t'=2Q_t+o(1)$ uniformly on fixed time intervals and $\int_0^T Q_t\,\rd t\le1/2+o(1)$ by the approximate Dirichlet identity. These finite-interval estimates suffice for the characteristic function proof. All remaining arguments concern finite polynomial degrees and pass unchanged.
+\end{proof}
+
+
+\section{Boundaries of the results}\label{sec:examples}
+
+\subsection{A linear rate can fail even for a sum}
+The exponent in the general part of \cref{thm:main} must depend on the hypotheses. In fact there is no universal positive exponent valid for all fixed spectral gaps, even with bounded interaction strength and on trees. Let $B\ge2$ be a fixed integer, and use the zero-field ferromagnetic Ising law on a complete rooted $B$-ary tree of height $h$, with free boundary, coupling $\beta$ and $\theta=\tanh\beta>0$. Assume $B\theta^2<1$. The uniform spectral gap follows from \cite[Theorem 4.1]{MSW}. All other bounds in \eqref{eq:bounds} and \eqref{eq:nonnull} are immediate.
+
+Let $f$ be the sum of the $N=B^h$ leaves divided by $\sqrt N$. Then $D(f)=N^{-1/2}$, $\Var f\asymp1$, and the sixth moment is bounded by \cref{lem:reverse}. We claim
+\begin{equation}\label{eq:tree}
+            W_2(f,Z_f)\ge c(B\theta^2)^{2h}.
+\end{equation}
+Indeed take the root to be a fair sign and pass it down each edge multiplied by an independent sign of expectation $\theta$. This gives the tree law by factorization. For four leaves, allowing repetitions, pair them by two edge-disjoint paths. Such a pairing exists by carrying an unpaired endpoint up each subtree and pairing the waiting ends at each vertex. The four-point moment is the product of the two correlations for this pairing. In the joint fourth cumulant the other two pairings therefore contribute with negative signs. Every correlation between leaves is at least $\theta^{2h}$. Summing gives $\kappa_4(f)\le-2N^2\theta^{4h}$. By Cauchy--Schwarz and the sixth moment bound the absolute fourth-moment discrepancy is at most $C W_2(f,Z_f)$, proving \eqref{eq:tree}. Taking $B\theta^2$ sufficiently close to one defeats any prescribed exponent. The parameter can then be held fixed as $h$ increases. The example involves only a linear statistic. The slow Gaussian approximation comes from the dependence between leaves.
+
+\subsection{The hypotheses test different phenomena}
+In each of the first three examples consider the standardized total spin, omitting a single distinguished spin in the second example. The statistic is linear with $D$ tending to zero, yet the CLT fails.
+\begin{enumerate}
+\item Without the gap, the Curie--Weiss model with log density $\beta S^2/(2n)$ up to a constant, $S=\sum_i X_i$, $\beta>1$ fixed, has two macroscopic phases. Indeed by the binomial formula the exponential rate of the mass at $S/n=x$ is, up to an additive constant, $\beta x^2/2-I(x)$ with $I(x)=((1+x)\log(1+x)+(1-x)\log(1-x))/2$. The strict maxima are the two nonzero solutions of $x=\tanh(\beta x)$. Uniform logarithmic binomial errors of order $O(\log n)$ give concentration at these points with equal limiting probabilities. The second row bound is finite and $j_*=0$.
+\item The second-difference row bound matters even when $j_*=0$. Give a star with $n$ leaves Hamiltonian in the exponent $a X_0 S/\sqrt n$, where $S$ sums the leaves and $a\ne0$ is fixed. Given $X_0$, the leaves are independent with means $X_0\tanh(a/\sqrt n)$. Thus $S/\sqrt n$ tends to an equal mixture of two unit Gaussians with means $\pm a$. To verify the gap, let $g_0=\E[g\mid X_0]$. The variance of $g-g_0$ is bounded by the sum of the leaf energies by conditional independence. Also
+\[
+ \|(I-\E_0)g_0\|_2^2
+       =\Var(g_0)\,\E\sech^2(a S/\sqrt n)
+                    \ge c_a\Var(g_0)
+\]
+where $\E_0$ averages the center given the leaves. This follows from the uniform second moment of $S/\sqrt n$. The left side is bounded by twice the center energy plus $2\|g-g_0\|_2^2$, proving \eqref{eq:gap}. Here the conditional field at the center is allowed to be large, as in \cref{thm:main}.
+\item For the third-difference bound, tilt independent fair signs by $\exp(\cos(S/\sqrt n))$. The bounded density ratio gives a uniform gap by comparing variances and edge energies. The second-difference row bound is uniform by two integrations, but the third absolute row sum is of order $\sqrt n$ at some configurations by three integrations. The limiting law of $S/\sqrt n$ is a normal tilted by the same nonconstant weight, hence nonnormal.
+\end{enumerate}
+Even at independent inputs, a single sign and the centered square of a normalized sum of signs show respectively why the diagonal and the mixed terms of \eqref{eq:D} are needed. Without \eqref{eq:nonnull}, reverse estimates fail already for a single sign whose variance tends to zero.
+
+Finally, to see that the fourth moment can be misleading for mixtures of orders, put $Y_t=G+t(G^3-3G)$ for a standard Gaussian $G$. The derivative of its fourth cumulant at zero is $24$, and the leading coefficient as a polynomial in $t$ is positive, since $\E(G^3-3G)^4=3348$ and $\E(G^3-3G)^2=6$. There is a nonzero negative root. For that root $Y_t$ is nonnormal by the exponential-square test. Replacing $G$ by normalized independent sign sums and standardizing gives a diffuse cubic sequence with fourth moment tending to three and nonnormal limit.
+
+
+\section{Comparison with earlier work}
+
+\paragraph{Normal approximation.}
+The signed matrix combines ideas from the resampling method and the second order Poincar\'e inequality of Chatterjee \cite{Cha,Cha2}. In a companion manuscript \cite{Heat} a random matrix of disjoint exchanges controls nonlinear statistics of independent inputs and independent permutations. For independent signs a resampling difference can be zero, and its mixed difference is a half-difference times the corresponding two sign changes. In particular, on independent fair signs the two matrix tests are comparable. The easy direction uses diagonal multipliers and the diagonal bound. In the other direction condition on the signs and average the independent replacement indicators, which are Bernoulli with parameter $1/2$. After conjugating by the original signs the off-diagonal entries recover the mixed half-differences, and the diagonal is recovered up to signs, at cost at most a constant by the triangle inequality. With dependent inputs these independent exchanges usually destroy stationarity. Equations \eqref{eq:w}--\eqref{eq:NN} address this issue.
+
+For projections on the cube, Fang, Xie and Zhao \cite{FXZ} use a martingale embedding, a Poincar\'e inequality and estimates involving two- and three-point functions, with applications including spin glasses. We allow arbitrary functions but require the log-density bounds \eqref{eq:bounds}. For example a dense matrix with entries of order $n^{-1/2}$ need not satisfy the absolute row bound even when its spectral norm is bounded. For concentration of Ising polynomials, see Daskalakis, Dikkala and Kamath \cite{DDK} and Adamczak, Kotowski, Polaczyk and Strzelecki \cite{AKPS}. Expected derivatives of polynomials have an important role in such bounds. In the present proofs we need both norm comparison directions and a matrix-valued fourth moment estimate.
+
+\paragraph{Polynomials and fourth moments.}
+For independent variables, de Jong \cite{DJ89,DJ90} proved a fourth moment CLT. In particular \cite[Corollary 3.2.6]{DJ89} gives a singular value criterion for scalar homogeneous multilinear forms under its moment assumptions. For Rademacher chaos see D\"obler and Krokowski \cite{DK}. For independent inputs of small influences, Gaussian comparison has been developed by Mossel, O'Donnell and Oleszkiewicz \cite{MOO} and Nourdin, Peccati and Reinert \cite{NPR}, among others. The fixed Wiener chaos theorem is due to Nualart and Peccati \cite{NP}. The Markov generator approach of \cite{Ledoux,ACP} gives the fourth moment calculation once the weighted Gaussian limit is known. In general the orthogonal polynomial under the original law is not an eigenfunction of the single-site generator. Already for a linear polynomial the conditional means $T_i$ in that generator can be nonlinear.
+
+The Gaussian closure and decomposition arguments have significant precedents. Herry, Malicet and Poly \cite{HMP} study polynomial limits for i.i.d.\ entries including Gaussian closure. The product extraction and grading in \cite{Jones,Assaad} are particularly close to the arguments of \cref{sec:extract}. Here the primitive normal approximation uses the interacting law, and there is no exact orthogonal grading by expected derivatives. For instance, products of two centered spins can have nonzero covariance with a centered single spin. This is why the proof uses a bounded isomorphism, proves the projection property separately and orthogonalizes the primitive limits by degree. Under the hypotheses of \cref{thm:four}, the top-tensor test for a residual is independent of these lower-degree correlations.
+
+\paragraph{Examples.}
+For independent random graphs, orthogonal graph statistics have a classical theory, including the role of connected factors \cite{Janson}. For independent random subsets and arithmetic progressions see \cite{BSS,SS}. Recent results in exponential random graph models include conditional two-star counts \cite{FLSW} and fluctuations of fixed subgraph counts \cite{LLL}. The projection in \cref{cor:connected} is onto \emph{all} lower degrees. A conditional CLT given the edge count alone requires a separate argument. The covariance test \eqref{eq:activity} includes the Rayleigh condition of \cite{CW}. There is also a large literature on random permanents. For example \cite{RW} treats rectangular arrays with independent identically distributed columns and a prescribed within-column correlation structure. Our example uses a square array, arbitrary bounded positive base weights and binary multiplicative perturbations that may be dependent across both rows and columns. The claims here are the mathematical implications proved in this paper. No exhaustive priority claim is intended.
+
+\input{heatappendix.frag}
+
+\begin{thebibliography}{99}
+\bibitem{AKPS} R. Adamczak, M. Kotowski, B. Polaczyk and M. Strzelecki. A note on concentration for polynomials in the Ising model. \arx{1809.03187}.
+\bibitem{Assaad} O. J. Assaad. Weak limits of multiple Wiener integrals: representation, extraction, and realization. \arx{2608.12492}.
+\bibitem{ACP} E. Azmoodeh, S. Campese and G. Poly. Fourth moment theorems for Markov diffusion generators. \arx{1305.5469}.
+\bibitem{BSS} R. Berkowitz, A. Sah and M. Sawhney. Number of arithmetic progressions in dense random subsets of $\Z/n\Z$. \arx{1907.11807}.
+\bibitem{BB} K. Bo{\l}botowski and G. Bouchitt\'e. Sharp inequalities between Zolotarev and Wasserstein distances in $\mathrm P_2(\R^d)$. \arx{2511.00232}.
+\bibitem{Cha} S. Chatterjee. A new method of normal approximation. \arx{math/0611213}.
+\bibitem{Cha2} S. Chatterjee. Fluctuations of eigenvalues and second order Poincar\'e inequalities. \arx{0705.1224}.
+\bibitem{CW} Y.-B. Choe and D. G. Wagner. Rayleigh matroids. \arx{math/0307096}.
+\bibitem{DDK} C. Daskalakis, N. Dikkala and G. Kamath. Concentration of multilinear functions of the Ising model with applications to network data. \arx{1710.04170}.
+\bibitem{DJ89} P. de Jong. \href{https://ir.cwi.nl/pub/13187/13187D.pdf}{\emph{Central limit theorems for generalized multilinear forms}}. CWI Tract 61, 1989.
+\bibitem{DJ90} P. de Jong. A central limit theorem for generalized multilinear forms. \emph{J. Multivariate Anal.} \textbf{34} (1990), 275--289. \doi{10.1016/0047-259X(90)90040-O}.
+\bibitem{DK} C. D\"obler and K. Krokowski. On the fourth moment condition for Rademacher chaos. \arx{1706.00751}.
+\bibitem{FLSW} X. Fang, S.-H. Liu, Z. Su and X. Wang. Conditional central limit theorems for exponential random graphs. \arx{2506.15159}.
+\bibitem{FXZ} X. Fang, Y. Xie and Y.-K. Zhao. Central limit theorem for high temperature spin models via martingale embedding. \arx{2511.06196}.
+\bibitem{HMP} R. Herry, D. Malicet and G. Poly. Limit distributions for polynomials with independent and identically distributed entries. \arx{2412.06749}.
+\bibitem{Janson} S. Janson. Orthogonal decompositions and functional limit theorems for random graph statistics. \emph{Mem. Amer. Math. Soc.} \textbf{111} (1994), no.~534.
+\bibitem{Jones} C. Jones. Regularity lemma for Gaussian polynomials. \arx{2610.16180}.
+\bibitem{Ledoux} M. Ledoux. Chaos of a Markov operator and the fourth moment condition. \arx{1210.7587}.
+\bibitem{LLL} H.-L. Liu, S.-H. Liu and D. Lu. Fluctuations of subgraph counts in exponential random graphs. \arx{2610.28078}.
+\bibitem{MSW} F. Martinelli, A. Sinclair and D. Weitz. Glauber dynamics on trees: boundary conditions and mixing time. \arx{math/0307336}.
+\bibitem{MOO} E. Mossel, R. O'Donnell and K. Oleszkiewicz. Noise stability of functions with low influences. Invariance and optimality. \arx{math/0503503}.
+\bibitem{NPR} I. Nourdin, G. Peccati and G. Reinert. Invariance principles for homogeneous sums. Universality of Gaussian Wiener chaos. \arx{0904.1153}.
+\bibitem{NP} D. Nualart and G. Peccati. Central limit theorems for sequences of multiple stochastic integrals. \arx{math/0503598}.
+\bibitem{RW} G. A. Rempa{\l}a and J. Weso{\l}owski. \href{https://pages.mini.pw.edu.pl/~wesolowskij/publikacje/2002RemWesJTP.pdf}{Central limit theorems for random permanents with correlation structure}. \emph{J. Theoret. Probab.} \textbf{15} (2002), no.~1.
+\bibitem{SS} A. Sah and M. Sawhney. Local limit theorems for subgraph counts. \arx{2006.11369}.
+\bibitem{Villani} C. Villani. \emph{Topics in Optimal Transportation}. American Mathematical Society, 2003.
+\bibitem{Heat} Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains. Companion research draft.
+\end{thebibliography}
+\end{document}

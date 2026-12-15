@@ -1,0 +1,402 @@
+\input{pre}
+\title[Gaussian approximation by a matrix of exchanges]{Gaussian approximation by a matrix of exchanges\\and a heat flow on reversible chains}
+\hypersetup{pdftitle={Gaussian approximation by a matrix of exchanges and a heat flow on reversible chains}}
+\newcommand{\Mat}{\mathsf B}
+\newcommand{\de}{\Delta}
+\newcommand{\pr}{\mathcal R}
+\newcommand{\sw}{\mathcal S}
+\newcommand{\ha}{\mathcal H}
+\newcommand{\la}{\mathcal L}
+\newcommand{\ga}{\gamma}
+\newcommand{\va}{\mathcal V}
+\newcommand{\grad}{\nabla}
+\newcommand{\dt}{\,\mathrm dt}
+\begin{document}
+\begin{abstract}
+For a statistic of independent random elements and independent uniform permutations, form a matrix of changes under one and two exchanges, using random disjoint pairs within permutations. Its root mean square operator norm bounds the quadratic Wasserstein error in Gaussian approximation and the Kolmogorov error times the standard deviation. For $m$ outputs stack the matrices and multiply the transport bound by $\sqrt m$. This dimension dependence is optimal and the covariance may be singular. The proof gives a more general result for reversible chains. It uses fluctuations of the square root of the local covariance along the heat flow and a Lindeberg condition on jumps. The transport argument uses an optimal coupling only to choose a smooth test, then allocates different amounts of smoothing to different directions.
+\end{abstract}
+\maketitle
+
+\section{A single matrix}
+Let $X$ consist of independent random elements on arbitrary spaces and independent uniform permutations, all mutually independent. In each permutation pair the positions uniformly at random, leaving one unpaired if necessary. The pairings are independent of $X$ and of one another. The set $\pr$ of exchanges consists of the corresponding transpositions of the images and one replacement by an independent copy for each other input. Use the same copies throughout. Write $X^e$ and $X^{eh}$ for the results of one or two exchanges. Form the symmetric matrix
+\begin{equation}\label{eq:mat}
+ \begin{split}
+   \Mat(f)_{ee}&=f(X)-f(X^e),\\
+   \Mat(f)_{eh}&=f(X)-f(X^e)-f(X^h)+f(X^{eh}),\quad e\ne h,\quad e,h\in\pr .
+ \end{split}
+\end{equation}
+For $F=(f_1,\ldots,f_m)$ stack the matrices vertically into a single operator $\Mat(F)$ and set
+\[
+      D(F)=\left(\E\|\Mat(F)\|_{\op}^2\right)^{1/2}
+        =\left(\E\left\|\sum_i\Mat(f_i)^2\right\|_{\op}\right)^{1/2}.
+\]
+Let $Z_F$ have the Gaussian law with the mean and covariance of $F(X)$. Use Euclidean cost in $W_2$, with the square root taken, and write $\dk$ for Kolmogorov distance.
+
+\begin{theorem}\label{thm:main}
+For every square-integrable statistic, with an absolute constant $C$,
+\begin{align}
+          W_2(F(X), Z_F)&\le C\sqrt m\,D(F).
+                                                 \label{eq:main}\\
+ \intertext{For a real statistic with standard deviation $\sigma$,}
+          \sigma\,\dk(f(X), Z_f)&\le C D(f).
+                                                 \label{eq:kol}
+\end{align}
+There are no restrictions on the covariance or on the order of interactions in the statistic.
+\end{theorem}
+
+In particular $D(f)=o(\sigma)$ implies a central limit theorem. For $m$ independent fair signs as the output vector one has $D\le2$, while $W_2$ is a positive constant times $\sqrt m$ by additivity of squared cost on products. In one dimension the normalized sum of $n$ signs has $D\le 2/\sqrt n$ and both errors of order $1/\sqrt n$, by the largest atom and the Gaussian mass between lattice points.
+
+The signs of the mixed differences matter. For independent fair sign vectors $\xi,\eta$ of length $n$ and an orthogonal matrix $O$, set $f=\xi^\top O\eta$. The mixed block has operator norm at most four by diagonal multiplication of $O$ on both sides. The largest diagonal entry in absolute value has $L^2$ norm $O(\sqrt{\log(2n)})$ by a sub-Gaussian union bound. Since $\sigma=\sqrt n$, this proves the CLT. For $|O_{ij}|=1/\sqrt n$, taking absolute values entry by entry instead gives a norm of order $\sqrt n$. Special quadratic-form methods give finer results for this example.
+
+The scalar condition is sufficient. A statistic depending on just one input could itself be Gaussian, with $D$ comparable to $\sigma$. Small individual jumps alone are also insufficient. For $f=n^{-1/2}|\sum_i\xi_i|$ every jump is at most $2/\sqrt n$ but the limiting law is folded normal.
+
+\subsection{Relation to other bounds}
+The two ingredients of \eqref{eq:mat} draw on Chatterjee's replacement calculus \cite{Cha} and operator norm bounds in second-order Poincar\'e inequalities \cite{Cha2}. First and mixed differences are central also in \cite{LRP,Duer,Dob}. A Kolmogorov estimate meaningful at second moments already appears in \cite{SZ}. For transport by exchangeable pairs see Bonis \cite{Bon} and Fang and Koike \cite{FK}. In particular \cite[Theorem 7.1]{FK} treats a general antisymmetric regression. A direct substitution can entail conditional products of higher moment order. For independent sums, covariance-insensitive dimension bounds have important precedents, including \cite{FS,Ru}. The assertion here concerns arbitrary nonlinear functions and charges the spectral norm of the signed differences on one common background. A companion paper, \emph{Normal approximation by disjoint exchanges}, gives more detailed comparisons, higher-order transport bounds, quantile and Laplace estimates, and applications. Here we concentrate on the second moment, its dependence on the output dimension and a general criterion using the heat flow.
+
+\section{Reversible chains}
+Take a finite irreducible continuous-time reversible Markov chain with stationary law $\pi$. Write its generator and semigroup as
+\[
+       Lf(x)=2\sum_y r(x,y)(f(y)-f(x)),\qquad P_t=\exp(tL),
+\]
+and set the time scale so the spectral gap is at least one. All expectations use $X\sim\pi$. For a centered $\R^m$-valued statistic $F$ put
+\[
+ F_t=P_t F,\quad z_y=F_t(X)-F_t(y),\quad
+ R_t=\left(\sum_y r(X,y) z_y z_y^\top\right)^{1/2},\quad Q_t=\E R_t^2 .
+\]
+Thus $2R_t^2$ is the conditional instantaneous covariance of the changes of $F_t$. For $a>0$ put
+\begin{equation}\label{eq:heat-test}
+ \begin{split}
+ \va^2&=\int_0^\infty (1+t^{-1/2})\E\|R_t-\E R_t\|_{\HS}^2\dt,\\
+ \la(a)^2&=\int_0^\infty\E\sum_y r(X,y)|z_y|^2\1_{\{|z_y|>a\}}\dt .
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{thm:heat}
+In this setting
+\begin{equation}\label{eq:heat}
+       W_2(F(X),Z_F)\le C\inf_{a>0}
+                         \big(\va+\sqrt m\,a+\la(a)\big).
+\end{equation}
+For a chain on a homogeneous space as specified below, $\va$ may be replaced by
+$\sup_{t\ge0}(\E\|R_t-\E R_t\|_{\HS}^2)^{1/2}$
+and $\la(a)$ by twice the corresponding root mean square jump energy at time zero above $a/4$.
+\end{theorem}
+
+For example, if $-LF=F$, then $R_t=e^{-t}R_0$ and the two integral tests are bounded by constant multiples of the corresponding tests at time zero. In this case also $\E R_0^2=\Cov F$. The test is sensitive to the square root of a matrix even at degenerate covariances.
+
+\paragraph{Homogeneous chains.}
+We use this term here when the transitions can be listed as $y=T_e X$ with fixed weights $r_e$, the $T_e$ being permutations of the state space preserving $\pi$, commuting with $P_t$ and occurring together with their inverses at equal rates. The transformations need not commute with one another. Use $\de_e=I-T_e$ on functions, that is, $\de_e f(x)=f(x)-f(T_e x)$. For example a symmetric conjugacy-invariant walk acting transitively on a finite homogeneous space has this property. Form the rectangular matrix
+\begin{equation}\label{eq:fullJ}
+        J(F)_{(i,h),e}=\sqrt{r_e r_h}\,\de_h\de_e f_i(X).
+\end{equation}
+Let $s_j$ denote singular values in nonincreasing order with zeros appended as necessary.
+
+\begin{corollary}\label{cor:homog}
+For a homogeneous chain and any $a>0$,
+\begin{equation}\label{eq:hom}
+ W_2(F(X),Z_F)\le C\left[
+     \left(\E\sum_{j\le m}s_j(J(F))^2\right)^{1/2}
+     +\sqrt m\,a+
+     \left(\E\sum_e r_e|\de_e F|^2\1_{\{|\de_e F|>a\}}\right)^{1/2}
+                         \right].
+\end{equation}
+\end{corollary}
+The deterministic weights in \eqref{eq:fullJ} allow all directions, including overlaps. We will see that in permutation and product spaces one random collection of disjoint directions suffices to bound both tests.
+
+
+\section{Transport along the heat flow}
+We prove \cref{thm:heat}. Write $\Sigma=\Cov F(X)$ and
+\[
+     A_t=\Sigma-\Cov F_t(X), \qquad U_t=A_t+a^2 I.
+\]
+The Dirichlet form is $-\E f Lg=\E\sum_y r(X,y)(f(X)-f(y))(g(X)-g(y))$. It gives
+\begin{equation}\label{eq:spec}
+        A'_t=2Q_t,\qquad
+        A_t\succeq(e^{2t}-1)Q_t,\qquad
+        A_t\succeq(e^t-1)Q_{t/2}.
+\end{equation}
+The second assertion follows in any direction by spectral expansion, since $e^{2t\lambda}-1\ge\lambda(e^{2t}-1)$ for $\lambda\ge1$. The third follows by monotonicity of $A_t$ and the second at half time.
+
+\subsection{A test with small gradient}
+For any square-integrable laws in $\R^m$ let $(Y,Z)$ be an optimal quadratic coupling and $w=\||Y-Z|\|_2$. There exists a function $h$ such that
+\begin{equation}\label{eq:mid}
+  \Lip(\grad h)\le2,\qquad
+     \E h(Y)-\E h(Z)\ge w^2/2,\qquad
+     \big\||\grad h(Z)|\big\|_2\le2w .
+\end{equation}
+Indeed, by the convex potential characterization of optimal quadratic transport \cite{Villani}, $Y\in\partial\phi(Z)$ almost surely for some proper closed convex $\phi$. Put $b=(\phi+|\cdot|^2/2)^*$, where $*$ denotes the convex conjugate. Its gradient $B$ sends $u$ to the unique maximizer of $u\cdot v-\phi(v)-|v|^2/2$. Monotonicity gives $|B(u)-B(v)|^2\le(u-v)\cdot(B(u)-B(v))$, so $2B-I$ is $1$-Lipschitz. Thus
+\[
+       h(x)=|x|^2-b(2x),\qquad \grad h((Y+Z)/2)=Y-Z
+\]
+has the required gradient bounds. Integrating along the segment from $Z$ to $Y$ gives the middle inequality of \eqref{eq:mid}, since the integrand loses at most $2|s-1/2||Y-Z|^2$ at fraction $s$ of the segment. Related comparisons between quadratic transport and tests with Lipschitz gradient appear in \cite{BB}. We need the last estimate of \eqref{eq:mid} as well.
+
+Let $\xi$ be an independent standard Gaussian vector and choose
+\[
+     w=\sup_{s\ge0} W_2(F_s(X)+A_s^{1/2}\xi,Z_F).
+\]
+The distance is continuous and tends to zero, so we may take a maximizing $s_0$ and the test in \eqref{eq:mid} for these two laws. The claim is immediate if $w=0$.
+
+\paragraph{Varying the test.}
+Take a differentiable, increasing symmetric matrix $C_t$ with $C_0=0$ and $C_\infty\preceq c_0 I$ in positive semidefinite order, for a small absolute constant $c_0>0$. Its choice below depends only on $U_t,Q_t$. Write
+\[
+ h^C(x)=\sup_y\{h(x+C^{1/2}y)-|y|^2/2\},
+ \quad k_t(x)=\E_\xi h^{C_t}(x+U_t^{1/2}\xi).
+\]
+For $0\preceq C\preceq c_0 I$ the maximum is unique by strict concavity, and
+\begin{align}
+ g_C(x)=\grad h^C(x)&=\grad h(x+Cg_C(x)),\quad
+   \Lip(g_C)\le4,\quad |g_C|\le2|\grad h|, \label{eq:g}\\
+ 0\le h^C-h&\le 2c_0|\grad h|^2,\qquad
+ \partial_t h^{C_t}(x)=\tfrac12 g_{C_t}(x)^\top C'_t g_{C_t}(x).
+                                                     \label{eq:hopf}
+\end{align}
+Indeed the maximizer equals $C^{1/2}g_C(x)$ by its first-order equation. The fixed point for $g_C$ is a contraction, giving the stated Lipschitz bounds and local Lipschitz dependence on $C$. Substitute in $h(x+Cg_C)-g_C^\top Cg_C/2$ and take first differences. The terms with the increment of $g_C$ cancel, including at singular $C$. The value bound also follows by quadratic Taylor bounds at $x$.
+
+Set $g=g_{C_t}(F_t(X)+U_t^{1/2}\xi)$ and $B(t)=\E k_t(F_t(X))$. Adding an independent Gaussian of covariance $a^2I$ to an argument costs at most $2ma^2$ in expectation of any of the tests $h^{C_t}$, by the gradient bound. Thus \eqref{eq:mid}--\eqref{eq:hopf}, for $c_0$ sufficiently small, give
+\begin{equation}\label{eq:start}
+ B(s_0)-B(\infty)\ge w^2/4-Cma^2,\qquad
+           \big\||g|\big\|_2\le C(w+\sqrt m\,a) .
+\end{equation}
+The second inequality follows by coupling the argument to $Z_F$ at cost at most $w+\sqrt m\,a$ and using \eqref{eq:mid} and \eqref{eq:g}.
+
+\subsection{Differentiation}
+In estimates below a scalar $C$ denotes an absolute constant, distinct from the matrices $C_t$. Differentiation of the Gaussian smoothing gives $\partial_t k_t=\tr(Q_t\nabla^2 k_t)+\tfrac12\E_\xi g_{C_t}^\top C'_t g_{C_t}$, with the latter functions evaluated at the shifted argument. Apply the Dirichlet form to the change in $F_t$. Replacing the difference of two gradients by the average of the two endpoint Hessians acting on their displacement gives
+\begin{equation}\label{eq:interp}
+ B'(t)=\tfrac12\E g^\top C'_t g+
+      \E\tr\big((Q_t-R_t^2)\nabla^2 k_t(F_t(X))\big)+\mathcal E_t .
+\end{equation}
+Reversibility makes the two endpoints contribute equally. The error is bounded by $\E\sum_y r(X,y)$ applied to the absolute errors in the trapezoid rule for
+\[
+      \int_0^1 \nabla^2 k_t(F_t(X)-\theta z_y)[z_y,z_y]\rd\theta .
+\]
+Each is at most $8|z_y|^2$, and also at most an absolute constant times the integral of
+$|D^4 k_t(F_t(X)-\theta z_y)[z_y,z_y,z_y,z_y]|$. These formulas use only positive definite Gaussian smoothings. The value and derivative bounds justify differentiation on every compact time interval.
+
+\subsection{The covariance term}
+Write $R=R_t$, $J=\E R_t$, $E_t=R_t-J$, $v(t)^2=\E\|E_t\|_{\HS}^2$, and
+$H=\nabla^2 k_t(F_t(X))-\E\nabla^2 k_t(F_t(X))$. The absolute covariance term in \eqref{eq:interp} equals
+\[
+       |\E\tr((R^2-J^2)H)|\le
+           v(t)\big(\|\|RH\|_{\HS}\|_2+\|\|J H\|_{\HS}\|_2\big).
+\]
+Here $\|H\|_{\op}\le8$. For any deterministic matrix $M$ we have
+\begin{equation}\label{eq:bessel}
+       \big\|\|H M\|_{\HS}\big\|_2
+                 \le \|U_t^{-1/2}M\|_{\op}\,\big\||g|\big\|_2 .
+\end{equation}
+Indeed the uncentered Hessian is $\E_\xi[g\xi^\top]U_t^{-1/2}$ and Bessel's inequality applies to each component. Since $J^2\preceq Q_t$, taking $M=J$ and writing $R=J+E_t$ bounds the integrated covariance error by
+\begin{equation}\label{eq:cov}
+ C\int_0^\infty\left(v(t)^2+
+          \frac{v(t)(w+\sqrt m\,a)}{\sqrt{e^{2t}-1}}\right)\dt
+          \le C\big(\va^2+\va(w+\sqrt m\,a)\big).
+\end{equation}
+The last step is weighted Cauchy--Schwarz, using integrability of $[(1+t^{-1/2})(e^{2t}-1)]^{-1}$.
+
+For a homogeneous chain the same final estimate holds with $\va=\sup_t v(t)$. To see this let $S_t$ have columns $\sqrt{r_e}\de_e F_t$, so $R_t^2=S_t S_t^\top$. Take the polar factor $O_t=R_t^\dagger S_t$, a contraction with $S_t=R_t O_t$ and $R_t=S_t O_t^\top$, using the Moore--Penrose inverse. Commutation gives $S_t=P_{t/2}S_{t/2}$ and $\E S_t=0$. Consequently
+\[
+ S_t=(\E R_{t/2})\big(P_{t/2}O_{t/2}-\E O_{t/2}\big)+N_t,\quad
+ N_t=(P_{t/2}-\E)(E_{t/2}O_{t/2}),\qquad
+ \E\|N_t\|_{\HS}^2\le e^{-t}\va^2
+\]
+by the spectral gap. Hence both $R_t$ and its expectation have the form $(\E R_{t/2})K+N$ with $\|K\|_{\op}\le2$ and $\E\|N\|_{\HS}^2\le e^{-t}\va^2$. Apply \eqref{eq:bessel} with $M=\E R_{t/2}$, using symmetry of $R_t,J,H$ and the last inequality in \eqref{eq:spec}. The integrand in \eqref{eq:cov} is now bounded with $e^{-t/2}\va^2$ for the first term and $\va/\sqrt{e^t-1}$ for the second coefficient. Both integrate as claimed.
+
+
+\subsection{The jump error and the choice of smoothing}
+The jumps $|z_y|>a$ cost at most $8\la(a)^2$ after integration. In the homogeneous case this is bounded using just the time-zero jumps. With $u=\de_e F$, truncate radially to length $a/4$ and center both terms of the decomposition. The centered truncated part has norm at most $a/2$ even after applying $P_t$. The remaining term has $L^2$ norm after applying $P_t$ at most $e^{-t}(\E |u|^2\1_{\{|u|>a/4\}})^{1/2}$ by the spectral gap. Use $\de_e F_t=P_t u$ and $\E u=0$, then sum and integrate.
+
+For a small jump $z=z_y$ write $U=U_t$. Thus $|U^{-1/2}z|\le1$. At $x=F_t(X)-\theta z$ the two estimates
+\begin{align}
+ |D^4 k_t(x)[v,u_1,u_2,u_3]|
+   &\le C(\E_\xi |g\cdot v|^2)^{1/2}
+                   \prod_{j=1}^3 |U^{-1/2}u_j|, \label{eq:foura}\\
+ |D^4 k_t(x)[v,u_1,u_2,u_3]|
+   &\le C|v|\,|u_1|\prod_{j=2}^3 |U^{-1/2}u_j|
+                                                     \label{eq:fourb}
+\end{align}
+hold uniformly for $0\le\theta\le1$. In the first, take three derivatives on the density and use Cauchy--Schwarz against the unshifted Gaussian. In standard coordinates the ratio for the shift has bounded fourth moment since the shift has length at most one. The directional derivative polynomial has fourth moment norm at most an absolute constant times the product of the direction lengths, by the one-dimensional Gaussian moments and H\"older. The second estimate takes two derivatives on the density and uses \eqref{eq:g}. For $t\ge1$, \eqref{eq:fourb} integrated with all slots equal to $z$ costs at most
+\[
+       C a^2 \int_1^\infty \tr(U_t^{-1} Q_t)\dt\le Cma^2
+\]
+by \eqref{eq:spec}.
+
+On $0<t<1$ an integral of the preceding trace can grow logarithmically. We allocate the positive term of \eqref{eq:interp} across scales. Put $q_l=2^l a^2$, $l\ge0$, and
+\[
+       T_0=I,\quad T_{l+1}=U(U+q_l I)^{-1},\quad
+       P^{[l]}=T_l-T_{l+1},\quad \beta_l=2^{-l/2}/q_l .
+\]
+The $P^{[l]}$ are positive semidefinite and sum to $I$. Choose
+\begin{equation}\label{eq:budget}
+          C'_t=c_1\sum_{l\ge0}\beta_l P^{[l]} Q_t P^{[l]} .
+\end{equation}
+This choice on the entire half-line satisfies $C_\infty\preceq c_0 I$ for a sufficiently small absolute $c_1>0$. Indeed
+\[
+  -\frac{\diff}{\diff t}(U+q I)^{-1}=
+                 2(U+q I)^{-1}Q_t(U+q I)^{-1}.
+\]
+Each $P^{[l]}$ is a difference of consecutive matrices $q_j(U+q_j I)^{-1}$, starting with zero as predecessor. Use $(B-D)Q_t(B-D)\preceq 2B Q_t B+2D Q_t D$ for symmetric $B,D$ to get $\int_0^\infty P^{[l]} Q_t P^{[l]}\dt\preceq C q_l I$. The series in \eqref{eq:budget} converges locally uniformly. No commutation between $Q_t$ and $U$ is needed.
+
+Write $d_l=|U^{-1/2}T_l z|$. The two scalar estimates we need are
+\begin{equation}\label{eq:sum}
+ \int_0^1\E\sum_{y:\,|z_y|\le a} r(X,y)
+          \sum_{l\ge0}(\beta_l^{-1} d_l^6+a^2 d_l^4)\dt\le Cma^2 .
+\end{equation}
+In fact $d_l^{2j}\le a^{2j-2}z^\top U^{-j}T_l^{2j}z$ by Jensen in an eigenbasis. For an eigenvalue $u\ge a^2$, $T_l(u)\le\min(1,2u/q_l)$. Splitting the sums at $q_l=u$ gives
+\[
+      \sum_l \beta_l^{-1} T_l^6\preceq C a^{-1}U^{3/2},\qquad
+      \sum_l T_l^4\preceq C a^{-1}U^{1/2}.
+\]
+Thus the left side of \eqref{eq:sum} is bounded by $C a^3\int_0^1\tr(Q_t U_t^{-3/2})\dt\le Cma^2$, since the trace integrand is the negative derivative of $\tr U_t^{-1/2}$. The trace derivative follows by polynomial approximation of the function and its derivative on the spectral interval.
+
+Now write $S_t$ for the matrix with columns $\sqrt{r(X,y)}z_y$ and use $O_t=R_t^\dagger S_t$ as before. Split $z=z'+z''$ by the two summands in $S_t=J O_t+E_t O_t$, using only positive rates. Thus
+\[
+        \sum_y r(X,y)z'_y(z'_y)^\top\preceq J^2\preceq Q_t,\qquad
+        \sum_y r(X,y)|z''_y|^2\le\|E_t\|_{\HS}^2 .
+\]
+Telescope the four slots of $D^4 k_t(x)$ from $(T_l z)^{\otimes4}$ to $(T_{l+1}z)^{\otimes4}$, one at a time. This represents the desired value by a sum of four terms per scale, each with one slot $P^{[l]}z$, and each remaining slot either $T_l z$ or $T_{l+1}z$. The point $x$ stays fixed. Split only the distinguished slot.
+
+For $P^{[l]}z'$ use \eqref{eq:foura}. The integrated contribution over $s_0<t<1$ is bounded by
+\[
+ C\left(\int_{s_0}^\infty \E g^\top C'_t g\dt/c_1\right)^{1/2}
+      (ma^2)^{1/2}.
+\]
+Indeed apply Cauchy--Schwarz with weights $\beta_l$ to
+$(\E_\xi |g\cdot P^{[l]}z'|^2)^{1/2}d_l^3$, then use \eqref{eq:budget} and \eqref{eq:sum}. For $P^{[l]}z''$ use \eqref{eq:fourb}, giving $Ca |P^{[l]}z''|d_l^2$. By $\sum_l(P^{[l]})^2\preceq I$, Cauchy--Schwarz and \eqref{eq:sum}, the integrated cost is at most
+\[
+              C\left(\int_0^1 v(t)^2\dt\right)^{1/2}\sqrt m\,a
+                      \le C\va\sqrt m\,a
+\]
+under either definition of $\va$. These bounds also justify the telescoping sum. Young's inequality absorbs the term involving $C'_t$ into the positive term of \eqref{eq:interp} at cost $Cma^2$. Integrating and using \eqref{eq:start} and \eqref{eq:cov} gives
+\[
+      w^2\le C\big(\va^2+\va w+ma^2+\la(a)^2\big),
+\]
+with the stated replacement in the homogeneous case. This proves \cref{thm:heat}.
+
+\subsection{A matrix bound for homogeneous chains}
+We now prove \cref{cor:homog}.
+For rectangular matrices $S,T$ of the same size let $R=(SS^\top)^{1/2}$, $V=(TT^\top)^{1/2}$ and let $\Pi_S,\Pi_T$ project onto their row spaces. Then
+\begin{equation}\label{eq:polar}
+   \|R-V\|_{\HS}^2\le
+      \|(S-T)\Pi_S\|_{\HS}^2+\|(S-T)\Pi_T\|_{\HS}^2 .
+\end{equation}
+Take eigenbases for $R$ on the left and $V$ on the right in
+\[
+       R(R-V)+(R-V)V=S(S-T)^\top+(S-T)T^\top.
+\]
+If the two eigenvalues are $r,v$ with $r+v>0$, the entry of $R-V$ is a convex combination with weights $r/(r+v),v/(r+v)$ of entries of $O_S(S-T)^\top$ and $(S-T)O_T^\top$, respectively, with $O_S=R^\dagger S$, $O_T=V^\dagger T$. If both are zero the entry vanishes. Square, sum and use $O_S^\top O_S=\Pi_S$, and similarly for $T$.
+
+Apply the chain Poincar\'e inequality to $R_t$ with the fixed columns indexed by $e$, and use \eqref{eq:polar} with $S=S_t(X)$, $T=S_t(T_hX)$. By reversibility and inverse directions the two costs agree in the weighted sum. Hence
+\[
+ v(t)^2\le 2\E\|J(F_t)\Pi_{S_t}\|_{\HS}^2
+         \le 2\E\sum_{j\le m}s_j(J(F))^2.
+\]
+Indeed $J(F_t)=P_t J(F)$ entrywise, and the sum of the first $m$ squared singular values is convex as the supremum of squared Hilbert--Schmidt norms after rank-$m$ compression on the right. The homogeneous assertion of \cref{thm:heat} at threshold $4a$ proves \eqref{eq:hom}.
+
+
+\section{Distribution functions}
+We show that for a scalar statistic on a homogeneous chain the bound
+\begin{equation}\label{eq:khom}
+ \sigma\,\dk(F,Z_F)\le C\left(
+     a+\sup_{t\ge0} v(t)+
+        \left(\E\sum_e r_e|\de_e F|^2\1_{\{|\de_e F|>a\}}\right)^{1/2}
+                       \right)
+\end{equation}
+holds for all $a>0$. In particular \eqref{eq:hom} holds with $\sigma\dk$ on the left. In the proof $\sigma^2=\Var F$, $F$ is centered, and a function and its evaluation at $X$ are identified.
+
+We give the smoothing argument since the first absolute-moment comparison implied by \eqref{eq:heat} alone loses a power. By the homogeneous proof, for some $D$ at most a constant times the parenthesis in \eqref{eq:khom} we have, simultaneously for all $t$,
+\begin{equation}\label{eq:class}
+ W_2(F_t,Z_{F_t})\le D,\quad v(t)\le D,\quad
+      \E\sum_y r(X,y)|z_y|^2\1_{\{|z_y|>D\}}\le D^2.
+\end{equation}
+Indeed the centered truncation argument bounds the last expression with threshold $4a$ by four times the time-zero tail energy above $a$. Apply the transport estimate starting at each $F_t$. The class in \eqref{eq:class} is closed under restarting and simultaneous rescaling of $F,D$.
+
+Normalize to $\sigma=1$. For $\eps>0$ let $M_\eps$ be the supremum of $\dk(F,Z_F)/(D+\eps)$ among normalized models satisfying \eqref{eq:class}. It is finite. Fix $K\ge1$, put $r=K D^2$, and assume $0<r<1/2$ since the other positive values are immediate with a constant depending on $K$. Take $h=\1_{(-\infty,z]}$ and $k_t=h*\ga_{u}$ with $u=A_t+r$, where $\ga_u$ is the centered normal law of variance $u$. It suffices to bound the smoothed discrepancy plus $\sqrt r$, uniformly in $z$. To see this, if the difference of distribution functions is arbitrarily close to its positive absolute supremum $d$ at $z$, it is at least $d-2\sqrt r$ up to the same approximation on $[z,z+2\sqrt r]$. Average against $\ga_r$ about the midpoint and use $\PP(|N(0,1)|\le1)>1/2$, with $-d$ elsewhere as lower bound. The negative case uses the interval to the left.
+
+Apply \eqref{eq:interp} without the $C'_t$ term to $B(t)=\E k_t(F_t)$. For $A_t\ge1/2$ the derivatives used in that formula are uniformly bounded. The integrated error is $O(D)$ by
+\[
+  \E|R_t^2-Q_t|\le C D\sqrt{Q_t},\qquad
+  \int_0^\infty\sqrt{Q_t}\dt\le C,\qquad
+  \int_0^\infty Q_t\dt=1/2.
+\]
+The first estimate follows by $\E(R_t-\sqrt{Q_t})^2\le 2v(t)^2$, the second by \eqref{eq:spec}. For the jump error here use $C D^2 Q_t$ on small jumps and $C\min(Q_t,D^2)$ on the others.
+
+For $A_t\le1/2$, $Q_t\ge1/2$ by the spectral gap. Put $W=\exp(-(F_t-z)^2/(8u))$ and $b=\E W$. The second derivative at $F_t$ is bounded in absolute value by $C W/u$ and the fourth derivative within $D$ by $C W/u^2$ since $D\le\sqrt u$. The jump estimate and \eqref{eq:class} imply
+\[
+ |B'(t)|\le \frac{C}{u}(D^2+D\sqrt{Q_t b})
+                     +\frac{C D^2}{u^2}(Q_t b+D^2).
+\]
+Indeed $\E |R_t^2-Q_t|W\le C D^2+C D\sqrt{Q_t b}$ by expanding about $\sqrt{Q_t}$ and $\E R_t^2 W\le2Q_t b+C D^2$. By integrating the intervals in the level sets of $W$,
+\[
+ b\le C\sqrt u+
+   C\min\left(\sqrt D,M_\eps(D+\eps)\right).
+\]
+Here $\Var F_t\ge1/2$. The two bounds on distribution functions follow respectively from $W_1\le D$ by Lipschitz approximation of indicators, and by applying the definition of $M_\eps$ after rescaling $F_t$.
+
+Use the first bound in the first summand and the second bound in the second. With $\rd A_t=2 Q_t\dt$, the resulting integral is bounded by
+\[
+ C\int_{r}^{1}\left\{
+         \frac{D^2+D(u^{1/4}+D^{1/4})}{u}
+           +\frac{D^2}{u^2}(\sqrt u+M_\eps(D+\eps)+D^2)
+                 \right\}\rd u
+       \le CD+(C/K)M_\eps(D+\eps).
+\]
+Thus $M_\eps\le C_K+(C/K)M_\eps$. Fix a sufficiently large $K$ and let $\eps$ decrease to zero. This proves \eqref{eq:khom}.
+
+\section{Reduction to one random pairing}
+First let the inputs be independent uniform permutations. Write $\sw$ for all within-group transpositions. In a group of size $n\ge2$ put $r_e=2\lfloor n/2\rfloor/(n(n-1))$, the probability of including $e$ in the independent uniform pairing. The homogeneous chain with these weights has spectral gap at least one. Indeed reveal the images in uniform random order, using a fixed order of the groups. Conditional variance at each reveal is half the mean squared difference of two conditional expectations for independent choices of the next image. Couple completions by swapping the revealed position with the location of the other choice, uniform among the remaining positions, including the current one. Jensen and averaging over reveal orders give coefficient at most
+$\sum_{k=2}^n (k-1)/(2k\binom n2)\le 1/n\le r_e$
+for any specified transposition. This is the Poincar\'e inequality for the chain.
+
+Write $D=D(F)$. We prove the two estimates
+\begin{equation}\label{eq:pair}
+     \E\sum_e r_e |\de_e F|^2\1_{\{|\de_e F|>4D\}}\le C D^2,\qquad
+     \E\|J(F)\|_{\op}^2\le C D^2 .
+\end{equation}
+The case $D=0$ is immediate, since all first differences vanish. These estimates and \eqref{eq:hom}, \eqref{eq:khom} prove \cref{thm:main}.
+
+\paragraph{Rectangular blocks.}
+Use independent pairings $\pr,\pr'$. Between them form the matrix of vector-valued mixed differences $\de_h\de_e F$, $h\in\pr', e\in\pr$, with zero entries for overlaps. Use either $e$ or $h$ for the column index and stack the outputs in the row index. For either orientation the root mean square operator norm is at most $16D$. Indeed color all positions independently red or blue with equal probabilities. Keep pairs of $\pr'$ with two red endpoints and pairs of $\pr$ with two blue endpoints. They fit in a common pairing, completed uniformly on the remaining positions. Its law is uniform by symmetry under relabeling and independent of the input. Thus the retained block is a compression of \eqref{eq:mat}. The zero-padded block averages over colors to one sixteenth of the disjoint matrix. Apply Jensen.
+
+\paragraph{Large first differences.}
+Encode each pairing by an independent uniform list, pairing successive slots. On this larger product use the Poincar\'e inequality just proved for
+\[
+        H=\left(\sum_{e\in\pr}(|\de_e F|-2D)_+^2\right)^{1/2}.
+\]
+It is convex and $1$-Lipschitz in the list of vectors $(\de_e F)_{e\in\pr}$, being distance to a product of balls. Fix a supporting vector $(v_e)_{e\in\pr}$ with $\sum_e|v_e|^2\le1$. A transposition $h$ of the input or list meets at most two of the paired edges. For lists transpose labels, which is allowed since summing over all transpositions is unchanged. Set affected rows to zero after the change, which can only decrease the new norm. Hence the positive decrease of $H$ is at most
+\[
+   \left|\sum_{e\in\pr:\,e\cap h=\varnothing}
+                     v_e\cdot\de_h\de_e F\right|
+       +\sum_{e\in\pr:\,e\cap h\ne\varnothing}|v_e|\,|\de_e F|,
+\]
+omitting the first term on lists. The weighted sum over $h$ of the squares of the first terms is the conditional average over $\pr'$ of a squared norm for the transposed rectangular block applied to $(v_e)$. Its expectation is $O(D^2)$. For the second terms use $\sum_{h:h\cap e\ne\varnothing}r_h\le2$ and $\max_{e\in\pr}|\de_e F|\le\|\Mat(F)\|_{\op}$ by testing columns. By exchange of endpoints the Poincar\'e bound using only decreases costs an extra factor two. Thus $\Var H\le CD^2$. The diagonal bound also gives $\PP(H>0)\le1/4$, so $\E H^2\le(4/3)\Var H$. This proves the first bound of \eqref{eq:pair} by averaging the pairing.
+
+\paragraph{Overlaps.}
+Return to the rectangular matrix, this time including overlaps in the specified order $\de_h\de_e$. The overlap part has at most two vector entries in each row group or column, and its operator norm is bounded by twice the largest vector length. In each such entry the original first difference is bounded by the maximum on $\pr$. For the changed first differences observe that
+\[
+ \E\sum_{\substack{e\in\pr,h\in\pr'\\e\cap h\ne\varnothing}}
+        |\de_e F(X^h)|^2\1_{\{|\de_e F(X^h)|>4D\}}
+       \le2\sum_e r_e\E|\de_e F|^2\1_{\{|\de_e F|>4D\}}
+       \le CD^2 .
+\]
+Here $X^h$ has the original law for fixed $h$. This bounds the expected squared maximum by $CD^2$, so the full rectangular matrix $M$ has the same squared norm estimate.
+
+Finally test $J(F)$ against unit vectors $u=(u_h)_h$, $u_h\in\R^m$, and $(v_e)_e$ real, at a fixed input. Its bilinear form is the pairing average of the form of $M$ evaluated at $(u_h/\sqrt{r_h})_{h\in\pr'}$ and $(v_e/\sqrt{r_e})_{e\in\pr}$. These two test vectors have independent squared norms of mean one over the pairings. Cauchy--Schwarz gives $\|J(F)\|_{\op}^2\le\E_{\pr,\pr'}\|M\|_{\op}^2$, proving \eqref{eq:pair}.
+
+\paragraph{Other independent inputs.}
+Condition on finite partitions of these inputs while retaining the permutations. Given all original and replacement cells and all permutation information the new matrix is a conditional mean, so $D$ cannot increase. Approximate in $L^2$ by such conditional functions by density of finite sums of measurable rectangles. For finite inputs approximate each law by relative frequencies on a list of even length and read the first image of a separate uniform permutation. Its one possibly active exchange has the law of sampling two entries without replacement, which converges to two independent samples. For the finite model all required moments therefore converge. Pass to the limit in $W_2$ by convergence in law and of second moments, and in the distribution function bound at continuity points, using right continuity. This completes the proof. Countably many inputs are allowed by taking the supremum norm over finite principal compressions and conditioning on increasing initial segments of whole inputs.
+
+
+\begin{thebibliography}{99}
+\bibitem{BB} K. Bo{\l}botowski and G. Bouchitt\'e. Sharp inequalities between Zolotarev and Wasserstein distances in $\mathrm P_2(\R^d)$. \arx{2511.00232}.
+\bibitem{Bon} T. Bonis. Stein's method for normal approximation in Wasserstein distances with application to the multivariate central limit theorem. \arx{1905.13615}.
+\bibitem{Cha} S. Chatterjee. A new method of normal approximation. \arx{math/0611213}.
+\bibitem{Cha2} S. Chatterjee. Fluctuations of eigenvalues and second order Poincar\'e inequalities. \arx{0705.1224}.
+\bibitem{Dob} C. D\"obler. New bounds for normal approximation on product spaces. \arx{2403.14334v2}.
+\bibitem{Duer} M. Duerinckx. On the size of chaos via Glauber calculus in the classical mean-field dynamics. \arx{1912.01366}.
+\bibitem{FK} X. Fang and Y. Koike. From $p$-Wasserstein bounds to moderate deviations. \arx{2205.13307}.
+\bibitem{LRP} R. Lachi\`eze-Rey and G. Peccati. New Berry--Esseen bounds for functionals of binomial point processes. \doi{10.1214/16-AAP1218}.
+\bibitem{SZ} Q.-M. Shao and Z.-S. Zhang. Berry--Esseen bounds for functionals of independent random variables. \doi{10.1016/j.spa.2025.104574}. Theorem 2.1 as reproduced in \href{https://arxiv.org/pdf/2603.28212\#page=14}{Lemma 2 of arXiv:2603.28212}.
+\bibitem{FS} X. Fang, Z.-Y. Su, J. Wang and X. Wang. Sharp fourth-moment Wasserstein CLT bounds. \arx{2610.35354}.
+\bibitem{Ru} Y. Ruan. Simultaneous coordinate-wise Wasserstein central limit theorem in high dimensions. \arx{2611.33258}.
+\bibitem{Villani} C. Villani. \emph{Topics in Optimal Transportation}. American Mathematical Society, 2003.
+\end{thebibliography}
+\end{document}
